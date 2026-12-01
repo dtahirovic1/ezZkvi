@@ -762,7 +762,7 @@
                 <div class="quiz-session-title">
                     <div class="section-label">KVIZ SESIJA</div>
                     <h1 class="quiz-heading">Provjeri svoje znanje.</h1>
-                    <p class="quiz-meta">@Model.BrojPitanja pitanja · +0,15 tačno · −0,05 netačno · 0 preskočeno</p>
+                    <p class="quiz-meta">@Model.BrojPitanja pitanja · @(Model.SveOblasti ? "+2 tačno · −1 netačno" : "+0,15 tačno · −0,05 netačno") · 0 preskočeno</p>
                 </div>
                 <div class="timer-box" aria-label="Preostalo vrijeme">
                     <div class="timer-label">PREOSTALO</div>
@@ -892,7 +892,7 @@
             <div class="section-label">Pokretanje simulacije</div>
 
             <p class="form-description">
-                Odaberi predmet i oblast. Simulacija sadrži 18 ABCD pitanja i traje 15 minuta.
+                Odaberi predmet i oblast. Simulacija jedne oblasti sadrži 18 ABCD pitanja, a kviz iz svih oblasti 10 pitanja ravnomjerno raspoređenih po oblastima. Oba traju 15 minuta.
             </p>
 
             <form asp-controller="Student" asp-action="StartSimulation" method="post" id="startSimulationForm">
@@ -920,6 +920,7 @@
                             class="simulation-select"
                             id="oblastSelect">
                         <option value="">-- Prvo odaberi predmet --</option>
+                        <option value="0" data-predmet-id="*">Sve oblasti (10 pitanja, ravnomjerno)</option>
                         @foreach (var oblast in Model.Oblasti)
                         {
                             <option value="@oblast.Id"
@@ -937,7 +938,8 @@
 <div class="quiz-meta" style="margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:12px">
     <strong>ⓘ Kako simulacija utiče na tvoj Score?</strong>
     <p>Svaka završena simulacija utiče na tvoj Score i poziciju na rang-listi. Dobri rezultati mogu povećati tvoj Score, dok ga slabiji rezultati mogu smanjiti. Score zavisi od ukupne tačnosti i broja riješenih pitanja.</p>
-    <p>18 pitanja · 15 minuta · Tačno: +0,15 · Netačno: −0,05 · Preskočeno: 0 · Maksimalno: 2,70 poena.</p>
+    <p>Jedna oblast: 18 pitanja · 15 minuta · Tačno: +0,15 · Netačno: −0,05 · Preskočeno: 0 · Maksimalno: 2,70 poena.</p>
+    <p>Sve oblasti: 10 pitanja · 15 minuta · Tačno: +2 · Netačno: −1 · Preskočeno: 0 · Maksimalno: 20 poena.</p>
 </div>
 
                 <div class="actions">
@@ -973,7 +975,7 @@
                     return;
                 }
 
-                const visible = predmetId && optionPredmetId === predmetId;
+                const visible = predmetId && (optionPredmetId === '*' || optionPredmetId === predmetId);
                 option.hidden = !visible;
                 option.disabled = !visible;
             });

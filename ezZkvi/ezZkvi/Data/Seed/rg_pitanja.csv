@@ -1,0 +1,221 @@
+TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
+(Rok 2025) Dodir: električni naboj teče kroz dva sloja dok je monitor operativan. O kojem sistemu ekrana na dodir se radi?,Površinski akustični talasi,Kapacitivni,Infrared LED,Rezistivni,D,Srednje,Displeji
+"(Stari rok) Sistem ekrana na dodir koji se sastoji od providne ploče pokrivene provodljivim i otpornim metalnim slojem, razdvojenim pomoću spacera, je:",Kapacitivni,Površinski akustični talasi,Rezistivni,,C,Srednje,Displeji
+(Stari rok) Sistem ekrana na dodir kod kojeg su dva transducera (prijemnik i otpremnik) smještena duž x i y ose providne ploče je:,Rezistivni,Kapacitivni,Površinski akustični talasi,,C,Srednje,Displeji
+(Stari rok) Elektronski top koji emituje snop elektrona je dio kojeg displej sistema?,LCD,CRT,Touch screen,,B,Lako,Displeji
+(Baza ispitnih pitanja) Katodne zrake su:,Snopovi elektrona koje emituju elektronski topovi,Sistem za skretanje i fokusiranje u katodnoj cijevi,Fosforne zrake koje emituju malu tačku svjetla na ekranu,,A,Lako,Displeji
+"(Baza ispitnih pitanja) Ako veći broj elektrona pogađa ekran katodne cijevi, to će rezultirati:",Svjetlijom bojom piksela,Tamnijom bojom piksela,,,A,Lako,Displeji
+(Baza ispitnih pitanja) Koliko fosfora za svaki piksel ima crno-bijeli monitor?,Dva,Tri,Jedan,,C,Lako,Displeji
+(Baza ispitnih pitanja) Tečni kristal je otkriven:,1988.,1998.,1888.,,C,Srednje,Displeji
+"(Rok 2021, preformulisano) Šta od navedenog je kompjuterski displej sistem?",LCD,Z-buffer,NURBS,RLE,A,Lako,Displeji
+(Generisano) Koja je glavna prednost kapacitivnog ekrana na dodir?,Registruje dodir bilo kojim predmetom,Radi i kad korisnik nosi rukavice,Registruje višestruke dodire,,C,Srednje,Displeji
+(Generisano) Glavna mana kapacitivnog ekrana na dodir je:,Ne radi ako korisnik nosi rukavice ili dodiruje predmetom koji nije prst,"Zahtijeva pritisak, a ne samo dodir",Ne podržava višestruki dodir,,A,Srednje,Displeji
+(Generisano) Koja je mana rezistivnog ekrana na dodir?,Ne radi s rukavicama,Ne registruje vrh olovke,Zahtijeva pritisak i ne podržava povlačenje ni višestruki dodir,,C,Srednje,Displeji
+(Generisano) Koji je najskuplji od sistema ekrana na dodir obrađenih na predavanju?,Površinski akustični talasi,Rezistivni,Kapacitivni,,A,Tesko,Displeji
+(Generisano) Koji sistem ekrana na dodir je pogodan za instalaciju vani jer podržava dodir bilo kojim objektom?,Infrared LED,Površinski akustični talasi,Kapacitivni,,A,Srednje,Displeji
+(Generisano) Kod kolor LCD ekrana svaki piksel je načinjen od:,Jedne ćelije tečnog kristala,Tri fosforne tačke uređene u trougao,"Tri ćelije tečnog kristala sa crvenim, zelenim i plavim filterom",,C,Srednje,Displeji
+(Generisano) Tanki film tranzistor (TFT) kojim se aktivira svaka ćelija LCD ekrana poznat je i kao:,Backlight,Aktivna matrica,Frame bafer,,B,Srednje,Displeji
+(Generisano) Koliko fosfora i elektronskih topova ima kolor CRT monitor za svaki piksel?,Tri fosfora i jedan top,Jedan fosfor i jedan top,Tri fosfora i tri elektronska topa,,C,Srednje,Displeji
+"(Generisano) Kod light field displeja umjesto jedne boje po pikselu uvodi se boja za svaki pravac emitovanja, pa slika postaje:",Jednodimenzionalna,Trodimenzionalna,Četverodimenzionalna,,C,Tesko,Displeji
+"(Generisano) Tehnika u kojoj se jedan bafer prikazuje na ekranu dok se u drugi crta, pa se zamijene, zove se:",Double buffering,Supersampling,Raster scan,,A,Srednje,Displeji
+(Generisano) Memorijski bafer u kojem raster scan sistemi čuvaju intenzitete piksela zove se:,Lightmap,Z-buffer,Frame bafer,,C,Srednje,Displeji
+(Rok 2025) Koji VR headset radi bez vanjskih senzora?,HTC Vive,Oculus (Meta) Quest,Light field displej,,B,Lako,VR i AR
+(Rok 2025) Prvi head mounted displej je kreirao:,Johannes Itten,Ivan Sutherland,Myron Kruger,,B,Srednje,VR i AR
+"(Rok 2025) Kada korisnik vidi kompjuterski generisan sadržaj preko slike sa kamere svog uređaja, radi se o:",Uvećanoj (proširenoj) realnosti,Virtuelnoj realnosti,Light field prikazu,,A,Lako,VR i AR
+(Rok 2025) Potpuni transfer korisnika u drugu realnost predstavlja:,Virtuelnu realnost,Uvećanu realnost,Marker based AR,,A,Lako,VR i AR
+(Rok 2025) Koja grana je ključna za uvećanu realnost (AR)?,Tipografija,Kompjuterska vizija,Proceduralno modeliranje,,B,Srednje,VR i AR
+"(Rok 2025) Kada je digitalni sadržaj svojom pozicijom vezan za neki realni sadržaj, radi se o:",Markerless AR,Marker based AR,Location based AR,,B,Srednje,VR i AR
+(Rok 2025) Prvi bosanskohercegovački VR film je:,Ilhamija – prvi bosanski disident,Stari zanati,Devet disidenata,,C,Srednje,VR i AR
+(Rok 2021) Kreirate Augmented Reality vizit karticu. Koristit ćete:,Markerless AR,Marker based AR,Location based AR,,B,Srednje,VR i AR
+(Rok 2021) Za outside-in praćenje vrijedi:,"Kamera je na objektu koji se pomjera, a markeri su statični",I kamere i markeri se pomjeraju zajedno s korisnikom,"Kamere su statične, a markeri su postavljeni na objekat koji se prati",,C,Tesko,VR i AR
+"(Rok 2021, preformulisano) Šta je od navedenog simptom VR sicknessa?",Nagon za povraćanje,Ubrzan rad srca od uzbuđenja zbog pobjede,Poboljšan fokus,,A,Lako,VR i AR
+(Generisano) HTC Vive prati pokret i poziciju korisnika pomoću:,Lighthouse trackinga sa vanjskim kutijama sa senzorima,GPS lokacije,Samo kamera ugrađenih u headset,,A,Srednje,VR i AR
+(Generisano) Head mounted displej mapira na virtuelno okruženje:,Samo pokrete očiju,Samo glas korisnika,Pokrete glave i ruku korisnika,,C,Lako,VR i AR
+(Generisano) Koji Unity paket se koristi za razvoj AR funkcija na podržanim mobilnim uređajima?,Cinemachine,AR Foundation,HDRP,,B,Srednje,VR i AR
+(Generisano) Šta je od navedenog UX izazov specifičan za XR interfejse?,Cybersickness,Kerning,RLE kompresija,,A,Lako,VR i AR
+(Generisano) Koja je razlika između VR i AR?,"VR koristi kameru telefona, a AR uvijek zahtijeva headset","VR je potpuno virtuelno okruženje, a kod AR realni svijet ostaje vidljiv uz digitalne slojeve","Nema razlike, to su sinonimi",,B,Lako,VR i AR
+(Rok 2025) JPEG je kompresija:,Bez gubitka,Sa gubitkom,,,B,Lako,Rasterska i vektorska grafika
+(Rok 2025) Interpolacija informacija (npr. boje) iz vrhova preko cijelog trougla vrši se pomoću:,Kartezijanskih koordinata,Knot vektora,Baricentričnih koordinata,,C,Srednje,Rasterska i vektorska grafika
+(Rok 2021) Šta NIJE jedna od osnovnih prednosti vektorskih slika?,Ne zavise od rezolucije,Jednako dobro se prikazuju na uređajima visoke i niske rezolucije,Moraju biti rasterizirane prije prikaza,,C,Srednje,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Osnovni elementi slike u rasterskoj grafici su:,Pikseli,Krive,Vektori,,A,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Broj bita koji se koristi za predstavljanje boje piksela zove se:,Zasićenje boje,Dubina boje,Vrijednost boje,,B,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Boja piksela je funkcija od tri komponente:,"R, G, B","Y, U, C","R, Y, V",,A,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Koja vrsta kompresije je RLE?,Sa gubitkom,Bez gubitka,,,B,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) RLE kompresija je dobra za:,Slike digitalizirane sa analognog izvora,Fotografije iz digitalnog fotoaparata,Kompjuterski generisane slike,,C,Srednje,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Digitalni formati fajla dobri za web aplikacije su:,"AVI, QuickTime MOV","Targa, TIFF","GIF, JPG, PNG",,C,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Digitalni formati fajla dobri za štampu su:,"Targa, TIFF","AVI, QuickTime MOV","GIF, JPG, PNG",,A,Lako,Rasterska i vektorska grafika
+"(Baza ispitnih pitanja) Digitalni formati koji čuvaju pokret, a koriste se u televizijskom dizajnu su:","GIF, JPG, PNG","Targa, TIFF","AVI, QuickTime MOV",,C,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Broj piksela u rasteru po jedinici dužine zove se:,Rezolucija,Dubina boje,Veličina slike,,A,Lako,Rasterska i vektorska grafika
+"(Baza ispitnih pitanja) Ako je rezolucija slike veća, fajl je:",Iste veličine,Manji,Veći,,C,Lako,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Osobina ljudskog oka veoma važna u digitalizaciji slike zove se:,Prostorna integracija,Prostorna kompozicija,Prostorna inverzija,,A,Srednje,Rasterska i vektorska grafika
+(Baza ispitnih pitanja) Bilo koji 2D oblik može biti predstavljen pomoću:,Sekvence piksela iste boje,Sekvence krivih,Sekvence vrhova,,C,Srednje,Rasterska i vektorska grafika
+"(Stari rok) Transformacija x' = x + y·tan(θ), y' = y predstavlja:",Rotaciju,Skaliranje,Smicanje,,C,Tesko,Rasterska i vektorska grafika
+(Generisano) Koliko se boja može prikazati sa dubinom boje od 8 bita?,256,8,64,,A,Lako,Rasterska i vektorska grafika
+(Generisano) Šta od navedenog NIJE potrebno znati za rekonstrukciju rasterske slike iz memorije?,Rezoluciju u dpi,Dužinu raster-scan linije,Dubinu boje,,A,Tesko,Rasterska i vektorska grafika
+"(Generisano) Ako je jedna komponenta baricentričnih koordinata tačke p jednaka 0, tačka p se nalazi:",Na ivici trougla,U vrhu trougla,U težištu trougla,,A,Tesko,Rasterska i vektorska grafika
+(Generisano) Skraćenica PIXEL potiče od:,Primary image cell,Picture element,Pixel extension layer,,B,Lako,Rasterska i vektorska grafika
+(Generisano) Zašto RLE kompresija nije dobra za slike digitalizirane sa filma ili videa?,RLE radi samo nad vektorskim slikama,Takve slike nemaju dubinu boje,Kod takvih slika je skoro svaki piksel različite boje,,C,Srednje,Rasterska i vektorska grafika
+(Generisano) Kolika je tipična rezolucija ekrana prema predavanju?,300 dpi,600 dpi,72 dpi,,C,Srednje,Rasterska i vektorska grafika
+(Rok 2025) Otkriće koje je prethodilo pinhole kameri je:,Katodna cijev,Light field,Camera obscura,,C,Lako,Kamera i rendering
+"(Rok 2025) Da bi se dobila perspektivna projekcija 3D scene, potrebno je izvesti:",Vektorsku transformaciju,Bočnu i ravnu elevaciju,Baricentričnu interpolaciju,,B,Srednje,Kamera i rendering
+(Rok 2025) Rasterizacija spada u grupu:,Algoritama globalnog osvjetljenja,Algoritama lokalnog osvjetljenja,,,B,Srednje,Kamera i rendering
+(Rok 2025) Radiosity spada u grupu:,Algoritama globalnog osvjetljenja,Algoritama lokalnog osvjetljenja,,,A,Srednje,Kamera i rendering
+"(Rok 2025) Transformacija primitiva u ekranski prostor i računanje šta, kako i gdje se iscrtava dešava se u:",Fazi aplikacije,Fazi rasterizacije,Fazi geometrije,,C,Tesko,Kamera i rendering
+"(Rok 2025) Računanje osvjetljenja i refleksije, sjenčenje, anti-aliasing i uklanjanje nevidljivih ivica i vrhova dešava se u:",Fazi rasterizacije,Fazi geometrije,Fazi aplikacije,,A,Tesko,Kamera i rendering
+(Rok 2025) Culling strategija koja uklanja geometriju izvan frustuma pogleda je:,View volume culling,Occlusion culling,Backface culling,,A,Srednje,Kamera i rendering
+"(Rok 2025) Culling strategija koja uklanja geometriju koja je u polju pogleda, ali je zaklonjena drugom geometrijom bližom kameri je:",View volume culling,Occlusion culling,Backface culling,,B,Srednje,Kamera i rendering
+(Rok 2021) Koja tvrdnja vrijedi za Z-buffer algoritam?,Za svaki piksel se prati udaljenost do najdalje dotad iscrtane površine i odbacuju se fragmenti koji su dalji,Za svaki piksel se prati udaljenost do najbliže dotad iscrtane površine i odbacuju se fragmenti koji su dalji,Za svaki piksel se prati udaljenost do najbliže dotad iscrtane površine i odbacuju se fragmenti koji su bliži,,B,Srednje,Kamera i rendering
+(Baza ispitnih pitanja) Princip kreiranja pogleda na 3D zapreminu objašnjavamo pomoću:,Pinhole kamere,Perspektivne kamere,Usmjerene kamere,,A,Lako,Kamera i rendering
+(Baza ispitnih pitanja) Šest ravni koje uokviruju pogled kamere zovu se:,Frustum kamere,Ravna elevacija,Bočna elevacija,,A,Lako,Kamera i rendering
+(Stari rok) Vrhovi objekata koji ulaze u frustum kamere se:,Odrezuju ako su bliže od daleke ravni,Uvijek odrezuju,Ne odrezuju,,C,Srednje,Kamera i rendering
+(Stari rok) Formula y/z = yi/d definiše:,Vektorsku transformaciju,Bočnu elevaciju WCS aksijalnog sistema i aksijalnog sistema kamere,Ravnu elevaciju WCS aksijalnog sistema i aksijalnog sistema kamere,,B,Tesko,Kamera i rendering
+(Generisano) Koje tri klase vrhova moraju biti odrezane pri računanju pogleda kamere?,"Vrhovi iza kamere, unutar frustuma i na ivici ekrana","Vrhovi preblizu kameri, predaleko od kamere i izvan polja pogleda","Vrhovi okrenuti od kamere, zaklonjeni i predaleko",,B,Srednje,Kamera i rendering
+(Generisano) Culling strategija koja uklanja primitive koje gledaju suprotno od kamere je:,Backface culling,View volume culling,Occlusion culling,,A,Lako,Kamera i rendering
+(Generisano) Sjenčenje koje se računa u fazi vrhova (per-vertex) naziva se još i:,Phong sjenčenje,Gouraud sjenčenje,Ray tracing,,B,Srednje,Kamera i rendering
+(Generisano) Najjednostavniji način implementacije box filter antialiasinga je:,Backface culling,Supersampling,RLE kompresija,,B,Srednje,Kamera i rendering
+(Generisano) Kojim algoritmima se određuju vidljivi dijelovi objekata pri odrezivanju?,Sutherland–Hodgman ili Cyrus–Beck,Lambert ili Phong,RLE ili JPEG,,A,Tesko,Kamera i rendering
+(Generisano) Ko je prvi zabilježio kreaciju invertovane slike nastale prolaskom svjetla kroz ključaonicu u zamračenu sobu?,Leonardo da Vinci,Mo-Ti,Johannes Kepler,,B,Tesko,Kamera i rendering
+(Generisano) Naziv camera obscura prvi je upotrijebio:,Isaac Newton,Aristotel,Johannes Kepler,,C,Tesko,Kamera i rendering
+(Generisano) Algoritam za uklanjanje skrivenih površina koji crta primitive od najdalje prema najbližoj i rijetko se koristi u praksi zove se:,Z-buffer algoritam,Cyrus–Beck algoritam,Slikarov algoritam,,C,Srednje,Kamera i rendering
+(Generisano) Pristup renderingu koji za svaki objekat pronalazi piksele na koje on utiče zove se:,Rasterizacija,Ray tracing,Radiosity,,A,Srednje,Kamera i rendering
+(Generisano) Prvi korak u računanju pogleda kamere je:,Odrezati neželjene dijelove objekata,Locirati i pozicionirati kameru,Izvršiti perspektivnu transformaciju,,B,Srednje,Kamera i rendering
+(Rok 2025) Naučnik koji je prizmom podijelio sunčevu svjetlost na spektar boja je:,Albert Henry Munsell,Johannes Itten,Isaac Newton,,C,Lako,Teorija boje i dizajn
+"(Rok 2025) Kolor šema u kojoj se jedna boja koristi kao dominantna, a druge da je obogate je:",Trijadna,Analogna,Komplementarna,,B,Srednje,Teorija boje i dizajn
+"(Rok 2021, preformulisano) Od dvije fotografije istog cvijeta, manju saturaciju ima ona koja je:",Tamnija,Oštrija,Blijeđa i sivlja,,C,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) Prioritet u grafičkom dizajnu ima:,Elementi dizajna,Informacija,Boja,,B,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) Dimenzije boje su:,"Cyan, Magenta, Yellow i Black","Red, Green i Blue","Hue, Saturation i Value",,C,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) RGB kolor sistem se koristi u:,Štampi,Tipografiji,Ekranskim aplikacijama,,C,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) CMYK kolor sistem se koristi u:,VR headsetima,Ekranskim aplikacijama,Štampi,,C,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) RGB je:,Subtraktivni kolor model,Aditivni kolor model,,,B,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) CMYK je:,Subtraktivni kolor model,Aditivni kolor model,,,A,Lako,Teorija boje i dizajn
+(Baza ispitnih pitanja) Krug boja uveo je:,Sir Isaac Newton,Johannes Itten,Leonardo da Vinci,,A,Srednje,Teorija boje i dizajn
+(Baza ispitnih pitanja) Pravilo zlatne proporcije je:,(a−b)/a = a/b,(a+b)−c = a+b/c,(a+b)/a = a/b,,C,Srednje,Teorija boje i dizajn
+(Baza ispitnih pitanja) Perspektiva tri tačke ima:,Dvije tačke nestajanja na horizontu i jednu okomitu na horizont,Jednu tačku nestajanja na horizontu,Dvije tačke nestajanja na horizontu i vertikale koje ostaju paralelne,,A,Srednje,Teorija boje i dizajn
+(Baza ispitnih pitanja) Dizajn karaktera unificiran prema konzistentnim vizuelnim osobinama zove se:,Typeface,Design system,Font,,A,Srednje,Teorija boje i dizajn
+"(Baza ispitnih pitanja) Prema pravilu trećina, centri vizuelne pažnje su:",Lijevo ili desno od centra slike,Na vrhu slike,U centru slike,,A,Srednje,Teorija boje i dizajn
+(Stari rok) Hue označava:,Svjetloću,Zasićenje,Boju (nijansu),,C,Lako,Teorija boje i dizajn
+(Stari rok) Kolor šema koja koristi boju i dva susjeda njenog komplementa zove se:,Trijadna,Tetradna,Podijeljeni komplement,,C,Srednje,Teorija boje i dizajn
+"(Stari rok) Akcenat, ravnoteža, ritam i jedinstvo spadaju u:",Formalne sisteme kompozicije,Principe kompozicije i aranžmana prostora,Elemente dizajna,,B,Srednje,Teorija boje i dizajn
+"(Stari rok) Linija, kontura i tekstura spadaju u:",Principe kompozicije,Elemente dizajna,Formalne sisteme kompozicije,,B,Srednje,Teorija boje i dizajn
+(Generisano) Osnove današnje teorije boja postavio je Johannes Itten. Koliko boja ima njegov krug boja?,6,12,24,,B,Srednje,Teorija boje i dizajn
+(Generisano) Mjera udaljenosti između redova teksta u tipografiji zove se:,Kerning,Tracking,Leading,,C,Srednje,Teorija boje i dizajn
+(Generisano) Koliko pointa ima jedan inč?,12,72,6,,B,Srednje,Teorija boje i dizajn
+(Generisano) Kolor šema koja koristi tri boje jednako razmaknute na krugu boja je:,Analogna,Monohromatska,Trijadna,,C,Lako,Teorija boje i dizajn
+"(Generisano) Kompletan skup karaktera u bilo kakvom dizajnu, veličini, obliku i stilu zove se:",Kerning,Typeface,Font,,C,Srednje,Teorija boje i dizajn
+(Generisano) Pojava da ista boja izgleda drugačije zavisno od boje koja je pored ili ispod nje zove se:,Zlatni rez,Prostorna integracija,Simultani kontrast,,C,Tesko,Teorija boje i dizajn
+"(Generisano) Mreža, osnovni trougao, zlatni rez i pravilo trećina spadaju u:",Formalne sisteme kompozicije,Harmonije boja,Elemente dizajna,,A,Srednje,Teorija boje i dizajn
+(Generisano) Mjera udaljenosti između pojedinih slova zove se:,Leading,Baseline shift,Kerning,,C,Srednje,Teorija boje i dizajn
+(Generisano) Kolor šema koja koristi dva komplementarna para boja i smatra se najbogatijom je:,Tetradna,Monohromatska,Analogna,,A,Srednje,Teorija boje i dizajn
+(Rok 2025) U koju grupu načina modeliranja spada konstruktivna čvrsta geometrija (CSG)?,Proceduralno modeliranje,Granična reprezentacija,Zapreminska reprezentacija,,C,Srednje,Načini modeliranja
+(Rok 2021) Kod proceduralnog modeliranja geometrija se računa pomoću kompjuterskih procedura.,Netačno,Tačno,,,B,Lako,Načini modeliranja
+(Baza ispitnih pitanja) Način modeliranja gdje je objekat konstruisan iz skupa linija koje predstavljaju njegove ravne ivice zove se:,Granična reprezentacija,NURBS,Wireframe (žičani model),,C,Lako,Načini modeliranja
+(Baza ispitnih pitanja) Način modeliranja gdje je 3D objekat konstruisan od opisa njegovih površina naziva se:,Zapreminska reprezentacija,Žičani model,Granična reprezentacija,,C,Srednje,Načini modeliranja
+"(Baza ispitnih pitanja) Ako linija koja povezuje tačku unutar i tačku izvan poligona ima jedan presjek sa granicom poligona, poligon je:",Konveksan,Konkavan,,,A,Srednje,Načini modeliranja
+"(Baza ispitnih pitanja) Ako linija koja povezuje tačku unutar i tačku izvan poligona ima više presjeka sa granicom poligona, poligon je:",Konkavan,Konveksan,,,A,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) Metod konstruisanja objekta istezanjem poprečnog presjeka zove se:,Razvijena površina,Ekstrudiranje,Ruled površina,,B,Lako,Načini modeliranja
+(Baza ispitnih pitanja) Metod konstruisanja objekta rotiranjem poprečnog presjeka oko jedne od osa zove se:,Ekstrudiranje,Razvijena površina,Ruled površina,,B,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) String parametara koji se koristi u B-spline algoritmu zove se:,Kontrolni vektori,Bezierovi parametri,Knot vektori,,C,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) NURBS je skraćenica za:,Non-Uniform Rational B-Spline,Non-Uniform Rational Bezier Set,Non-Uniform Non-rational B-Spline,,A,Lako,Načini modeliranja
+(Baza ispitnih pitanja) Šeme zapreminskog modeliranja konstruišu objekte iz:,Kolekcije površina,Skupa linija koje predstavljaju ivice,Skupa 3D osnovnih zapremina,,C,Srednje,Načini modeliranja
+"(Baza ispitnih pitanja) Koncept fraktala definisan je jednačinom (N broj samosličnih dijelova, S faktor skaliranja, D dimenzija):",N = 1 − S^D,N = 1/S − D,N = 1/S^D,,C,Tesko,Načini modeliranja
+(Baza ispitnih pitanja) Koji objekat nije samosličan?,Sfera,Linija,Kocka,,A,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) Modeliranje fluida može se postići metodom:,Žičanog modela,Bezierovih površina,Soft objekata,,C,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) Šeme voksela imaju svoje aplikacije u:,Facijalnoj animaciji,Tipografiji,Medicinskoj dijagnostici,,C,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) Trimovane površine su implementirane u:,Sistemima za kompresiju slike,CAD sistemima,Motion capture sistemima,,B,Tesko,Načini modeliranja
+(Baza ispitnih pitanja) Konstruktivna čvrsta geometrija je u 3ds Max-u implementirana kroz:,Lofting operacije,Extruding operacije,Boolean operacije,,C,Srednje,Načini modeliranja
+(Baza ispitnih pitanja) Koji model ima najmanji broj vrhova?,Poligonalni model,NURBS model,Wireframe model,,B,Tesko,Načini modeliranja
+(Baza ispitnih pitanja) Osnovni koncept fraktala je:,Samo-identitet,Samo-kontinuitet,Samosličnost,,C,Lako,Načini modeliranja
+(Stari rok) Fraktali pripadaju grupi:,Granična reprezentacija,Zapreminska reprezentacija,Proceduralno modeliranje,,C,Srednje,Načini modeliranja
+"(Stari rok) Ako kocku skaliramo faktorom 0,5, na koliko samosličnih dijelova se ona dijeli?",2,4,8,,C,Srednje,Načini modeliranja
+(Generisano) Koliko tačaka definiše kvadratnu Bezierovu krivu?,Tri: dvije granične i jedna kontrolna,Devet kontrolnih tačaka,Četiri: dvije granične i dvije kontrolne,,A,Tesko,Načini modeliranja
+(Generisano) Koja je glavna prednost B-spline površina u odnosu na Bezierove?,Ne zahtijevaju kontrolne tačke,Uvijek imaju tačno devet kontrolnih tačaka,Pomjerena kontrolna tačka utiče samo na lokalni dio krive,,C,Tesko,Načini modeliranja
+(Generisano) Kako NeRF predstavlja scenu?,Kao skup eksplicitnih 3D Gaussovih primitiva,Kao skup voksela sa fiksnom bojom,Neuralna mreža mapira 3D poziciju i smjer gledanja u gustoću i boju,,C,Tesko,Načini modeliranja
+(Generisano) 3D Gaussian Splatting predstavlja scenu kao:,Žičani model,"Skup eksplicitnih 3D Gaussovih primitiva sa pozicijom, oblikom, bojom i neprozirnošću",Implicitnu neuralnu mrežu,,B,Srednje,Načini modeliranja
+(Generisano) Šta vrijedi za NeRF i Gaussian Splatting?,Nisu automatski editabilni poligonalni modeli; mesh je zaseban korak,Ne zahtijevaju fotografije scene,Direktno daju poligonalni mesh spreman za uređivanje,,A,Srednje,Načini modeliranja
+(Generisano) Koji korak u rekonstrukciji NeRF i Gaussian Splatting scene procjenjuje položaje kamera?,Structure-from-Motion,RLE kompresija,Backface culling,,A,Tesko,Načini modeliranja
+(Generisano) Koja od dvije neuralne metode je pogodnija za prikaz u realnom vremenu?,Gaussian Splatting,NeRF,,,A,Srednje,Načini modeliranja
+(Generisano) Ko je prvi prikazao fraktalne slike na IBM kompjuteru 1980. godine?,Benoit Mandelbrot,Johannes Itten,Ivan Sutherland,,A,Srednje,Načini modeliranja
+"(Generisano) Šema prostorne podjele u kojoj se kocka dijeli na osam manjih kocki, a one dalje na po osam, zove se:",Ruled površina,Soft objekat,Oktstablo,,C,Srednje,Načini modeliranja
+(Rok 2025) Koliko ima Nielsenovih heuristika?,5,10,8,,B,Lako,Dizajn korisničkog interfejsa
+"(Rok 2025) Prema 8 zlatnih pravila UI dizajna, kratkoročna memorija čovjeka može zadržati:",Tri plus minus jedan komad informacije,Dvanaest komada informacije,Sedam plus minus dva komada informacije,,C,Srednje,Dizajn korisničkog interfejsa
+"(Rok 2025) Smjernice za dizajn korisničkog interfejsa za unos podataka (konzistentnost transakcija, minimalne ulazne akcije, minimalno opterećenje memorije, kompatibilnost unosa i prikaza, fleksibilnost) definisali su:",Smith i Mosier,National Cancer Institute,Jakob Nielsen,,A,Srednje,Dizajn korisničkog interfejsa
+"(Rok 2025) Vrijeme učenja, brzina izvršavanja, greške korisnika, zadržavanje i subjektivno zadovoljstvo su:",Zlatna pravila UI dizajna,Nielsenove heuristike,Mjere upotrebljivosti,,C,Srednje,Dizajn korisničkog interfejsa
+(Rok 2021) Šta predstavlja univerzalna upotrebljivost u kontekstu dizajna korisničkog interfejsa?,Interfejs koji je prilagođen potrebama različitih korisnika,Interfejs koji se može upotrijebiti u bilo kojoj aplikaciji,Interfejs koji je prilagođen svakoj namjeni,,A,Lako,Dizajn korisničkog interfejsa
+(Rok 2021) Šta od navedenog NIJE jedno od 8 zlatnih pravila dizajna korisničkog interfejsa?,Spriječiti greške,Povećati opterećenje kratkoročne memorije,Dozvoliti lako obrtanje akcija,,B,Lako,Dizajn korisničkog interfejsa
+(Stari rok) Nedostatak prirodnog jezika kao načina interakcije je:,Zahtijeva učenje sintakse,Troši prostor na ekranu,Nepokazivanje konteksta,,C,Tesko,Dizajn korisničkog interfejsa
+(Generisano) Ko je autor 8 zlatnih pravila UI dizajna?,Jakob Nielsen,John Brooke,Ben Shneiderman,,C,Srednje,Dizajn korisničkog interfejsa
+(Generisano) SUS (System Usability Scale) sadrži:,26 parova pridjeva sa skalom od 7 pozicija,10 tvrdnji sa skalom odgovora od 1 do 5,6 dimenzija ocijenjenih od 0 do 100,,B,Srednje,Dizajn korisničkog interfejsa
+"(Generisano) Kod SUS-a, kako se računa doprinos neparne tvrdnje?",5 minus odgovor,Odgovor minus 1,"Odgovor puta 2,5",,B,Tesko,Dizajn korisničkog interfejsa
+"(Generisano) Odgovori na SUS tvrdnje 1 do 10 su 4, 2, 4, 2, 5, 1, 4, 2, 4, 2. Koliki je SUS rezultat?",32,80,68,,B,Tesko,Dizajn korisničkog interfejsa
+(Generisano) Koliki je približno referentni prosjek SUS rezultata?,50,68,100,,B,Tesko,Dizajn korisničkog interfejsa
+(Generisano) Koliko dimenzija ima UEQ (User Experience Questionnaire)?,10,6,8,,B,Srednje,Dizajn korisničkog interfejsa
+"(Generisano) Kod NASA-TLX metode, niži rezultat znači:",Lošiju upotrebljivost,Manje subjektivno radno opterećenje,Veće zadovoljstvo izgledom,,B,Srednje,Dizajn korisničkog interfejsa
+(Generisano) Koji zakon kaže da vrijeme izbora cilja zavisi od udaljenosti i veličine cilja?,Fittsov zakon,Lambertov zakon,Hick–Hymanov zakon,,A,Srednje,Dizajn korisničkog interfejsa
+(Generisano) Koji zakon kaže da vrijeme izbora raste s brojem i složenošću opcija?,Zakon zlatnog reza,Hick–Hymanov zakon,Fittsov zakon,,B,Srednje,Dizajn korisničkog interfejsa
+(Generisano) Koji ISO standard opisuje pristup dizajnu usmjeren na čovjeka (human-centred design)?,ISO 9241-210,ISO 9001,ISO 27001,,A,Tesko,Dizajn korisničkog interfejsa
+"(Generisano) Kod life-critical sistema (kontrola leta, nuklearni reaktori) vrijedi:",Lakoća učenja je važnija od pouzdanosti,Najvažnije je da interfejs bude zabavan,"Dugi periodi treninga su prihvatljivi, a zadovoljstvo korisnika nije prioritet",,C,Srednje,Dizajn korisničkog interfejsa
+"(Generisano) Prema Section 508, informacija koja je uočljiva u boji treba da bude:",Prikazana samo na ekranima visoke rezolucije,Jednako uočljiva i bez boje,Uvijek crvena,,B,Srednje,Dizajn korisničkog interfejsa
+(Generisano) Ko je autor SUS skale?,John Brooke,Ben Shneiderman,Jakob Nielsen,,A,Tesko,Dizajn korisničkog interfejsa
+(Rok 2021) Koja od sljedećih relacija je tačna u kontekstu razvoja igara?,Mehanika igre + input od igrača = događaj,Input igrača = mehanika igre + događaj,Događaj + input od igrača = mehanika igre,,A,Lako,Razvoj igara
+"(Rok 2021, preformulisano) U koju fazu razvoja igre spada marketing?",Konceptualizacija,Programiranje,Finalizacija i distribucija,,C,Srednje,Razvoj igara
+"(Rok 2021, preformulisano) Na grafu vještine igrača i težine zadatka, područje gdje je vještina velika, a težina mala predstavlja:",Flow,Dosadu,Anksioznost,,B,Srednje,Razvoj igara
+"(Generisano) Kada je igrač nevješt, a zadatak pretežak, igrač postaje:",Ulazi u Flow stanje,Dosađuje se,Anksiozan i frustriran,,C,Srednje,Razvoj igara
+"(Generisano) Kada se vještina igrača i težina zadatka izbalansiraju, igrač ulazi u stanje:",Flow,Dosade,Anksioznosti,,A,Lako,Razvoj igara
+(Generisano) Imerzija u igri je:,Brzina renderovanja scene,Broj nivoa u igri,Momenat kada oslabi mentalna barijera između realnog sebe i avatara,,C,Srednje,Razvoj igara
+(Generisano) Kod koje igre je neizvjesnost u akcijama drugih igrača?,Poker,Igra na sreću s kockicom,Šah,,C,Tesko,Razvoj igara
+(Generisano) Komponenta poznatog u igri znači da:,Igra ima određen broj pravila koja su prosječnom igraču poznata pri prvom pokretanju,Svaki nivo ima potpuno nova pravila,Igrač mora poznavati programiranje,,A,Srednje,Razvoj igara
+"(Generisano) Zvuk koraka, škripanje vrata ili kiša u igri su primjer muzike koja je:",Pozadinska,Nediegetička,Diegetička,,C,Tesko,Razvoj igara
+(Generisano) Koja je posljednja od četiri faze razvoja igara?,Finalizacija i distribucija,Konceptualizacija,Umjetnički dio,,A,Srednje,Razvoj igara
+(Generisano) Game engine koji koristi Blueprint i C++ i poznat je po fotorealizmu je:,Godot 4,Unreal Engine 5,GameMaker,,B,Lako,Razvoj igara
+(Generisano) Koji game engine je otvorenog koda (open source)?,Godot 4,Unity,Unreal Engine 5,,A,Srednje,Razvoj igara
+(Generisano) Game engine namijenjen prvenstveno 2D igrama je:,Unreal Engine 5,GameMaker,HDRP,,B,Srednje,Razvoj igara
+(Generisano) Šta spada u kreativni (umjetnički) dio razvoja igara?,Optimizacija mrežnog koda,Distribucija igre na tržište,"Kreiranje likova, nivoa, animacija i muzike",,C,Lako,Razvoj igara
+(Generisano) Fokalne tačke u dizajnu nivoa se najčešće izdvajaju iz okoline pomoću principa:,Simetrije,Zlatnog reza,Kontrasta,,C,Srednje,Razvoj igara
+"(Generisano) Pri planiranju igre treba osigurati da strategije budu balansirane, što znači:",Da svi igrači uvijek pobjeđuju,Da ne postoji savršena strategija koja u većini slučajeva vodi do pobjede,Da igra nema pravila,,B,Srednje,Razvoj igara
+(Generisano) Mehanika igre predstavlja:,"Pravila igre, tj. kako igra radi",Muziku u igri,Grafiku i modele u igri,,A,Lako,Razvoj igara
+(Rok 2025) Koji collider u Unity-u ne zavisi od oblika objekta?,Mesh collider,Primitivni collider,,,B,Srednje,Unity
+(Rok 2025) Mogu li se instance prefab-a modifikovati?,Ne,Da,,,B,Lako,Unity
+(Rok 2025) Bakovane teksture osvjetljenja u Unity-u se smještaju u:,Frame bafer,Prefab,Lightmap,,C,Srednje,Unity
+(Rok 2025) Reflection probe koja je unaprijed preračunata i ne mijenja se dinamički je tipa:,Baked,Realtime,Custom,,A,Srednje,Unity
+(Rok 2025) Tip reflection probe kod kojeg možemo dodati objekte koji nisu označeni kao Reflection Probe Static je:,Realtime,Custom,Baked,,B,Tesko,Unity
+(Rok 2025) Postavka osvjetljenja koja se koristi za dramatične efekte je:,Ambient lighting,3 points lighting,1 point lighting,,C,Srednje,Unity
+(Rok 2021) Svaki objekat koji je aktivan u trenutno otvorenoj sceni naziva se:,Asset,GameObject,Prefab,,B,Lako,Unity
+(Rok 2021) Unity se može koristiti za kreiranje filmova.,Tačno,Netačno,,,A,Lako,Unity
+"(Rok 2021, preformulisano) Polje Position u Inspectoru objekta je dio:",Jedne globalne varijable,Jednog GameObjecta,Jedne komponente (Transform),,C,Srednje,Unity
+"(Rok 2021, preformulisano) U skripti je deklarisano public GameObject var1. Šta se može proslijediti za var1?",Samo kamera,Samo objekat tipa Text,"Bilo koji objekat iz scene, uključujući prefab ili UI objekat",,C,Tesko,Unity
+"(Rok 2021, preformulisano) U skripti je deklarisano public Text var2. Šta se može proslijediti za var2?",Samo objekat tipa Text,Bilo koji objekat dodan u scenu,Prefab importovan u .fbx formatu,,A,Tesko,Unity
+"(Rok 2021, preformulisano) Inspector koji sadrži polje On Click () pripada komponenti:",Terrain,Button,Particle system,,B,Srednje,Unity
+(Generisano) Koju komponentu treba dodati objektu da bi reagovao na fizikalne pojave poput gravitacije?,Collider,Transform,Rigidbody,,C,Lako,Unity
+"(Generisano) Koji collider prati mrežu objekta, ali je računski zahtjevniji?",Box collider,Mesh collider,Sphere collider,,B,Srednje,Unity
+(Generisano) Collider koji registruje preklapanje bez standardnog fizičkog sudara zove se:,Mesh collider,Trigger collider,Capsule collider,,B,Srednje,Unity
+(Generisano) Koje svjetlo u Unity-u se koristi za simulaciju sunčevog svjetla?,Spot light,Directional light,Point light,,B,Lako,Unity
+(Generisano) Koje svjetlo se u Unity-u može koristiti samo bake-ano u lightmape?,Point light,Area light,Directional light,,B,Tesko,Unity
+"(Generisano) Light probes, za razliku od lightmapa, smještaju informaciju o:",Boji materijala,Svjetlu koje dotiče površinu,Svjetlu koje prolazi kroz prazan prostor u sceni,,C,Tesko,Unity
+(Generisano) Proces u kojem Unity unaprijed izračunava osvjetljenje i smješta ga u lightmapu zove se:,Rendering u realnom vremenu,Baking,Culling,,B,Srednje,Unity
+(Generisano) Koju komponentu ima svaki GameObject obavezno?,Collider,Transform,Rigidbody,,B,Lako,Unity
+"(Generisano) Render pipeline u Unity-u namijenjen skalabilnoj grafici za mobilne, desktop i mnoge XR projekte je:",HDRP,URP,Built-in,,B,Srednje,Unity
+(Generisano) Do kada traje podrška za Unity 6.3 LTS verziju?,Do decembra 2026.,Do decembra 2027.,Do decembra 2030.,,B,Tesko,Unity
+(Generisano) U kojem folderu Unity projekta su smješteni svi fajlovi koji se koriste u projektu?,Assets,Prefabs,Scenes,,A,Lako,Unity
+(Generisano) Šta je prefab u Unity-u?,Vrsta svjetla,Predložak objekta sačuvan kao asset za ponovnu upotrebu,Komponenta za detekciju kolizije,,B,Lako,Unity
+(Rok 2021) Modifiers u Blenderu predstavljaju:,Korisnički definisane operacije kojima se dodaju efekti na postojeće objekte,Automatske operacije za kreiranje novih objekata,Automatske operacije kojima se mogu dodati određeni efekti na postojeće objekte,,C,Srednje,Blender
+"(Rok 2021) Da bismo na postojeći objekat dodali određeni broj novih verteksa, to radimo u:",Pose mode,Object mode,Edit mode,,C,Lako,Blender
+"(Rok 2021, preformulisano) Prikaz modela u kojem se vide samo ocrtane ivice objekta zove se:",Solid prezentacija modela,Render prezentacija modela,Wireframe prezentacija modela,,C,Lako,Blender
+(Generisano) Koji shader u Blenderu se koristi za mat površine?,Diffuse,Glossy,Glass,,A,Lako,Blender
+"(Generisano) Koji shader se koristi za objekte koji isijavaju svjetlost, poput lampe ili LED panela?",Transparent,Emission,Diffuse,,B,Lako,Blender
+"(Generisano) Kod Glossy shadera, što je vrijednost Roughness manja:",Objekat je providniji,Objekat je sjajniji,Objekat je mutniji,,B,Srednje,Blender
+(Generisano) Svjetlo u Blenderu koje osvjetljava u jednom pravcu konstantnim intenzitetom koji ne opada s udaljenošću je:,Point,Sun,Spot,,B,Srednje,Blender
+"(Generisano) Svjetlo koje osvjetljava scenu u svim pravcima podjednako, poput sijalice, a sjene imaju oblik lepeze je:",Area,Point,Sun,,B,Lako,Blender
+(Generisano) Svjetlo koje emituje zrake u obliku kupe u jednom pravcu je:,Sun,Spot,Point,,B,Lako,Blender
+(Generisano) Koje svjetlo u Blenderu proizvodi sjene sa mekim granicama i oponaša izvore poput TV-a ili panela?,Sun,Spot,Area,,C,Srednje,Blender
+"(Generisano) U postavci scene sa tri svjetla, glavno svjetlo (key light) obično zaklapa ugao od:",45° u odnosu na kameru i objekat,180° u odnosu na kameru,90° sa pozadinskim svjetlom iza objekta,,A,Tesko,Blender
+(Generisano) Uloga fill svjetla u postavci sa tri svjetla je:,Da bude najjači izvor svjetla,Da istakne rub objekta od pozadine,Da ublaži sjene i popuni dio scene gdje ne dopire glavno svjetlo,,C,Srednje,Blender
+(Generisano) Uloga pozadinskog svjetla (back light) u postavci sa tri svjetla je:,Da učini objekat vidljivim,Da ublaži oštre sjene,Da istakne granice objekta i odvoji ga od pozadine,,C,Srednje,Blender
+"(Generisano) Koji modifier dodaje debljinu objektu, npr. ravnoj plohi (Plane)?",Solidify,Decimate,Mirror,,A,Srednje,Blender
+"(Generisano) Koji modifier izvršava operacije unije, presjeka ili razlike nad dva objekta?",Bevel,Boolean,Array,,B,Lako,Blender
+(Generisano) Koji modifier dijeli face-ove na više manjih i time kreira glađu prezentaciju objekta?,Subdivision Surface,Solidify,Decimate,,A,Srednje,Blender
+(Generisano) Koji modifier smanjuje broj verteksa uz što manje mijenjanje izgleda objekta?,Decimate,Subdivision Surface,Array,,A,Srednje,Blender
+(Generisano) Prečica G u Blenderu služi za:,Translaciju (pomjeranje),Rotaciju,Skaliranje,,A,Lako,Blender
+(Generisano) Koja je razlika između Reference image i Background image u Blenderu?,"Background image se vidi u finalnom renderu, a Reference image ne",Reference image se vidi samo s prednje strane,"Reference image se vidi s obje strane, a Background image samo s prednje strane",,C,Tesko,Blender
+"(Generisano) Koji render engine u Blenderu je do 12 puta brži, ali ne uvijek realističniji?",Cycles,Eevee,,,B,Srednje,Blender
+"(Generisano) Prema tutorijalu, gdje se isključuje ugrađeno pozadinsko World osvjetljenje u Cycles renderu?","Object Properties, Visibility","World Properties, Surface, Background, Disconnect/Remove","Render Properties, Film, Transparent",,B,Tesko,Blender
+(Generisano) Ivice po kojima se objekat razlaže na 2D ravan pri UV mapiranju zovu se:,Seam (šav),Knot vektori,Loop cut,,A,Srednje,Blender

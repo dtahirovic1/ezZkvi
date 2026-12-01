@@ -17,7 +17,7 @@
         (backController == pageController && (pageAction == "Edit" || pageAction == "Details" || pageAction == "Delete" || pageAction == "Create") ? "Index" : "Dashboard");
     var pageDescription = ViewData["PageDescription"]?.ToString() ??
         (pageController == "Student" && pageAction == "Prepare" ? "Odaberi predmet, oblast i vježbaj svojim tempom." :
-        pageController == "Student" && pageAction.Contains("Simulation", StringComparison.OrdinalIgnoreCase) || pageController == "Student" && pageAction == "Simulate" ? "18 pitanja. 15 minuta. Provjeri svoje znanje u uslovima ispita." :
+        pageController == "Student" && pageAction.Contains("Simulation", StringComparison.OrdinalIgnoreCase) || pageController == "Student" && pageAction == "Simulate" ? "15 minuta. Provjeri svoje znanje u uslovima ispita." :
         pageController == "Feedback" && pageAction == "Create" ? "Podijeli prijedlog pitanja ili prijavi problem." :
         pageController == "Leaderboard" ? "Uporedi rezultate i prati rang-listu." :
         pageController == "Content" || pageController == "Moderator" && pageAction == "Content" ? "Uređivanje pitanja, oblasti i predmeta." :

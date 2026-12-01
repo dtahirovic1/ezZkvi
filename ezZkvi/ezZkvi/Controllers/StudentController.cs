@@ -22,6 +22,21 @@ namespace ezZkvi.Controllers
         private const decimal PoeniZaNetacanOdgovor = -0.05m;
         private const double OznakaPreskocenogPitanja = -1;
 
+        // Kviz iz svih oblasti predmeta: sesija nema OblastId, pitanja se biraju ravnomjerno po oblastima.
+        private const int SveOblastiId = 0;
+        private const string SveOblastiNaziv = "Sve oblasti";
+        private const int BrojPitanjaSveOblasti = 10;
+        private const decimal PoeniZaTacanSveOblasti = 2m;
+        private const decimal PoeniZaNetacanSveOblasti = -1m;
+
+        private static bool JeSveOblasti(KvizSesija sesija) => !sesija.OblastId.HasValue;
+
+        private static decimal PoeniZaTacan(KvizSesija sesija) =>
+            JeSveOblasti(sesija) ? PoeniZaTacanSveOblasti : sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor;
+
+        private static decimal PoeniZaNetacan(KvizSesija sesija) =>
+            JeSveOblasti(sesija) ? PoeniZaNetacanSveOblasti : sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor;
+
         public StudentController(ApplicationDbContext context, ScoreService score)
         {
             _context = context;
@@ -76,18 +91,20 @@ namespace ezZkvi.Controllers
                 .ToListAsync();
         }
 
-        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int oblastId)
+        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId)
         {
+            var sveOblasti = !oblastId.HasValue;
             var predmet = await _context.Predmet.FindAsync(predmetId);
-            var oblast = await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId && o.PredmetId == predmetId);
+            var oblast = sveOblasti ? null : await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId && o.PredmetId == predmetId);
 
             var model = new SimulacijaKvizaViewModel
             {
                 PredmetId = predmetId,
                 PredmetNaziv = predmet?.Naziv ?? "Odabrani predmet",
                 OblastId = oblastId,
-                OblastNaziv = oblast?.Naziv,
-                BrojPitanja = SistemskiBrojPitanja,
+                OblastNaziv = sveOblasti ? SveOblastiNaziv : oblast?.Naziv,
+                SveOblasti = sveOblasti,
+                BrojPitanja = sveOblasti ? BrojPitanjaSveOblasti : SistemskiBrojPitanja,
                 VremenskoOgranicenjeMinuta = VremenskoOgranicenjeMinuta,
                 StartedAtUtcTicks = DateTime.UtcNow.Ticks,
                 Predmeti = await GetPredmetiZaSimulacijuAsync(predmetId),
@@ -100,14 +117,14 @@ namespace ezZkvi.Controllers
                 return model;
             }
 
-            if (oblast == null)
+            if (!sveOblasti && oblast == null)
             {
                 model.ErrorMessage = "Odabrana oblast ne pripada predmetu.";
                 return model;
             }
 
             var svaPitanja = await _context.Pitanje
-                .Where(p => p.PredmetId == predmetId && p.OblastId == oblastId)
+                .Where(p => p.PredmetId == predmetId && (sveOblasti || p.OblastId == oblastId))
                 .ToListAsync();
 
             var pitanjeIds = svaPitanja.Select(p => p.Id).ToList();
@@ -120,15 +137,26 @@ namespace ezZkvi.Controllers
                 .GroupBy(o => o.PitanjeId)
                 .ToDictionary(g => g.Key, g => g.ToList());
 
+            // Kviz iz svih oblasti dozvoljava i pitanja sa 2 ili 3 ponuđena odgovora.
             var validnaPitanja = svaPitanja
                 .Where(p => odgovoriPoPitanju.ContainsKey(p.Id)
-                            && odgovoriPoPitanju[p.Id].Count == 4
+                            && (sveOblasti
+                                ? odgovoriPoPitanju[p.Id].Count is >= 2 and <= 4
+                                : odgovoriPoPitanju[p.Id].Count == 4)
                             && odgovoriPoPitanju[p.Id].Count(o => o.IsTacan) == 1)
                 .ToList();
 
-            var odabranaPitanja = SelectQuestionsByDifficulty(validnaPitanja);
+            var odabranaPitanja = sveOblasti
+                ? SelectQuestionsEvenlyByArea(validnaPitanja, BrojPitanjaSveOblasti)
+                : SelectQuestionsByDifficulty(validnaPitanja);
 
-            if (odabranaPitanja.Count < SistemskiBrojPitanja)
+            if (sveOblasti && odabranaPitanja.Count < BrojPitanjaSveOblasti)
+            {
+                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {BrojPitanjaSveOblasti} validnih pitanja u predmetu. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor.";
+                return model;
+            }
+
+            if (!sveOblasti && odabranaPitanja.Count < SistemskiBrojPitanja)
             {
                 model.ErrorMessage = "Za simulaciju je potrebno najmanje 18 validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor.";
                 return model;
@@ -191,6 +219,25 @@ namespace ezZkvi.Controllers
                 .ToList();
 
             return model;
+        }
+
+        // Kružno uzima po jedno pitanje iz svake oblasti (nasumičnim redom) dok ne skupi traženi broj,
+        // pa se oblasti razlikuju najviše za jedno pitanje dok god imaju dovoljno pitanja.
+        private static List<Pitanje> SelectQuestionsEvenlyByArea(List<Pitanje> svaPitanja, int broj)
+        {
+            var poOblastima = Shuffle(svaPitanja.GroupBy(p => p.OblastId).Select(g => new Queue<Pitanje>(Shuffle(g))));
+            var selected = new List<Pitanje>();
+
+            while (selected.Count < broj && poOblastima.Any(q => q.Count > 0))
+            {
+                foreach (var oblast in poOblastima)
+                {
+                    if (selected.Count == broj) break;
+                    if (oblast.TryDequeue(out var pitanje)) selected.Add(pitanje);
+                }
+            }
+
+            return Shuffle(selected);
         }
 
         private static List<Pitanje> SelectQuestionsByDifficulty(List<Pitanje> svaPitanja)
@@ -341,7 +388,8 @@ namespace ezZkvi.Controllers
                 PredmetId = sesija.PredmetId,
                 PredmetNaziv = sesija.Predmet?.Naziv ?? "Odabrani predmet",
                 OblastId = sesija.OblastId,
-                OblastNaziv = sesija.Oblast?.Naziv,
+                OblastNaziv = JeSveOblasti(sesija) ? SveOblastiNaziv : sesija.Oblast?.Naziv,
+                SveOblasti = JeSveOblasti(sesija),
                 BrojPitanja = stavke.Count,
                 VremenskoOgranicenjeMinuta = sesija.VremenskoOgranicenje,
                 PreostaloSekundi = (int)(deadline - DateTime.UtcNow).TotalSeconds,
@@ -478,7 +526,7 @@ namespace ezZkvi.Controllers
             var netacno = vecObradjena ? sesija.BrojNetacnih : stavke.Count(x => x.OdgovorId.HasValue && x.Tacno == 0);
             var neodgovoreno = vecObradjena ? sesija.BrojPreskocenih : stavke.Count(x => !x.OdgovorId.HasValue);
             var ostvareniPoeni = vecObradjena ? sesija.OsvojeniPoeni : Math.Max(0m, Math.Round(stavke.Sum(x => x.BrojBodova), 2));
-            var maksimalniPoeniZaSesiju = vecObradjena ? sesija.MaksimalniPoeni : Math.Round(sesija.TraziBrojPitanja * (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor), 2);
+            var maksimalniPoeniZaSesiju = vecObradjena ? sesija.MaksimalniPoeni : Math.Round(sesija.TraziBrojPitanja * PoeniZaTacan(sesija), 2);
 
             var procenat = maksimalniPoeniZaSesiju == 0
                 ? 0
@@ -604,7 +652,7 @@ namespace ezZkvi.Controllers
 
                 sesijaPitanje.OdgovorId = odgovor.Id;
                 sesijaPitanje.Tacno = odgovor.IsTacan ? 1 : 0;
-                sesijaPitanje.BrojBodova = odgovor.IsTacan ? (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor) : (sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor);
+                sesijaPitanje.BrojBodova = odgovor.IsTacan ? PoeniZaTacan(sesija) : PoeniZaNetacan(sesija);
                 break;
             }
 
@@ -800,7 +848,7 @@ namespace ezZkvi.Controllers
 
                 model.AktivnaSesijaId = aktivnaSesija.ID;
                 model.AktivnaSesijaPredmetNaziv = aktivnaSesija.Predmet?.Naziv ?? "Odabrani predmet";
-                model.AktivnaSesijaOblastNaziv = aktivnaSesija.Oblast?.Naziv;
+                model.AktivnaSesijaOblastNaziv = JeSveOblasti(aktivnaSesija) ? SveOblastiNaziv.ToLower() : aktivnaSesija.Oblast?.Naziv;
                 model.PreostaloSekundi = (int)(deadline - DateTime.UtcNow).TotalSeconds;
             }
 
@@ -836,7 +884,8 @@ namespace ezZkvi.Controllers
                 return RedirectToAction(nameof(Simulate));
             }
 
-            var oblastValidna = await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value);
+            var sveOblasti = model.OblastId.Value == SveOblastiId;
+            var oblastValidna = sveOblasti || await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value);
             if (!oblastValidna)
             {
                 TempData["SimulationError"] = "Odabrana oblast ne pripada odabranom predmetu.";
@@ -866,7 +915,7 @@ namespace ezZkvi.Controllers
                 await FinishSimulationAndBuildResultAsync(sesija.ID);
             }
 
-            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, model.OblastId.Value);
+            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, sveOblasti ? null : model.OblastId.Value);
 
             if (!string.IsNullOrWhiteSpace(simulationModel.ErrorMessage))
             {
@@ -1028,7 +1077,7 @@ namespace ezZkvi.Controllers
 
             sesijaPitanje.OdgovorId = odgovor.Id;
             sesijaPitanje.Tacno = odgovor.IsTacan ? 1 : 0;
-            sesijaPitanje.BrojBodova = odgovor.IsTacan ? (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor) : (sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor);
+            sesijaPitanje.BrojBodova = odgovor.IsTacan ? PoeniZaTacan(sesija) : PoeniZaNetacan(sesija);
 
             await _context.SaveChangesAsync();
 

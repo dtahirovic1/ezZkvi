@@ -138,6 +138,18 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
+    // Pitanja iz Računarske grafike; greška ovdje ne smije spriječiti pokretanje aplikacije.
+    var seedLogger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    try
+    {
+        var dodano = await RgSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
+        seedLogger.LogInformation("RG seed: dodano {Dodano} pitanja.", dodano);
+    }
+    catch (Exception ex)
+    {
+        seedLogger.LogError(ex, "RG seed nije uspio.");
+    }
+
 }
 
 app.Run();

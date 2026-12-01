@@ -18,6 +18,9 @@ namespace ezZkvi.ViewModels
         public int? OblastId { get; set; }
         public string? OblastNaziv { get; set; }
 
+        // Kviz iz svih oblasti predmeta (ravnomjerno), sa bodovanjem +2 / -1 / 0.
+        public bool SveOblasti { get; set; }
+
         public int BrojPitanja { get; set; } = 18;
         public int VremenskoOgranicenjeMinuta { get; set; } = 15;
 
