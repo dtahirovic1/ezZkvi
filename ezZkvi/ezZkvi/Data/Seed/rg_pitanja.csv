@@ -9,13 +9,13 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Baza ispitnih pitanja) Tečni kristal je otkriven:,1988.,1998.,1888.,,C,Srednje,Displeji
 "(Rok 2021, preformulisano) Šta od navedenog je kompjuterski displej sistem?",LCD,Z-buffer,NURBS,RLE,A,Lako,Displeji
 (Generisano) Koja je glavna prednost kapacitivnog ekrana na dodir?,Registruje dodir bilo kojim predmetom,Radi i kad korisnik nosi rukavice,Registruje višestruke dodire,,C,Srednje,Displeji
-(Generisano) Glavna mana kapacitivnog ekrana na dodir je:,Ne radi ako korisnik nosi rukavice ili dodiruje predmetom koji nije prst,"Zahtijeva pritisak, a ne samo dodir",Ne podržava višestruki dodir,,A,Srednje,Displeji
-(Generisano) Koja je mana rezistivnog ekrana na dodir?,Ne radi s rukavicama,Ne registruje vrh olovke,Zahtijeva pritisak i ne podržava povlačenje ni višestruki dodir,,C,Srednje,Displeji
+(Generisano) Glavna mana kapacitivnog ekrana na dodir je:,Ne radi s rukavicama ni s predmetom koji nije prst,"Zahtijeva jači pritisak na ekran, a ne samo lagani dodir",Ne može registrovati više dodira u isto vrijeme,,A,Srednje,Displeji
+(Generisano) Koja je mana rezistivnog ekrana na dodir?,Ne radi kada korisnik nosi rukavice ili koristi olovku,Registruje samo dodir provodljivim predmetom poput prsta,Zahtijeva pritisak i ne podržava povlačenje ni višestruki dodir,,C,Srednje,Displeji
 (Generisano) Koji je najskuplji od sistema ekrana na dodir obrađenih na predavanju?,Površinski akustični talasi,Rezistivni,Kapacitivni,,A,Tesko,Displeji
 (Generisano) Koji sistem ekrana na dodir je pogodan za instalaciju vani jer podržava dodir bilo kojim objektom?,Infrared LED,Površinski akustični talasi,Kapacitivni,,A,Srednje,Displeji
-(Generisano) Kod kolor LCD ekrana svaki piksel je načinjen od:,Jedne ćelije tečnog kristala,Tri fosforne tačke uređene u trougao,"Tri ćelije tečnog kristala sa crvenim, zelenim i plavim filterom",,C,Srednje,Displeji
+(Generisano) Kod kolor LCD ekrana svaki piksel je načinjen od:,Jedne ćelije tečnog kristala koja mijenja boju prema naponu,Tri fosforne tačke uređene u trougao koje pogađa snop elektrona,"Tri ćelije tečnog kristala sa crvenim, zelenim i plavim filterom",,C,Srednje,Displeji
 (Generisano) Tanki film tranzistor (TFT) kojim se aktivira svaka ćelija LCD ekrana poznat je i kao:,Backlight,Aktivna matrica,Frame bafer,,B,Srednje,Displeji
-(Generisano) Koliko fosfora i elektronskih topova ima kolor CRT monitor za svaki piksel?,Tri fosfora i jedan top,Jedan fosfor i jedan top,Tri fosfora i tri elektronska topa,,C,Srednje,Displeji
+(Generisano) Koliko fosfora i elektronskih topova ima kolor CRT monitor za svaki piksel?,Tri fosfora i jedan elektronski top,Jedan fosfor i tri elektronska topa,Tri fosfora i tri elektronska topa,,C,Srednje,Displeji
 "(Generisano) Kod light field displeja umjesto jedne boje po pikselu uvodi se boja za svaki pravac emitovanja, pa slika postaje:",Jednodimenzionalna,Trodimenzionalna,Četverodimenzionalna,,C,Tesko,Displeji
 "(Generisano) Tehnika u kojoj se jedan bafer prikazuje na ekranu dok se u drugi crta, pa se zamijene, zove se:",Double buffering,Supersampling,Raster scan,,A,Srednje,Displeji
 (Generisano) Memorijski bafer u kojem raster scan sistemi čuvaju intenzitete piksela zove se:,Lightmap,Z-buffer,Frame bafer,,C,Srednje,Displeji
@@ -29,11 +29,11 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Rok 2021) Kreirate Augmented Reality vizit karticu. Koristit ćete:,Markerless AR,Marker based AR,Location based AR,,B,Srednje,VR i AR
 (Rok 2021) Za outside-in praćenje vrijedi:,"Kamera je na objektu koji se pomjera, a markeri su statični",I kamere i markeri se pomjeraju zajedno s korisnikom,"Kamere su statične, a markeri su postavljeni na objekat koji se prati",,C,Tesko,VR i AR
 "(Rok 2021, preformulisano) Šta je od navedenog simptom VR sicknessa?",Nagon za povraćanje,Ubrzan rad srca od uzbuđenja zbog pobjede,Poboljšan fokus,,A,Lako,VR i AR
-(Generisano) HTC Vive prati pokret i poziciju korisnika pomoću:,Lighthouse trackinga sa vanjskim kutijama sa senzorima,GPS lokacije,Samo kamera ugrađenih u headset,,A,Srednje,VR i AR
-(Generisano) Head mounted displej mapira na virtuelno okruženje:,Samo pokrete očiju,Samo glas korisnika,Pokrete glave i ruku korisnika,,C,Lako,VR i AR
+(Generisano) HTC Vive prati pokret i poziciju korisnika pomoću:,Lighthouse trackinga sa vanjskim kutijama sa senzorima,GPS lokacije i žiroskopa ugrađenog u kontrolere,Isključivo kamera koje su ugrađene u sam headset,,A,Srednje,VR i AR
+(Generisano) Head mounted displej mapira na virtuelno okruženje:,Pokrete očiju i izraze lica korisnika,Glasovne komande i disanje korisnika,Pokrete glave i ruku korisnika,,C,Lako,VR i AR
 (Generisano) Koji Unity paket se koristi za razvoj AR funkcija na podržanim mobilnim uređajima?,Cinemachine,AR Foundation,HDRP,,B,Srednje,VR i AR
 (Generisano) Šta je od navedenog UX izazov specifičan za XR interfejse?,Cybersickness,Kerning,RLE kompresija,,A,Lako,VR i AR
-(Generisano) Koja je razlika između VR i AR?,"VR koristi kameru telefona, a AR uvijek zahtijeva headset","VR je potpuno virtuelno okruženje, a kod AR realni svijet ostaje vidljiv uz digitalne slojeve","Nema razlike, to su sinonimi",,B,Lako,VR i AR
+(Generisano) Koja je razlika između VR i AR?,"VR prikazuje digitalne slojeve preko slike sa kamere, a AR potpuno zamjenjuje realni svijet virtuelnim","VR je potpuno virtuelno okruženje, a kod AR realni svijet ostaje vidljiv uz digitalne slojeve","VR se koristi isključivo na mobilnim uređajima, a AR isključivo sa headsetom i vanjskim senzorima",,B,Lako,VR i AR
 (Rok 2025) JPEG je kompresija:,Bez gubitka,Sa gubitkom,,,B,Lako,Rasterska i vektorska grafika
 (Rok 2025) Interpolacija informacija (npr. boje) iz vrhova preko cijelog trougla vrši se pomoću:,Kartezijanskih koordinata,Knot vektora,Baricentričnih koordinata,,C,Srednje,Rasterska i vektorska grafika
 (Rok 2021) Šta NIJE jedna od osnovnih prednosti vektorskih slika?,Ne zavise od rezolucije,Jednako dobro se prikazuju na uređajima visoke i niske rezolucije,Moraju biti rasterizirane prije prikaza,,C,Srednje,Rasterska i vektorska grafika
@@ -54,7 +54,7 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Generisano) Šta od navedenog NIJE potrebno znati za rekonstrukciju rasterske slike iz memorije?,Rezoluciju u dpi,Dužinu raster-scan linije,Dubinu boje,,A,Tesko,Rasterska i vektorska grafika
 "(Generisano) Ako je jedna komponenta baricentričnih koordinata tačke p jednaka 0, tačka p se nalazi:",Na ivici trougla,U vrhu trougla,U težištu trougla,,A,Tesko,Rasterska i vektorska grafika
 (Generisano) Skraćenica PIXEL potiče od:,Primary image cell,Picture element,Pixel extension layer,,B,Lako,Rasterska i vektorska grafika
-(Generisano) Zašto RLE kompresija nije dobra za slike digitalizirane sa filma ili videa?,RLE radi samo nad vektorskim slikama,Takve slike nemaju dubinu boje,Kod takvih slika je skoro svaki piksel različite boje,,C,Srednje,Rasterska i vektorska grafika
+(Generisano) Zašto RLE kompresija nije dobra za slike digitalizirane sa filma ili videa?,"RLE radi samo nad vektorskim slikama, a ne nad rasterskim",Takve slike imaju premalu dubinu boje za kompresiju,Kod takvih slika je skoro svaki piksel različite boje,,C,Srednje,Rasterska i vektorska grafika
 (Generisano) Kolika je tipična rezolucija ekrana prema predavanju?,300 dpi,600 dpi,72 dpi,,C,Srednje,Rasterska i vektorska grafika
 (Rok 2025) Otkriće koje je prethodilo pinhole kameri je:,Katodna cijev,Light field,Camera obscura,,C,Lako,Kamera i rendering
 "(Rok 2025) Da bi se dobila perspektivna projekcija 3D scene, potrebno je izvesti:",Vektorsku transformaciju,Bočnu i ravnu elevaciju,Baricentričnu interpolaciju,,B,Srednje,Kamera i rendering
@@ -128,10 +128,10 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Stari rok) Fraktali pripadaju grupi:,Granična reprezentacija,Zapreminska reprezentacija,Proceduralno modeliranje,,C,Srednje,Načini modeliranja
 "(Stari rok) Ako kocku skaliramo faktorom 0,5, na koliko samosličnih dijelova se ona dijeli?",2,4,8,,C,Srednje,Načini modeliranja
 (Generisano) Koliko tačaka definiše kvadratnu Bezierovu krivu?,Tri: dvije granične i jedna kontrolna,Devet kontrolnih tačaka,Četiri: dvije granične i dvije kontrolne,,A,Tesko,Načini modeliranja
-(Generisano) Koja je glavna prednost B-spline površina u odnosu na Bezierove?,Ne zahtijevaju kontrolne tačke,Uvijek imaju tačno devet kontrolnih tačaka,Pomjerena kontrolna tačka utiče samo na lokalni dio krive,,C,Tesko,Načini modeliranja
-(Generisano) Kako NeRF predstavlja scenu?,Kao skup eksplicitnih 3D Gaussovih primitiva,Kao skup voksela sa fiksnom bojom,Neuralna mreža mapira 3D poziciju i smjer gledanja u gustoću i boju,,C,Tesko,Načini modeliranja
-(Generisano) 3D Gaussian Splatting predstavlja scenu kao:,Žičani model,"Skup eksplicitnih 3D Gaussovih primitiva sa pozicijom, oblikom, bojom i neprozirnošću",Implicitnu neuralnu mrežu,,B,Srednje,Načini modeliranja
-(Generisano) Šta vrijedi za NeRF i Gaussian Splatting?,Nisu automatski editabilni poligonalni modeli; mesh je zaseban korak,Ne zahtijevaju fotografije scene,Direktno daju poligonalni mesh spreman za uređivanje,,A,Srednje,Načini modeliranja
+(Generisano) Koja je glavna prednost B-spline površina u odnosu na Bezierove?,Ne zahtijevaju kontrolne tačke za definisanje oblika krive,Uvijek prolaze kroz sve kontrolne tačke koje ih definišu,Pomjerena kontrolna tačka utiče samo na lokalni dio krive,,C,Tesko,Načini modeliranja
+(Generisano) Kako NeRF predstavlja scenu?,Kao skup eksplicitnih 3D Gaussovih primitiva sa bojom i neprozirnošću,Kao mrežu voksela u kojoj svaki voksel ima fiksnu boju i normalu,Neuralna mreža mapira 3D poziciju i smjer gledanja u gustoću i boju,,C,Tesko,Načini modeliranja
+(Generisano) 3D Gaussian Splatting predstavlja scenu kao:,Žičani model čije su ivice obojene prema fotografijama scene,"Skup eksplicitnih 3D Gaussovih primitiva sa pozicijom, oblikom, bojom i neprozirnošću",Implicitnu neuralnu mrežu koja mapira poziciju i smjer gledanja u gustoću i boju,,B,Srednje,Načini modeliranja
+(Generisano) Šta vrijedi za NeRF i Gaussian Splatting?,Nisu automatski editabilni poligonalni modeli; mesh je zaseban korak,"Ne zahtijevaju fotografije scene, već samo jedan poligonalni model",Direktno daju poligonalni mesh koji je spreman za uređivanje,,A,Srednje,Načini modeliranja
 (Generisano) Koji korak u rekonstrukciji NeRF i Gaussian Splatting scene procjenjuje položaje kamera?,Structure-from-Motion,RLE kompresija,Backface culling,,A,Tesko,Načini modeliranja
 (Generisano) Koja od dvije neuralne metode je pogodnija za prikaz u realnom vremenu?,Gaussian Splatting,NeRF,,,A,Srednje,Načini modeliranja
 (Generisano) Ko je prvi prikazao fraktalne slike na IBM kompjuteru 1980. godine?,Benoit Mandelbrot,Johannes Itten,Ivan Sutherland,,A,Srednje,Načini modeliranja
@@ -149,11 +149,11 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 "(Generisano) Odgovori na SUS tvrdnje 1 do 10 su 4, 2, 4, 2, 5, 1, 4, 2, 4, 2. Koliki je SUS rezultat?",32,80,68,,B,Tesko,Dizajn korisničkog interfejsa
 (Generisano) Koliki je približno referentni prosjek SUS rezultata?,50,68,100,,B,Tesko,Dizajn korisničkog interfejsa
 (Generisano) Koliko dimenzija ima UEQ (User Experience Questionnaire)?,10,6,8,,B,Srednje,Dizajn korisničkog interfejsa
-"(Generisano) Kod NASA-TLX metode, niži rezultat znači:",Lošiju upotrebljivost,Manje subjektivno radno opterećenje,Veće zadovoljstvo izgledom,,B,Srednje,Dizajn korisničkog interfejsa
+"(Generisano) Kod NASA-TLX metode, niži rezultat znači:",Lošiju upotrebljivost sistema,Manje subjektivno radno opterećenje,Veće zadovoljstvo izgledom interfejsa,,B,Srednje,Dizajn korisničkog interfejsa
 (Generisano) Koji zakon kaže da vrijeme izbora cilja zavisi od udaljenosti i veličine cilja?,Fittsov zakon,Lambertov zakon,Hick–Hymanov zakon,,A,Srednje,Dizajn korisničkog interfejsa
 (Generisano) Koji zakon kaže da vrijeme izbora raste s brojem i složenošću opcija?,Zakon zlatnog reza,Hick–Hymanov zakon,Fittsov zakon,,B,Srednje,Dizajn korisničkog interfejsa
 (Generisano) Koji ISO standard opisuje pristup dizajnu usmjeren na čovjeka (human-centred design)?,ISO 9241-210,ISO 9001,ISO 27001,,A,Tesko,Dizajn korisničkog interfejsa
-"(Generisano) Kod life-critical sistema (kontrola leta, nuklearni reaktori) vrijedi:",Lakoća učenja je važnija od pouzdanosti,Najvažnije je da interfejs bude zabavan,"Dugi periodi treninga su prihvatljivi, a zadovoljstvo korisnika nije prioritet",,C,Srednje,Dizajn korisničkog interfejsa
+"(Generisano) Kod life-critical sistema (kontrola leta, nuklearni reaktori) vrijedi:","Lakoća učenja je važnija od pouzdanosti, pa trening treba biti što kraći","Zadovoljstvo korisnika je glavni prioritet, a visoka cijena nije prihvatljiva","Dugi periodi treninga su prihvatljivi, a zadovoljstvo korisnika nije prioritet",,C,Srednje,Dizajn korisničkog interfejsa
 "(Generisano) Prema Section 508, informacija koja je uočljiva u boji treba da bude:",Prikazana samo na ekranima visoke rezolucije,Jednako uočljiva i bez boje,Uvijek crvena,,B,Srednje,Dizajn korisničkog interfejsa
 (Generisano) Ko je autor SUS skale?,John Brooke,Ben Shneiderman,Jakob Nielsen,,A,Tesko,Dizajn korisničkog interfejsa
 (Rok 2021) Koja od sljedećih relacija je tačna u kontekstu razvoja igara?,Mehanika igre + input od igrača = događaj,Input igrača = mehanika igre + događaj,Događaj + input od igrača = mehanika igre,,A,Lako,Razvoj igara
@@ -161,18 +161,18 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 "(Rok 2021, preformulisano) Na grafu vještine igrača i težine zadatka, područje gdje je vještina velika, a težina mala predstavlja:",Flow,Dosadu,Anksioznost,,B,Srednje,Razvoj igara
 "(Generisano) Kada je igrač nevješt, a zadatak pretežak, igrač postaje:",Ulazi u Flow stanje,Dosađuje se,Anksiozan i frustriran,,C,Srednje,Razvoj igara
 "(Generisano) Kada se vještina igrača i težina zadatka izbalansiraju, igrač ulazi u stanje:",Flow,Dosade,Anksioznosti,,A,Lako,Razvoj igara
-(Generisano) Imerzija u igri je:,Brzina renderovanja scene,Broj nivoa u igri,Momenat kada oslabi mentalna barijera između realnog sebe i avatara,,C,Srednje,Razvoj igara
+(Generisano) Imerzija u igri je:,Momenat kada igrač savlada sva pravila i mehanike igre,Stanje u kojem su vještina igrača i težina zadatka izbalansirane,Momenat kada oslabi mentalna barijera između realnog sebe i avatara,,C,Srednje,Razvoj igara
 (Generisano) Kod koje igre je neizvjesnost u akcijama drugih igrača?,Poker,Igra na sreću s kockicom,Šah,,C,Tesko,Razvoj igara
-(Generisano) Komponenta poznatog u igri znači da:,Igra ima određen broj pravila koja su prosječnom igraču poznata pri prvom pokretanju,Svaki nivo ima potpuno nova pravila,Igrač mora poznavati programiranje,,A,Srednje,Razvoj igara
+(Generisano) Komponenta poznatog u igri znači da:,Igra ima određen broj pravila koja su prosječnom igraču poznata pri prvom pokretanju,Igrač unaprijed zna kako će se igra završiti i koje poteze će povući protivnik,Igra koristi likove i priču koji su igraču poznati iz filmova ili knjiga,,A,Srednje,Razvoj igara
 "(Generisano) Zvuk koraka, škripanje vrata ili kiša u igri su primjer muzike koja je:",Pozadinska,Nediegetička,Diegetička,,C,Tesko,Razvoj igara
 (Generisano) Koja je posljednja od četiri faze razvoja igara?,Finalizacija i distribucija,Konceptualizacija,Umjetnički dio,,A,Srednje,Razvoj igara
 (Generisano) Game engine koji koristi Blueprint i C++ i poznat je po fotorealizmu je:,Godot 4,Unreal Engine 5,GameMaker,,B,Lako,Razvoj igara
 (Generisano) Koji game engine je otvorenog koda (open source)?,Godot 4,Unity,Unreal Engine 5,,A,Srednje,Razvoj igara
 (Generisano) Game engine namijenjen prvenstveno 2D igrama je:,Unreal Engine 5,GameMaker,HDRP,,B,Srednje,Razvoj igara
-(Generisano) Šta spada u kreativni (umjetnički) dio razvoja igara?,Optimizacija mrežnog koda,Distribucija igre na tržište,"Kreiranje likova, nivoa, animacija i muzike",,C,Lako,Razvoj igara
+(Generisano) Šta spada u kreativni (umjetnički) dio razvoja igara?,Optimizacija mrežnog koda i performansi igre,Distribucija i marketing igre na tržištu,"Kreiranje likova, nivoa, animacija i muzike",,C,Lako,Razvoj igara
 (Generisano) Fokalne tačke u dizajnu nivoa se najčešće izdvajaju iz okoline pomoću principa:,Simetrije,Zlatnog reza,Kontrasta,,C,Srednje,Razvoj igara
-"(Generisano) Pri planiranju igre treba osigurati da strategije budu balansirane, što znači:",Da svi igrači uvijek pobjeđuju,Da ne postoji savršena strategija koja u većini slučajeva vodi do pobjede,Da igra nema pravila,,B,Srednje,Razvoj igara
-(Generisano) Mehanika igre predstavlja:,"Pravila igre, tj. kako igra radi",Muziku u igri,Grafiku i modele u igri,,A,Lako,Razvoj igara
+"(Generisano) Pri planiranju igre treba osigurati da strategije budu balansirane, što znači:",Da svi igrači imaju jednake šanse jer ishod zavisi isključivo od sreće,Da ne postoji savršena strategija koja u većini slučajeva vodi do pobjede,Da svaka strategija vodi do pobjede bez obzira na poteze protivnika,,B,Srednje,Razvoj igara
+(Generisano) Mehanika igre predstavlja:,"Pravila igre, tj. kako igra radi",Muziku i zvučne efekte u igri,"Grafiku, modele i animacije u igri",,A,Lako,Razvoj igara
 (Rok 2025) Koji collider u Unity-u ne zavisi od oblika objekta?,Mesh collider,Primitivni collider,,,B,Srednje,Unity
 (Rok 2025) Mogu li se instance prefab-a modifikovati?,Ne,Da,,,B,Lako,Unity
 (Rok 2025) Bakovane teksture osvjetljenja u Unity-u se smještaju u:,Frame bafer,Prefab,Lightmap,,C,Srednje,Unity
@@ -190,13 +190,13 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Generisano) Collider koji registruje preklapanje bez standardnog fizičkog sudara zove se:,Mesh collider,Trigger collider,Capsule collider,,B,Srednje,Unity
 (Generisano) Koje svjetlo u Unity-u se koristi za simulaciju sunčevog svjetla?,Spot light,Directional light,Point light,,B,Lako,Unity
 (Generisano) Koje svjetlo se u Unity-u može koristiti samo bake-ano u lightmape?,Point light,Area light,Directional light,,B,Tesko,Unity
-"(Generisano) Light probes, za razliku od lightmapa, smještaju informaciju o:",Boji materijala,Svjetlu koje dotiče površinu,Svjetlu koje prolazi kroz prazan prostor u sceni,,C,Tesko,Unity
+"(Generisano) Light probes, za razliku od lightmapa, smještaju informaciju o:",Boji i teksturi materijala na površini objekta,Svjetlu koje dotiče površine statičnih objekata,Svjetlu koje prolazi kroz prazan prostor u sceni,,C,Tesko,Unity
 (Generisano) Proces u kojem Unity unaprijed izračunava osvjetljenje i smješta ga u lightmapu zove se:,Rendering u realnom vremenu,Baking,Culling,,B,Srednje,Unity
 (Generisano) Koju komponentu ima svaki GameObject obavezno?,Collider,Transform,Rigidbody,,B,Lako,Unity
 "(Generisano) Render pipeline u Unity-u namijenjen skalabilnoj grafici za mobilne, desktop i mnoge XR projekte je:",HDRP,URP,Built-in,,B,Srednje,Unity
 (Generisano) Do kada traje podrška za Unity 6.3 LTS verziju?,Do decembra 2026.,Do decembra 2027.,Do decembra 2030.,,B,Tesko,Unity
 (Generisano) U kojem folderu Unity projekta su smješteni svi fajlovi koji se koriste u projektu?,Assets,Prefabs,Scenes,,A,Lako,Unity
-(Generisano) Šta je prefab u Unity-u?,Vrsta svjetla,Predložak objekta sačuvan kao asset za ponovnu upotrebu,Komponenta za detekciju kolizije,,B,Lako,Unity
+(Generisano) Šta je prefab u Unity-u?,Vrsta svjetla koja se unaprijed bake-a u lightmapu scene,Predložak objekta sačuvan kao asset za ponovnu upotrebu,Komponenta koja detektuje koliziju između dva objekta u sceni,,B,Lako,Unity
 (Rok 2021) Modifiers u Blenderu predstavljaju:,Korisnički definisane operacije kojima se dodaju efekti na postojeće objekte,Automatske operacije za kreiranje novih objekata,Automatske operacije kojima se mogu dodati određeni efekti na postojeće objekte,,C,Srednje,Blender
 "(Rok 2021) Da bismo na postojeći objekat dodali određeni broj novih verteksa, to radimo u:",Pose mode,Object mode,Edit mode,,C,Lako,Blender
 "(Rok 2021, preformulisano) Prikaz modela u kojem se vide samo ocrtane ivice objekta zove se:",Solid prezentacija modela,Render prezentacija modela,Wireframe prezentacija modela,,C,Lako,Blender
@@ -208,14 +208,14 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Generisano) Svjetlo koje emituje zrake u obliku kupe u jednom pravcu je:,Sun,Spot,Point,,B,Lako,Blender
 (Generisano) Koje svjetlo u Blenderu proizvodi sjene sa mekim granicama i oponaša izvore poput TV-a ili panela?,Sun,Spot,Area,,C,Srednje,Blender
 "(Generisano) U postavci scene sa tri svjetla, glavno svjetlo (key light) obično zaklapa ugao od:",45° u odnosu na kameru i objekat,180° u odnosu na kameru,90° sa pozadinskim svjetlom iza objekta,,A,Tesko,Blender
-(Generisano) Uloga fill svjetla u postavci sa tri svjetla je:,Da bude najjači izvor svjetla,Da istakne rub objekta od pozadine,Da ublaži sjene i popuni dio scene gdje ne dopire glavno svjetlo,,C,Srednje,Blender
-(Generisano) Uloga pozadinskog svjetla (back light) u postavci sa tri svjetla je:,Da učini objekat vidljivim,Da ublaži oštre sjene,Da istakne granice objekta i odvoji ga od pozadine,,C,Srednje,Blender
+(Generisano) Uloga fill svjetla u postavci sa tri svjetla je:,Da bude najjači izvor svjetla koji objekat čini vidljivim,Da istakne granice objekta i odvoji ga od pozadine,Da ublaži sjene i popuni dio scene gdje ne dopire glavno svjetlo,,C,Srednje,Blender
+(Generisano) Uloga pozadinskog svjetla (back light) u postavci sa tri svjetla je:,Da bude glavni izvor svjetla koji objekat čini vidljivim,Da ublaži oštre sjene koje stvara glavno svjetlo,Da istakne granice objekta i odvoji ga od pozadine,,C,Srednje,Blender
 "(Generisano) Koji modifier dodaje debljinu objektu, npr. ravnoj plohi (Plane)?",Solidify,Decimate,Mirror,,A,Srednje,Blender
 "(Generisano) Koji modifier izvršava operacije unije, presjeka ili razlike nad dva objekta?",Bevel,Boolean,Array,,B,Lako,Blender
 (Generisano) Koji modifier dijeli face-ove na više manjih i time kreira glađu prezentaciju objekta?,Subdivision Surface,Solidify,Decimate,,A,Srednje,Blender
 (Generisano) Koji modifier smanjuje broj verteksa uz što manje mijenjanje izgleda objekta?,Decimate,Subdivision Surface,Array,,A,Srednje,Blender
-(Generisano) Prečica G u Blenderu služi za:,Translaciju (pomjeranje),Rotaciju,Skaliranje,,A,Lako,Blender
+(Generisano) Prečica G u Blenderu služi za:,Translaciju (pomjeranje),Rotaciju (okretanje),Skaliranje (promjenu veličine),,A,Lako,Blender
 (Generisano) Koja je razlika između Reference image i Background image u Blenderu?,"Background image se vidi u finalnom renderu, a Reference image ne",Reference image se vidi samo s prednje strane,"Reference image se vidi s obje strane, a Background image samo s prednje strane",,C,Tesko,Blender
 "(Generisano) Koji render engine u Blenderu je do 12 puta brži, ali ne uvijek realističniji?",Cycles,Eevee,,,B,Srednje,Blender
-"(Generisano) Prema tutorijalu, gdje se isključuje ugrađeno pozadinsko World osvjetljenje u Cycles renderu?","Object Properties, Visibility","World Properties, Surface, Background, Disconnect/Remove","Render Properties, Film, Transparent",,B,Tesko,Blender
+"(Generisano) Prema tutorijalu, gdje se isključuje ugrađeno pozadinsko World osvjetljenje u Cycles renderu?","Object Properties, Visibility, Ray Visibility, Shadow","World Properties, Surface, Background, Disconnect/Remove","Render Properties, Film, Transparent, Background",,B,Tesko,Blender
 (Generisano) Ivice po kojima se objekat razlaže na 2D ravan pri UV mapiranju zovu se:,Seam (šav),Knot vektori,Loop cut,,A,Srednje,Blender

@@ -91,8 +91,9 @@ namespace ezZkvi.Controllers
                 .ToListAsync();
         }
 
-        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId)
+        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId, string? izvor = null)
         {
+            izvor = IzvorPitanja.Normalizuj(izvor);
             var sveOblasti = !oblastId.HasValue;
             var predmet = await _context.Predmet.FindAsync(predmetId);
             var oblast = sveOblasti ? null : await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId && o.PredmetId == predmetId);
@@ -123,9 +124,11 @@ namespace ezZkvi.Controllers
                 return model;
             }
 
-            var svaPitanja = await _context.Pitanje
+            var svaPitanja = await IzvorPitanja.Filtriraj(_context.Pitanje, izvor)
                 .Where(p => p.PredmetId == predmetId && (sveOblasti || p.OblastId == oblastId))
                 .ToListAsync();
+
+            var napomenaIzvora = izvor == IzvorPitanja.Sva ? "" : $" Trenutno su odabrana samo {izvor} pitanja.";
 
             var pitanjeIds = svaPitanja.Select(p => p.Id).ToList();
 
@@ -152,13 +155,13 @@ namespace ezZkvi.Controllers
 
             if (sveOblasti && odabranaPitanja.Count < BrojPitanjaSveOblasti)
             {
-                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {BrojPitanjaSveOblasti} validnih pitanja u predmetu. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor.";
+                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {BrojPitanjaSveOblasti} validnih pitanja u predmetu. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
                 return model;
             }
 
             if (!sveOblasti && odabranaPitanja.Count < SistemskiBrojPitanja)
             {
-                model.ErrorMessage = "Za simulaciju je potrebno najmanje 18 validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor.";
+                model.ErrorMessage = "Za simulaciju je potrebno najmanje 18 validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
                 return model;
             }
 
@@ -763,9 +766,9 @@ namespace ezZkvi.Controllers
         }
 
         // GET: /Student/PrepareQuestions?predmetId=5&oblastId=2 — JSON pitanja za vježbu (bez tajmera)
-        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId)
+        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId, string? izvor = null)
         {
-            var pitanjaQuery = _context.Pitanje.AsQueryable();
+            var pitanjaQuery = IzvorPitanja.Filtriraj(_context.Pitanje, izvor);
 
             if (predmetId.HasValue)
             {
@@ -915,7 +918,7 @@ namespace ezZkvi.Controllers
                 await FinishSimulationAndBuildResultAsync(sesija.ID);
             }
 
-            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, sveOblasti ? null : model.OblastId.Value);
+            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, sveOblasti ? null : model.OblastId.Value, model.Izvor);
 
             if (!string.IsNullOrWhiteSpace(simulationModel.ErrorMessage))
             {

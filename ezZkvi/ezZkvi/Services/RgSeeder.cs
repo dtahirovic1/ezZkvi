@@ -7,6 +7,8 @@ namespace ezZkvi.Services;
 
 // Pri pokretanju aplikacije ubaci pitanja iz Data/Seed/rg_pitanja.csv u predmet "Računarska grafika".
 // Sigurno je pokrenuti više puta: postojeći predmet, oblasti i pitanja se ne dupliraju.
+// Ako se u CSV-u promijene ponuđeni odgovori postojećeg pitanja, tekstovi odgovora se ažuriraju na mjestu
+// (isti redovi u bazi), pa stare kviz sesije i dalje pokazuju na važeće odgovore.
 public static class RgSeeder
 {
     public const string NazivPredmeta = "Računarska grafika";
@@ -40,8 +42,11 @@ public static class RgSeeder
         }
         await context.SaveChangesAsync();
 
-        var postojeca = (await context.Pitanje.Where(p => p.PredmetId == predmet.Id).Select(p => p.TekstPitanja).ToListAsync())
-            .Select(t => t.Trim()).ToHashSet();
+        var postojeca = (await context.Pitanje.Where(p => p.PredmetId == predmet.Id).ToListAsync())
+            .GroupBy(p => p.TekstPitanja.Trim()).ToDictionary(g => g.Key, g => g.First().Id);
+        var postojeciIds = postojeca.Values.ToList();
+        var postojeciOdgovori = (await context.Odgovor.Where(o => postojeciIds.Contains(o.PitanjeId)).ToListAsync())
+            .GroupBy(o => o.PitanjeId).ToDictionary(g => g.Key, g => g.OrderBy(o => o.Id).ToList());
 
         var dodano = 0;
         foreach (var r in redovi)
@@ -53,9 +58,21 @@ public static class RgSeeder
 
             if (tekst.Length < 5 || tekst.Length > 1000 || odgovori.Count < 2
                 || odgovori.Count(o => o.Slovo == tacan) != 1 || odgovori.Any(o => o.Tekst.Length > 500)
-                || !oblasti.TryGetValue(r[7].Trim().ToLower(), out var oblast)
-                || !postojeca.Add(tekst))
+                || !oblasti.TryGetValue(r[7].Trim().ToLower(), out var oblast))
             {
+                continue;
+            }
+
+            if (postojeca.TryGetValue(tekst, out var postojeciId))
+            {
+                if (postojeciOdgovori.TryGetValue(postojeciId, out var stari) && stari.Count == odgovori.Count)
+                {
+                    for (var i = 0; i < stari.Count; i++)
+                    {
+                        stari[i].Tekst = odgovori[i].Tekst;
+                        stari[i].IsTacan = odgovori[i].Slovo == tacan;
+                    }
+                }
                 continue;
             }
 
@@ -66,6 +83,7 @@ public static class RgSeeder
             await context.SaveChangesAsync();
 
             context.Odgovor.AddRange(odgovori.Select(o => new Odgovor { Tekst = o.Tekst, PitanjeId = pitanje.Id, IsTacan = o.Slovo == tacan }));
+            postojeca[tekst] = pitanje.Id;
             dodano++;
         }
 

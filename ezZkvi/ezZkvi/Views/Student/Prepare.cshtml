@@ -94,6 +94,12 @@
         <option value="@p.Id">@p.Naziv</option>
       }
     </select>
+    <label style="font-size:0.78rem;color:var(--muted);align-self:center;margin:0 4px 0 12px;">Pitanja:</label>
+    <select id="izvorSelect" class="subject-dropdown" onchange="selectIzvor(this)">
+      <option value="sva">Sva</option>
+      <option value="prava">Samo prava</option>
+      <option value="generisana">Samo generisana</option>
+    </select>
   }
   else
   {
@@ -150,6 +156,7 @@
   const allAreas = @Html.Raw(Json.Serialize(ViewBag.Oblasti));
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+  let currentIzvor = 'sva';
   let currentQuestions = [], currentPredmetId = null, currentOblastId = null, currentQ = 0, correctCount = 0, wrongCount = 0;
   let stanje = [];
 
@@ -181,6 +188,11 @@
     loadSubject(currentPredmetId, currentOblastId);
   }
 
+  function selectIzvor(el) {
+    currentIzvor = el.value;
+    loadSubject(currentPredmetId, currentOblastId);
+  }
+
   function selectSubject(el) {
     var naziv = el.options ? el.options[el.selectedIndex].text : el.textContent;
     currentPredmetId = el.value;
@@ -195,6 +207,7 @@
 
     let url = PREPARE_URL + '?predmetId=' + encodeURIComponent(predmetId || '');
     if (oblastId) url += '&oblastId=' + encodeURIComponent(oblastId);
+    url += '&izvor=' + encodeURIComponent(currentIzvor);
 
     fetch(url)
       .then(r => r.json())
