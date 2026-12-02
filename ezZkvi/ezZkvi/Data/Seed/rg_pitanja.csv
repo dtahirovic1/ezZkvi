@@ -74,6 +74,21 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Rok 2013/14) Fraktalna dimenzija se računa po formuli,D = log(N)/log(1/S),D = log(S)/log(1/N),,,A,Lako,Prva parcijala
 (Rok 2013/14) Nedostatak korištenja prirodnog jezika u interakciji sa korisnikom kod UI dizajna je,može biti kompleksno za programiranje,otežan oporavak od grešaka,neprikazivanje konteksta,,C,Srednje,Prva parcijala
 (Rok 2012/13) Hue označava:,boju,zasićenost,svjetloću,,A,Srednje,Prva parcijala
+(Rok 2014/15) Osobina ljudskog oka da ne primjećuje pixele koji su dovoljno mali i gusto postavljeni nego kontinualnu sliku zove se,Prostorna integracija,Kontinuitet slike,Rezolucija slike,,A,Srednje,Prva parcijala
+(Rok 2014/15) JPEG format je,Kompresija bez gubitaka,Kompresija sa gubitkom,,,B,Lako,Prva parcijala
+(Stari rok) Šta od navedenog je prednost rezistivnih sistema,registruje dodir bilo kojim objektom,podržava povlačenje,podržava višestruki dodir,,A,Srednje,Prva parcijala
+(Stari rok) Kapacitivni display može registrovati više dodira,tačno,netačno,,,A,Lako,Prva parcijala
+(Stari rok) Odaberite tvrdnju koja vrijedi za žičani model (metod modeliranja),ovaj model radi konstruisanje 3D objekta iz skupa linija koje predstavljaju ravne ivice koje identificiraju njegove glavne geometrijske osobine,jedna od najkompleksnijih metoda kreiranja 3D objekta,smatra se validnim načinom modeliranja,,A,Srednje,Prva parcijala
+(Stari rok) Ekstrudiranje,se ne može raditi automatski pomoću kompjuterskih programa,automatski konstruiše graničnu reprezentaciju istezanjem presječnog oblika duž njegove ose,,,B,Lako,Prva parcijala
+(Stari rok) Ustanoviti potrebe korisnika je jedan od ciljeva analize zahtjeva u kontekstu dizajna UI,DA,NE,,,A,Lako,Prva parcijala
+(Stari rok) Konzistentnost u smislu dizajna interface-a je:,korištenje postojećih industrijskih standarda da se unaprijedi učenje i izbjegnu greške,kompatibilnost različitih verzija proizvoda,omogućavanje konverzije podataka za višestruka softverska i hardverska okruženja,,B,Srednje,Prva parcijala
+(Stari rok) Šta znači težiti konzistentnosti u kontekstu 8 zlatnih pravila user interface-a,"identična terminologija u promptovima, menijima i help ekranima",nekonzistentnost boje,sekvence akcija u različitim situacijama,,A,Srednje,Prva parcijala
+"(Stari rok, tutorijal) Da li smooth shading (Blender) povećava broj vertexa",DA,NE,,,B,Lako,Prva parcijala
+"(Stari rok, tutorijal) [Slika: svijetleća reklamna slova] Modelirate objekt sa slike u Blenderu – reklamna slova. Koji shader biste koristili za materijal",Diffuse shader,Glass shader,Emission shader,,C,Srednje,Prva parcijala
+"(Stari rok, tutorijal) Koji modifier se koristi za pojednostavljenje objekta?",Decimate,Simplify,Solidify,,A,Srednje,Prva parcijala
+"(Stari rok, tutorijal) Reference image u Blenderu je vidljiva sa obje strane.",tačno,netačno,,,A,Lako,Prva parcijala
+(Baza ispitnih pitanja) Modeliranje pomoću prostorne podjele bazirano je na,octree,voxelima,pixelima,,B,Srednje,Prva parcijala
+(Baza ispitnih pitanja) Perspektiva tri tačke ima,jednu tačku nestajanja na horizontu,dvije tačke nestajanja na horizontu,tri tačke nestajanja na horizontu,,B,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Katodne zrake su:,deflection i fokusing sistem u katodnoj cijevi,snopovi elektrona koje emituju elektronski topovi,fosforne zrake koje emituju malu tačku svjetla na ekranu,,B,Srednje,Prva parcijala
 "(Baza ispitnih pitanja) Ako veći broj elektrona pogađa ekran katodne cijevi, to će rezultirati u",svjetlijoj boji određenog pixela,tamnijoj boji određenog pixela,,,A,Lako,Prva parcijala
 (Baza ispitnih pitanja) Koliko fosfora za svaki pixel ima crnobijeli monitor:,tri,dva,jedan,,C,Srednje,Prva parcijala
@@ -83,7 +98,6 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Baza ispitnih pitanja) Šest ravni koje uokviruju pogled kamere zovu se,ravna elevacija,frustum kamere,bočna elevacija,,B,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Osobina ljudskog oka veoma važna u digitalizaciji slike zove se,prostorna integracija,prostorna inverzija,prostorna kompozicija,,A,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Osnovni elementi slike u rasterskoj grafici su,pikseli,vektori,objekti,,A,Srednje,Prva parcijala
-(Baza ispitnih pitanja) Osnovni elementi slike u vektorskoj grafici su,pikseli,vektori,objekti,,B,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Broj bita koji se koristi za predstavljanje boje zove se,vrijednost boje,zasićenje boje,dubina boje,,C,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Boja piksela je funkcija od 3 komponente,"R, G, B","Y, U, C","R, Y, V",,A,Srednje,Prva parcijala
 (Baza ispitnih pitanja) Koja vrsta kompresije je RLE?,sa gubitkom,bez gubitka,,,B,Lako,Prva parcijala
