@@ -2,22 +2,33 @@ using ezZkvi.Models;
 
 namespace ezZkvi.Services;
 
-// Generisana pitanja se prepoznaju po oznaci na početku teksta pitanja; sva ostala su "prava" (rokovi, baza).
+// Izbor pitanja za kviz i vježbu:
+// - kategorija: predavanja, tutorijali ili sve zajedno (tutorijali su oblasti navedene u OblastiTutorijala)
+// - generisana pitanja (oznaka na početku teksta) ulaze samo ako ih korisnik uključi; ostala su sa rokova i iz baze.
 public static class IzvorPitanja
 {
-    public const string Sva = "sva";
-    public const string Prava = "prava";
-    public const string Generisana = "generisana";
+    public const string Sve = "sve";
+    public const string Predavanja = "predavanja";
+    public const string Tutorijali = "tutorijali";
     public const string OznakaGenerisanog = "(Generisano)";
 
-    public static string Normalizuj(string? izvor) =>
-        izvor?.Trim().ToLowerInvariant() switch { Prava => Prava, Generisana => Generisana, _ => Sva };
+    private static readonly string[] OblastiTutorijala = { "blender" };
 
-    public static IQueryable<Pitanje> Filtriraj(IQueryable<Pitanje> pitanja, string? izvor) =>
-        Normalizuj(izvor) switch
+    public static string Normalizuj(string? kategorija) =>
+        kategorija?.Trim().ToLowerInvariant() switch { Predavanja => Predavanja, Tutorijali => Tutorijali, _ => Sve };
+
+    public static IQueryable<Pitanje> Filtriraj(IQueryable<Pitanje> pitanja, string? kategorija, bool ukljuciGenerisana)
+    {
+        if (!ukljuciGenerisana)
         {
-            Prava => pitanja.Where(p => !p.TekstPitanja.StartsWith(OznakaGenerisanog)),
-            Generisana => pitanja.Where(p => p.TekstPitanja.StartsWith(OznakaGenerisanog)),
+            pitanja = pitanja.Where(p => !p.TekstPitanja.StartsWith(OznakaGenerisanog));
+        }
+
+        return Normalizuj(kategorija) switch
+        {
+            Predavanja => pitanja.Where(p => !OblastiTutorijala.Contains(p.Oblast!.Naziv.ToLower())),
+            Tutorijali => pitanja.Where(p => OblastiTutorijala.Contains(p.Oblast!.Naziv.ToLower())),
             _ => pitanja
         };
+    }
 }

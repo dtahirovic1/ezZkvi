@@ -21,8 +21,9 @@ namespace ezZkvi.ViewModels
         // Kviz iz svih oblasti predmeta (ravnomjerno), sa bodovanjem +2 / -1 / 0.
         public bool SveOblasti { get; set; }
 
-        // Koja pitanja ulaze u kviz: "sva", "prava" (rokovi i baza) ili "generisana".
-        public string? Izvor { get; set; }
+        // Koja pitanja ulaze u kviz: "sve", "predavanja" ili "tutorijali", te da li se dodaju i generisana pitanja.
+        public string? Kategorija { get; set; }
+        public bool UkljuciGenerisana { get; set; }
 
         public int BrojPitanja { get; set; } = 18;
         public int VremenskoOgranicenjeMinuta { get; set; } = 15;

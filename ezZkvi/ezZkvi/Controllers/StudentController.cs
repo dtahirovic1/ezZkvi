@@ -26,6 +26,7 @@ namespace ezZkvi.Controllers
         private const int SveOblastiId = 0;
         private const string SveOblastiNaziv = "Sve oblasti";
         private const int BrojPitanjaSveOblasti = 10;
+        private const int MinBrojPitanjaSveOblasti = 3;
         private const decimal PoeniZaTacanSveOblasti = 2m;
         private const decimal PoeniZaNetacanSveOblasti = -1m;
 
@@ -91,9 +92,9 @@ namespace ezZkvi.Controllers
                 .ToListAsync();
         }
 
-        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId, string? izvor = null)
+        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId, string? kategorija = null, bool ukljuciGenerisana = true)
         {
-            izvor = IzvorPitanja.Normalizuj(izvor);
+            kategorija = IzvorPitanja.Normalizuj(kategorija);
             var sveOblasti = !oblastId.HasValue;
             var predmet = await _context.Predmet.FindAsync(predmetId);
             var oblast = sveOblasti ? null : await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId && o.PredmetId == predmetId);
@@ -124,11 +125,12 @@ namespace ezZkvi.Controllers
                 return model;
             }
 
-            var svaPitanja = await IzvorPitanja.Filtriraj(_context.Pitanje, izvor)
+            var svaPitanja = await IzvorPitanja.Filtriraj(_context.Pitanje, kategorija, ukljuciGenerisana)
                 .Where(p => p.PredmetId == predmetId && (sveOblasti || p.OblastId == oblastId))
                 .ToListAsync();
 
-            var napomenaIzvora = izvor == IzvorPitanja.Sva ? "" : $" Trenutno su odabrana samo {izvor} pitanja.";
+            var napomenaIzvora = (kategorija == IzvorPitanja.Sve ? "" : $" Odabrana kategorija: {kategorija}.")
+                + (ukljuciGenerisana ? "" : " Generisana pitanja nisu uključena; uključi ih ako nema dovoljno pitanja sa rokova.");
 
             var pitanjeIds = svaPitanja.Select(p => p.Id).ToList();
 
@@ -153,9 +155,10 @@ namespace ezZkvi.Controllers
                 ? SelectQuestionsEvenlyByArea(validnaPitanja, BrojPitanjaSveOblasti)
                 : SelectQuestionsByDifficulty(validnaPitanja);
 
-            if (sveOblasti && odabranaPitanja.Count < BrojPitanjaSveOblasti)
+            // Ako nakon filtera ima manje od 10 pitanja (npr. samo tutorijali bez generisanih), kviz je kraći.
+            if (sveOblasti && odabranaPitanja.Count < MinBrojPitanjaSveOblasti)
             {
-                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {BrojPitanjaSveOblasti} validnih pitanja u predmetu. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
+                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {MinBrojPitanjaSveOblasti} validnih pitanja. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
                 return model;
             }
 
@@ -766,9 +769,9 @@ namespace ezZkvi.Controllers
         }
 
         // GET: /Student/PrepareQuestions?predmetId=5&oblastId=2 — JSON pitanja za vježbu (bez tajmera)
-        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId, string? izvor = null)
+        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId, string? kategorija = null, bool generisana = false)
         {
-            var pitanjaQuery = IzvorPitanja.Filtriraj(_context.Pitanje, izvor);
+            var pitanjaQuery = IzvorPitanja.Filtriraj(_context.Pitanje, kategorija, generisana);
 
             if (predmetId.HasValue)
             {
@@ -918,7 +921,7 @@ namespace ezZkvi.Controllers
                 await FinishSimulationAndBuildResultAsync(sesija.ID);
             }
 
-            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, sveOblasti ? null : model.OblastId.Value, model.Izvor);
+            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, sveOblasti ? null : model.OblastId.Value, model.Kategorija, model.UkljuciGenerisana);
 
             if (!string.IsNullOrWhiteSpace(simulationModel.ErrorMessage))
             {

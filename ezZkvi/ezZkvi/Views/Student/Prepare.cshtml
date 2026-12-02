@@ -95,11 +95,14 @@
       }
     </select>
     <label style="font-size:0.78rem;color:var(--muted);align-self:center;margin:0 4px 0 12px;">Pitanja:</label>
-    <select id="izvorSelect" class="subject-dropdown" onchange="selectIzvor(this)">
-      <option value="sva">Sva</option>
-      <option value="prava">Samo prava</option>
-      <option value="generisana">Samo generisana</option>
+    <select id="kategorijaSelect" class="subject-dropdown" onchange="selectKategorija()">
+      <option value="sve">Sve zajedno</option>
+      <option value="predavanja">Predavanja</option>
+      <option value="tutorijali">Tutorijali</option>
     </select>
+    <label style="font-size:0.78rem;color:var(--muted);align-self:center;margin-left:12px;display:flex;align-items:center;gap:6px;cursor:pointer">
+      <input type="checkbox" id="generisanaCheck" onchange="selectKategorija()" /> Uključi generisana
+    </label>
   }
   else
   {
@@ -156,7 +159,6 @@
   const allAreas = @Html.Raw(Json.Serialize(ViewBag.Oblasti));
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-  let currentIzvor = 'sva';
   let currentQuestions = [], currentPredmetId = null, currentOblastId = null, currentQ = 0, correctCount = 0, wrongCount = 0;
   let stanje = [];
 
@@ -188,8 +190,7 @@
     loadSubject(currentPredmetId, currentOblastId);
   }
 
-  function selectIzvor(el) {
-    currentIzvor = el.value;
+  function selectKategorija() {
     loadSubject(currentPredmetId, currentOblastId);
   }
 
@@ -207,7 +208,8 @@
 
     let url = PREPARE_URL + '?predmetId=' + encodeURIComponent(predmetId || '');
     if (oblastId) url += '&oblastId=' + encodeURIComponent(oblastId);
-    url += '&izvor=' + encodeURIComponent(currentIzvor);
+    url += '&kategorija=' + encodeURIComponent(document.getElementById('kategorijaSelect')?.value || 'sve');
+    if (document.getElementById('generisanaCheck')?.checked) url += '&generisana=true';
 
     fetch(url)
       .then(r => r.json())

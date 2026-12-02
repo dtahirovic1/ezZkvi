@@ -936,13 +936,21 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="izvorSelect" class="form-label">Pitanja</label>
+                    <label for="kategorijaSelect" class="form-label">Kategorija pitanja</label>
 
-                    <select name="Izvor" class="simulation-select" id="izvorSelect">
-                        <option value="sva">Sva pitanja</option>
-                        <option value="prava">Samo prava (rokovi i baza)</option>
-                        <option value="generisana">Samo generisana</option>
+                    <select name="Kategorija" class="simulation-select" id="kategorijaSelect">
+                        <option value="sve">Sve zajedno (predavanja i tutorijali)</option>
+                        <option value="predavanja">Predavanja</option>
+                        <option value="tutorijali">Tutorijali</option>
                     </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ukljuciGenerisana" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+                        <input type="checkbox" name="UkljuciGenerisana" id="ukljuciGenerisana" value="true" style="width:18px;height:18px" />
+                        Uključi i generisana pitanja
+                    </label>
+                    <p class="form-description" style="margin:6px 0 0">Bez ovoga kviz sadrži samo pitanja sa rokova i iz baze ispitnih pitanja. Ako ih u odabranoj kategoriji ima manje od 10, kviz je kraći.</p>
                 </div>
 
 <div class="quiz-meta" style="margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:12px">
