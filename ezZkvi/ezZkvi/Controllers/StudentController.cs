@@ -26,7 +26,7 @@ namespace ezZkvi.Controllers
         private const int SveOblastiId = 0;
         private const string SveOblastiNaziv = "Sve oblasti";
         private const int BrojPitanjaSveOblasti = 10;
-        private const int MinBrojPitanjaSveOblasti = 3;
+        private const int MinBrojPitanja = 2;
         private const decimal PoeniZaTacanSveOblasti = 2m;
         private const decimal PoeniZaNetacanSveOblasti = -1m;
 
@@ -142,12 +142,10 @@ namespace ezZkvi.Controllers
                 .GroupBy(o => o.PitanjeId)
                 .ToDictionary(g => g.Key, g => g.ToList());
 
-            // Kviz iz svih oblasti dozvoljava i pitanja sa 2 ili 3 ponuđena odgovora.
+            // Pitanje je validno ako ima 2 do 4 ponuđena odgovora i tačno jedan tačan.
             var validnaPitanja = svaPitanja
                 .Where(p => odgovoriPoPitanju.ContainsKey(p.Id)
-                            && (sveOblasti
-                                ? odgovoriPoPitanju[p.Id].Count is >= 2 and <= 4
-                                : odgovoriPoPitanju[p.Id].Count == 4)
+                            && odgovoriPoPitanju[p.Id].Count is >= 2 and <= 4
                             && odgovoriPoPitanju[p.Id].Count(o => o.IsTacan) == 1)
                 .ToList();
 
@@ -155,16 +153,10 @@ namespace ezZkvi.Controllers
                 ? SelectQuestionsEvenlyByArea(validnaPitanja, BrojPitanjaSveOblasti)
                 : SelectQuestionsByDifficulty(validnaPitanja);
 
-            // Ako nakon filtera ima manje od 10 pitanja (npr. samo tutorijali bez generisanih), kviz je kraći.
-            if (sveOblasti && odabranaPitanja.Count < MinBrojPitanjaSveOblasti)
+            // Ako nakon filtera ima manje pitanja od punog kviza (10, odnosno 18), kviz je kraći.
+            if (odabranaPitanja.Count < MinBrojPitanja)
             {
-                model.ErrorMessage = $"Za kviz iz svih oblasti potrebno je najmanje {MinBrojPitanjaSveOblasti} validnih pitanja. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
-                return model;
-            }
-
-            if (!sveOblasti && odabranaPitanja.Count < SistemskiBrojPitanja)
-            {
-                model.ErrorMessage = "Za simulaciju je potrebno najmanje 18 validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
+                model.ErrorMessage = $"Za simulaciju su potrebna najmanje {MinBrojPitanja} validna pitanja. Svako pitanje mora imati 2 do 4 ponuđena odgovora i tačno jedan tačan odgovor." + napomenaIzvora;
                 return model;
             }
 
@@ -891,6 +883,17 @@ namespace ezZkvi.Controllers
             }
 
             var sveOblasti = model.OblastId.Value == SveOblastiId;
+
+            // Računarska grafika se uvijek radi u ispitnom formatu (10 pitanja, +2 / -1), i kad se odabere njena oblast.
+            if (!sveOblasti && await _context.Predmet.AnyAsync(p => p.Id == model.PredmetId.Value && p.Naziv == RgSeeder.NazivPredmeta))
+            {
+                if (!await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value))
+                {
+                    TempData["SimulationError"] = "Odabrana oblast ne pripada odabranom predmetu.";
+                    return RedirectToAction(nameof(Simulate));
+                }
+                sveOblasti = true;
+            }
             var oblastValidna = sveOblasti || await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value);
             if (!oblastValidna)
             {

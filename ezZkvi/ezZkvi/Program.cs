@@ -142,8 +142,8 @@ using (var scope = app.Services.CreateScope())
     var seedLogger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     try
     {
-        var dodano = await RgSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
-        seedLogger.LogInformation("RG seed: dodano {Dodano} pitanja.", dodano);
+        var (dodano, obrisano) = await RgSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
+        seedLogger.LogInformation("RG seed: dodano {Dodano}, obrisano {Obrisano} pitanja.", dodano, obrisano);
     }
     catch (Exception ex)
     {

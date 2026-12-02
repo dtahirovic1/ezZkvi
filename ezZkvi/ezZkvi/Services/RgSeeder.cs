@@ -5,16 +5,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ezZkvi.Services;
 
-// Pri pokretanju aplikacije ubaci pitanja iz Data/Seed/rg_pitanja.csv u predmet "Računarska grafika".
-// Sigurno je pokrenuti više puta: postojeći predmet, oblasti i pitanja se ne dupliraju.
-// Ako se u CSV-u promijene ponuđeni odgovori postojećeg pitanja, tekstovi odgovora se ažuriraju na mjestu
-// (isti redovi u bazi), pa stare kviz sesije i dalje pokazuju na važeće odgovore.
+// Pri pokretanju aplikacije uskladi predmet "Računarska grafika" sa Data/Seed/rg_pitanja.csv.
+// CSV je jedini izvor: pitanja kojih nema u CSV-u se brišu, nova se dodaju, postojeća (isti tekst) se ažuriraju,
+// a oblasti koje ostanu bez pitanja se uklanjaju. Sigurno je pokrenuti više puta.
 public static class RgSeeder
 {
     public const string NazivPredmeta = "Računarska grafika";
     private const string Resurs = "ezZkvi.Data.Seed.rg_pitanja.csv";
 
-    public static async Task<int> SeedAsync(ApplicationDbContext context)
+    public static async Task<(int Dodano, int Obrisano)> SeedAsync(ApplicationDbContext context)
     {
         using var stream = typeof(RgSeeder).Assembly.GetManifestResourceStream(Resurs)
             ?? throw new InvalidOperationException($"Nedostaje ugrađeni resurs {Resurs}.");
@@ -43,11 +42,12 @@ public static class RgSeeder
         await context.SaveChangesAsync();
 
         var postojeca = (await context.Pitanje.Where(p => p.PredmetId == predmet.Id).ToListAsync())
-            .GroupBy(p => p.TekstPitanja.Trim()).ToDictionary(g => g.Key, g => g.First().Id);
-        var postojeciIds = postojeca.Values.ToList();
+            .GroupBy(p => p.TekstPitanja.Trim()).ToDictionary(g => g.Key, g => g.First());
+        var postojeciIds = postojeca.Values.Select(p => p.Id).ToList();
         var postojeciOdgovori = (await context.Odgovor.Where(o => postojeciIds.Contains(o.PitanjeId)).ToListAsync())
             .GroupBy(o => o.PitanjeId).ToDictionary(g => g.Key, g => g.OrderBy(o => o.Id).ToList());
 
+        var uCsv = new HashSet<string>();
         var dodano = 0;
         foreach (var r in redovi)
         {
@@ -58,14 +58,21 @@ public static class RgSeeder
 
             if (tekst.Length < 5 || tekst.Length > 1000 || odgovori.Count < 2
                 || odgovori.Count(o => o.Slovo == tacan) != 1 || odgovori.Any(o => o.Tekst.Length > 500)
-                || !oblasti.TryGetValue(r[7].Trim().ToLower(), out var oblast))
+                || !oblasti.TryGetValue(r[7].Trim().ToLower(), out var oblast)
+                || !uCsv.Add(tekst))
             {
                 continue;
             }
 
-            if (postojeca.TryGetValue(tekst, out var postojeciId))
+            if (!DifficultyNames.TryParse(r[6], out var tezina)) tezina = Tezina.SREDNJE;
+
+            if (postojeca.TryGetValue(tekst, out var postojece))
             {
-                if (postojeciOdgovori.TryGetValue(postojeciId, out var stari) && stari.Count == odgovori.Count)
+                postojece.OblastId = oblast.Id;
+                postojece.Tezina = tezina;
+
+                // Isti broj odgovora: tekstovi se mijenjaju na mjestu, pa stare sesije i dalje pokazuju na važeće redove.
+                if (postojeciOdgovori.TryGetValue(postojece.Id, out var stari) && stari.Count == odgovori.Count)
                 {
                     for (var i = 0; i < stari.Count; i++)
                     {
@@ -76,20 +83,33 @@ public static class RgSeeder
                 continue;
             }
 
-            if (!DifficultyNames.TryParse(r[6], out var tezina)) tezina = Tezina.SREDNJE;
-
             var pitanje = new Pitanje { TekstPitanja = tekst, PredmetId = predmet.Id, OblastId = oblast.Id, Tezina = tezina };
             context.Pitanje.Add(pitanje);
             await context.SaveChangesAsync();
 
             context.Odgovor.AddRange(odgovori.Select(o => new Odgovor { Tekst = o.Tekst, PitanjeId = pitanje.Id, IsTacan = o.Slovo == tacan }));
-            postojeca[tekst] = pitanje.Id;
             dodano++;
         }
-
         await context.SaveChangesAsync();
+
+        // Pitanja predmeta kojih više nema u CSV-u (stare formulacije, izbačena pitanja).
+        // Završene sesije ostaju sa sačuvanim rezultatom; gube samo pregled obrisanih pitanja.
+        var zaBrisanje = postojeca.Where(kv => !uCsv.Contains(kv.Key)).Select(kv => kv.Value.Id).ToList();
+        foreach (var id in zaBrisanje)
+        {
+            await ContentDeletionService.ObrisiPitanjeSaSadrzajemAsync(context, id);
+        }
+        await context.SaveChangesAsync();
+
+        // Oblasti predmeta koje su ostale bez pitanja (sesije koje pokazuju na njih dobijaju OblastId = null).
+        var prazneOblasti = await context.Oblast
+            .Where(o => o.PredmetId == predmet.Id && !context.Pitanje.Any(p => p.OblastId == o.Id))
+            .ToListAsync();
+        context.Oblast.RemoveRange(prazneOblasti);
+        await context.SaveChangesAsync();
+
         await tx.CommitAsync();
-        return dodano;
+        return (dodano, zaBrisanje.Count);
     }
 
     // CSV parser: zarez kao razdvajač, polja u navodnicima, "" kao navodnik unutar polja.
