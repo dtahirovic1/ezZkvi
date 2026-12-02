@@ -9,7 +9,7 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Rok 2025) Koji VR headset ne može raditi bez vanjskih senzora:,HTC VIVE,Oculus (Meta) Quest,,,A,Lako,Prva parcijala
 (Rok 2025) Koji naučnik je podijelio svjetlost na spektar boja pomoću prizme,Johannes Itten,Isaac Newton,Albert Munssel,,B,Srednje,Prva parcijala
 (Rok 2025) Koliko ima Nielsenovih heuristika,8,10,,,B,Lako,Prva parcijala
-"(Rok 2025, tutorijal) Koji koraci se moraju odraditi za uklanjanje pozadinskog svjetla u Blenderu",Surface -> Remove,World -> Remove,Background -> Remove,,A,Srednje,Prva parcijala
+"(Rok 2025, tutorijal) Koji koraci se moraju odraditi za uklanjanje pozadinskog svjetla u Blenderu",Surface -> Remove,World -> Remove,Background -> Remove,,C,Srednje,Prva parcijala
 (Rok 2025) Collider u Unity 3D koji nije zavisan od oblika objekta zove se:,primitivni collider,mesh collider,,,A,Lako,Prva parcijala
 (Rok 2025) Unity 3D reflection probe kod koje možemo dodati objekte koji nisu označeni kao reflection Probe Static zove se,baked,custom,real time,,B,Srednje,Prva parcijala
 (Rok 2025) Unity 3D reflection probe kod koje je unaprijed preračunata refleksija koja se ne mijenja dinamički zove se,baked,custom,real time,,A,Srednje,Prva parcijala
