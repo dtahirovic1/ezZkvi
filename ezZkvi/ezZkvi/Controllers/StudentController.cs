@@ -27,6 +27,8 @@ namespace ezZkvi.Controllers
         private const string SveOblastiNaziv = "Sve oblasti";
         private const int BrojPitanjaSveOblasti = 10;
         private const int MinBrojPitanja = 2;
+        // Kategorija "sve zajedno": kao na ispitu, 2 pitanja iz tutorijala, ostalo sa predavanja.
+        private const int BrojPitanjaIzTutorijala = 2;
         private const decimal PoeniZaTacanSveOblasti = 2m;
         private const decimal PoeniZaNetacanSveOblasti = -1m;
 
@@ -149,9 +151,23 @@ namespace ezZkvi.Controllers
                             && odgovoriPoPitanju[p.Id].Count(o => o.IsTacan) == 1)
                 .ToList();
 
-            var odabranaPitanja = sveOblasti
-                ? SelectQuestionsEvenlyByArea(validnaPitanja, BrojPitanjaSveOblasti)
-                : SelectQuestionsByDifficulty(validnaPitanja);
+            List<Pitanje> odabranaPitanja;
+            if (!sveOblasti)
+            {
+                odabranaPitanja = SelectQuestionsByDifficulty(validnaPitanja);
+            }
+            else if (kategorija == IzvorPitanja.Sve && validnaPitanja.Any(p => IzvorPitanja.JeTutorijal(p.TekstPitanja)))
+            {
+                var izTutorijala = SelectQuestionsEvenlyByArea(
+                    validnaPitanja.Where(p => IzvorPitanja.JeTutorijal(p.TekstPitanja)).ToList(), BrojPitanjaIzTutorijala);
+                var saPredavanja = SelectQuestionsEvenlyByArea(
+                    validnaPitanja.Where(p => !IzvorPitanja.JeTutorijal(p.TekstPitanja)).ToList(), BrojPitanjaSveOblasti - izTutorijala.Count);
+                odabranaPitanja = Shuffle(izTutorijala.Concat(saPredavanja));
+            }
+            else
+            {
+                odabranaPitanja = SelectQuestionsEvenlyByArea(validnaPitanja, BrojPitanjaSveOblasti);
+            }
 
             // Ako nakon filtera ima manje pitanja od punog kviza (10, odnosno 18), kviz je kraći.
             if (odabranaPitanja.Count < MinBrojPitanja)
@@ -931,6 +947,9 @@ namespace ezZkvi.Controllers
                 TempData["SimulationError"] = simulationModel.ErrorMessage;
                 return RedirectToAction(nameof(Simulate));
             }
+
+            Response.Cookies.Append(IzvorPitanja.KolacicFiltera, IzvorPitanja.UKolacic(model.Kategorija, model.UkljuciGenerisana),
+                new CookieOptions { HttpOnly = true, IsEssential = true, SameSite = SameSiteMode.Lax, Expires = DateTimeOffset.UtcNow.AddDays(30) });
 
             return View("Simulate", simulationModel);
         }

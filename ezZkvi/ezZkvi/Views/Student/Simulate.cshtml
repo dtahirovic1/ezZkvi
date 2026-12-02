@@ -688,7 +688,22 @@
             </div>
 
             <div class="actions">
-                <a asp-controller="Student" asp-action="Simulate" class="btn-main">
+                @if (Model.PredmetId.HasValue)
+                {
+                    var (ponoviKategorija, ponoviGenerisana) = IzvorPitanja.IzKolacica(Context.Request.Cookies[IzvorPitanja.KolacicFiltera]);
+                    <form asp-controller="Student" asp-action="StartSimulation" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="PredmetId" value="@Model.PredmetId" />
+                        <input type="hidden" name="OblastId" value="@(Model.OblastId ?? 0)" />
+                        <input type="hidden" name="Kategorija" value="@ponoviKategorija" />
+                        <input type="hidden" name="UkljuciGenerisana" value="@(ponoviGenerisana ? "true" : "false")" />
+                        <button type="submit" class="btn-main" id="repeatQuizBtn" title="@IzvorPitanja.Opis(ponoviKategorija, ponoviGenerisana)">
+                            Ponovi isti kviz
+                        </button>
+                    </form>
+                }
+
+                <a asp-controller="Student" asp-action="Simulate" class="@(Model.PredmetId.HasValue ? "btn-secondary" : "btn-main")">
                     Nova simulacija
                 </a>
 
@@ -939,7 +954,7 @@
                     <label for="kategorijaSelect" class="form-label">Kategorija pitanja</label>
 
                     <select name="Kategorija" class="simulation-select" id="kategorijaSelect">
-                        <option value="sve">Sve zajedno (predavanja i tutorijali)</option>
+                        <option value="sve">Sve zajedno (8 sa predavanja + 2 iz tutorijala)</option>
                         <option value="predavanja">Predavanja</option>
                         <option value="tutorijali">Tutorijali</option>
                     </select>

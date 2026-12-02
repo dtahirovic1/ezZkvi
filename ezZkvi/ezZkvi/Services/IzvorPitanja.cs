@@ -18,6 +18,29 @@ public static class IzvorPitanja
     public static string Normalizuj(string? kategorija) =>
         kategorija?.Trim().ToLowerInvariant() switch { Predavanja => Predavanja, Tutorijali => Tutorijali, _ => Sve };
 
+    // Isto pravilo kao UzorakTutorijala, za pitanja koja su već učitana u memoriju.
+    public static bool JeTutorijal(string tekstPitanja)
+    {
+        var kraj = tekstPitanja.IndexOf(')');
+        return tekstPitanja.StartsWith('(') && kraj > 0 && tekstPitanja[..kraj].EndsWith(", tutorijal");
+    }
+
+    // Kolačić sa filterima posljednje pokrenute simulacije, da se isti kviz može ponoviti sa ekrana rezultata.
+    public const string KolacicFiltera = "ezk_sim_filter";
+
+    public static string UKolacic(string? kategorija, bool ukljuciGenerisana) =>
+        $"{Normalizuj(kategorija)}|{(ukljuciGenerisana ? 1 : 0)}";
+
+    public static (string Kategorija, bool UkljuciGenerisana) IzKolacica(string? vrijednost)
+    {
+        var dijelovi = (vrijednost ?? "").Split('|');
+        return (Normalizuj(dijelovi[0]), dijelovi.Length > 1 && dijelovi[1] == "1");
+    }
+
+    public static string Opis(string kategorija, bool ukljuciGenerisana) =>
+        (Normalizuj(kategorija) switch { Predavanja => "Predavanja", Tutorijali => "Tutorijali", _ => "Sve zajedno" })
+        + (ukljuciGenerisana ? " + generisana" : "");
+
     public static IQueryable<Pitanje> Filtriraj(IQueryable<Pitanje> pitanja, string? kategorija, bool ukljuciGenerisana)
     {
         if (!ukljuciGenerisana)
