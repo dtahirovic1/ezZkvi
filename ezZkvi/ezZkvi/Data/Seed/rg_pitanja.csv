@@ -11,6 +11,9 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Rok 2025) Koliko ima Nielsenovih heuristika,8,10,,,B,Lako,Prva parcijala
 "(Rok 2025, tutorijal) Koji koraci se moraju odraditi za uklanjanje pozadinskog svjetla u Blenderu",Surface -> Remove,World -> Remove,Background -> Remove,,C,Srednje,Prva parcijala
 (Rok 2025) Collider u Unity 3D koji nije zavisan od oblika objekta zove se:,primitivni collider,mesh collider,,,A,Lako,Prva parcijala
+(Rok 2025) Unity 3D reflection probe kod koje možemo dodati objekte koji nisu označeni kao reflection Probe Static zove se,baked,custom,real time,,B,Srednje,Prva parcijala
+(Rok 2025) Unity 3D reflection probe kod koje je unaprijed preračunata refleksija koja se ne mijenja dinamički zove se,baked,custom,real time,,A,Srednje,Prva parcijala
+(Rok 2025) Postavka osvjetljenja scene koja se koristi za dramatične efekte zove se,3 points lighting,2 points lighting,1 point lighting,,C,Srednje,Prva parcijala
 "(Rok 2025) Kod renderinga rasterizacijom računanje osvjetljenja i refleksije, sjenčenje, anti-aliasing, uklanjanje nevidljivih ivica i vrhova spada u fazu koja se zove",faza aplikacije,faza geometrije,faza rasterizacije,,C,Srednje,Prva parcijala
 "(Rok 2025) Kod renderinga rasterizacijom transformacija primitiva u ekranski prostor, računanje šta, kako i gdje se iscrtava spada u fazu koja se zove",faza aplikacije,faza geometrije,faza rasterizacije,,B,Srednje,Prva parcijala
 (Rok 2025) Rasterizacija spada u grupu,algoritama lokalnog osvjetljenja,algoritama globalnog osvjetljenja,,,A,Lako,Prva parcijala
@@ -26,6 +29,7 @@ TekstPitanja,OdgovorA,OdgovorB,OdgovorC,OdgovorD,Tacan,Tezina,Oblast
 (Rok 2025) Da bi se izračunala perspektivna projekcija 3D scene potrebno je izvesti,linearnu interpolaciju,bočnu i ravnu elevaciju,vektorsku transformaciju,,B,Srednje,Prva parcijala
 "(Rok 2025) U okviru 8 zlatnih pravila UI dizajna, koliko opterećenje kratkoročne memorije korisnika se preporučuje?",maksimalno tri ± dva komada informacije,maksimalno osam ± dva komada informacije,maksimalno sedam ± dva komada informacije,,C,Srednje,Prva parcijala
 (Rok 2025) Da li se instance prefab-a u Unity 3D mogu modifikovati?,da,ne,,,A,Lako,Prva parcijala
+(Rok 2025) Bakovane teksture u Unity 3D smještaju se u,imagemap,bakedmap,lightmap,,C,Srednje,Prva parcijala
 (Rok 2025) Ako je digitalni sadržaj pozicijom vezan za realni sadržaj to je,marker based AR,markerless AR,location based AR,,A,Srednje,Prva parcijala
 (Rok 2025) Prvi head mounted displej kreirao je,Myron Kruger,Ivan Sutherland,Bill Gates,,B,Srednje,Prva parcijala
 (Rok 2021) Koja od sljedećih relacija je tačna u kontekstu razvoja igara:,Mehanika igre = input od igrača + događaj,Događaj = input od igrača + mehanika igre,Input igrača = Mehanika igre + događaj,,B,Srednje,Prva parcijala
