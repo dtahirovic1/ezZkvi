@@ -1,0 +1,159 @@
+@model ezZkvi.ViewModels.AnalizaViewModel
+@{
+    ViewData["Title"] = "Analiza slabosti";
+    var najslabija = Model.Oblasti.FirstOrDefault(o => o.Pokusaji > 0);
+    string Boja(int p) => p >= 80 ? "var(--success)" : p >= 60 ? "var(--orange)" : "var(--danger)";
+}
+
+@section Styles {
+<style>
+    :root {
+        --bg: #070b12; --card: #111a29; --card2: #0d1421; --border: #21324b;
+        --accent: #bfc0c3; --orange: #f59e0b; --text: #e8edf5; --muted: #6f85a5;
+        --success: #00e676; --danger: #ff5252;
+    }
+    .analysis-page { width: 100%; max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; color: var(--text); }
+    .a-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 18px; }
+    .a-label { color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; margin-bottom: 14px; }
+    .a-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .a-select { height: 42px; background: #0b1220; color: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 0 12px; min-width: 260px; }
+    .a-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .a-stat { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .a-stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 800; }
+    .a-stat-label { color: var(--muted); font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 4px; }
+    .area { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .area:last-child { border-bottom: none; }
+    .area-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .area-name { font-weight: 700; font-size: 1rem; }
+    .area-pct { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.2rem; }
+    .area-bar { height: 8px; border-radius: 999px; background: #0a111d; border: 1px solid var(--border); overflow: hidden; margin: 8px 0; }
+    .area-bar span { display: block; height: 100%; border-radius: 999px; }
+    .area-meta { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+    .area-actions { margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .a-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: #0e1726; color: var(--text); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .a-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .a-btn.primary { background: var(--accent); color: #06101a; border-color: var(--accent); }
+    .weak-note { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 82, 82, 0.35); background: rgba(255, 82, 82, 0.07); margin-bottom: 16px; line-height: 1.5; }
+    .mistake { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .mistake:last-child { border-bottom: none; }
+    .mistake-meta { color: var(--muted); font-size: 0.72rem; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 6px; }
+    .mistake-q { white-space: pre-wrap; font-weight: 600; line-height: 1.5; margin-bottom: 8px; }
+    .mistake-a { font-size: 0.9rem; margin-bottom: 4px; }
+    .mistake-ex { white-space: pre-wrap; font-size: 0.86rem; color: var(--text); border-left: 3px solid var(--accent); padding: 8px 10px; background: rgba(194, 194, 198, 0.05); border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; margin-left: 6px; }
+    .tag.open { background: rgba(255, 82, 82, 0.15); color: #ff8a8a; }
+    .tag.fixed { background: rgba(0, 230, 118, 0.12); color: var(--success); }
+    .empty { color: var(--muted); line-height: 1.6; }
+</style>
+}
+
+<div class="analysis-page">
+    <div class="a-card">
+        <form method="get" asp-action="Analiza" class="a-row">
+            <label for="predmetId" class="a-label" style="margin:0">Predmet</label>
+            <select id="predmetId" name="predmetId" class="a-select" onchange="this.form.submit()">
+                @foreach (var p in Model.Predmeti)
+                {
+                    <option value="@p.Id" selected="@(p.Id == Model.PredmetId)">@p.Naziv</option>
+                }
+            </select>
+            <noscript><button type="submit" class="a-btn">Prikaži</button></noscript>
+        </form>
+    </div>
+
+    @if (Model.PredmetId == null)
+    {
+        <div class="a-card empty">Nema predmeta u bazi.</div>
+    }
+    else if (Model.UkupnoPokusaja == 0)
+    {
+        <div class="a-card empty">
+            Još nema podataka za <strong>@Model.PredmetNaziv</strong>. Uradi simulaciju (puni test ili po oblastima),
+            pa će se ovdje prikazati u kojim oblastima najviše griješiš i koja pitanja treba ponoviti.
+            <div class="area-actions"><a class="a-btn primary" asp-action="Simulate">Pokreni simulaciju</a></div>
+        </div>
+    }
+    else
+    {
+        <div class="a-card">
+            <div class="a-label">Ukupno · @Model.PredmetNaziv</div>
+            <div class="a-summary">
+                <div class="a-stat"><div class="a-stat-val" style="color:@Boja(Model.UkupnoProcenat)">@Model.UkupnoProcenat%</div><div class="a-stat-label">Tačnost u simulacijama</div></div>
+                <div class="a-stat"><div class="a-stat-val">@Model.UkupnoTacnih / @Model.UkupnoPokusaja</div><div class="a-stat-label">Tačnih odgovora</div></div>
+                <div class="a-stat"><div class="a-stat-val" style="color:var(--danger)">@Model.Oblasti.Sum(o => o.OtvorenihGresaka)</div><div class="a-stat-label">Otvorenih grešaka</div></div>
+            </div>
+        </div>
+
+        <div class="a-card">
+            <div class="a-label">Oblasti, od najslabije</div>
+
+            @if (najslabija != null)
+            {
+                <div class="weak-note">
+                    Najslabija oblast: <strong>@najslabija.Naziv</strong> (@najslabija.Procenat% tačno).
+                    Kreni od nje: vježbaj svoje greške, pa uradi simulaciju samo te oblasti.
+                </div>
+            }
+
+            @foreach (var o in Model.Oblasti)
+            {
+                <div class="area">
+                    <div class="area-head">
+                        <span class="area-name">@o.Naziv</span>
+                        @if (o.Pokusaji > 0)
+                        {
+                            <span class="area-pct" style="color:@Boja(o.Procenat)">@o.Procenat%</span>
+                        }
+                        else
+                        {
+                            <span class="area-meta">još nije rađeno</span>
+                        }
+                    </div>
+                    <div class="area-bar"><span style="width:@(o.Procenat)%;background:@Boja(o.Procenat)"></span></div>
+                    <div class="area-meta">
+                        Tačno @o.Tacnih · Netačno @o.Netacnih · Preskočeno @o.Preskocenih · od @o.Pokusaji odgovora
+                        · Viđeno @o.RazlicitihPitanja od @o.BrojPitanjaUBazi pitanja (@o.Pokrivenost%)
+                        · Otvorenih grešaka: @o.OtvorenihGresaka
+                    </div>
+                    <div class="area-actions">
+                        @if (o.OtvorenihGresaka > 0)
+                        {
+                            <a class="a-btn primary" asp-action="Prepare" asp-route-predmetId="@Model.PredmetId" asp-route-oblastId="@o.OblastId" asp-route-greske="true">Vježbaj greške (@o.OtvorenihGresaka)</a>
+                        }
+                        <a class="a-btn" asp-action="Prepare" asp-route-predmetId="@Model.PredmetId" asp-route-oblastId="@o.OblastId">Priprema iz oblasti</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="a-card">
+            <div class="a-label">Pitanja na kojima najviše griješiš</div>
+            @if (!Model.NajcesceGreske.Any())
+            {
+                <div class="empty">Nema grešaka. Odlično, ali probaj puni test da provjeriš sve oblasti.</div>
+            }
+            @foreach (var g in Model.NajcesceGreske)
+            {
+                <div class="mistake">
+                    <div class="mistake-meta">
+                        @g.OblastNaziv · pogrešno @g.Greske od @g.Pokusaji
+                        @if (g.ZadnjiPokusajTacan)
+                        {
+                            <span class="tag fixed">zadnji put tačno</span>
+                        }
+                        else
+                        {
+                            <span class="tag open">još otvoreno</span>
+                        }
+                    </div>
+                    <div class="mistake-q">@g.TekstPitanja</div>
+                    <div class="mistake-a"><strong>Tačan odgovor:</strong> @g.TacanOdgovor</div>
+                    @if (!string.IsNullOrWhiteSpace(g.Objasnjenje))
+                    {
+                        <div class="mistake-ex">@g.Objasnjenje</div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>

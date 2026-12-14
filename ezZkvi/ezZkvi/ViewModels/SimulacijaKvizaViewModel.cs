@@ -21,6 +21,13 @@ namespace ezZkvi.ViewModels
         public int BrojPitanja { get; set; } = 18;
         public int VremenskoOgranicenjeMinuta { get; set; } = 15;
 
+        public bool JePuniTest { get; set; }
+        public decimal PoeniZaTacan { get; set; } = 0.15m;
+        public decimal PoeniZaNetacan { get; set; } = -0.05m;
+
+        // Predmeti u Infobip formatu (za njih se nudi puni test i drugačije bodovanje).
+        public List<int> InfobipPredmetIds { get; set; } = new();
+
         public long DeadlineUnixMilliseconds { get; set; }
 
         public long StartedAtUtcTicks { get; set; }
@@ -96,11 +103,25 @@ namespace ezZkvi.ViewModels
         public double NoviScorePredmeta { get; set; }
 
         public List<SimulacijaPregledOdgovoraViewModel> Pregled { get; set; } = new();
+
+        public List<RezultatPoOblastiViewModel> PoOblastima { get; set; } = new();
+    }
+
+    public class RezultatPoOblastiViewModel
+    {
+        public string OblastNaziv { get; set; } = string.Empty;
+        public int Ukupno { get; set; }
+        public int Tacnih { get; set; }
+        public int Netacnih { get; set; }
+        public int Preskocenih { get; set; }
+        public int Procenat => Ukupno == 0 ? 0 : (int)Math.Round(100.0 * Tacnih / Ukupno);
     }
 
     public class SimulacijaPregledOdgovoraViewModel
     {
         public string TekstPitanja { get; set; } = string.Empty;
+        public string? OblastNaziv { get; set; }
+        public string? Objasnjenje { get; set; }
         public string? KorisnickiOdgovor { get; set; }
         public string TacanOdgovor { get; set; } = string.Empty;
 

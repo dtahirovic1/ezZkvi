@@ -21,7 +21,7 @@ namespace ezZkvi.Models
         [Range(1, int.MaxValue)]
         public int RedniBroj { get; set; }
 
-        [Range(typeof(decimal), "-0.05", "0.15")]
+        [Range(typeof(decimal), "-0.05", "1")]
         public decimal BrojBodova { get; set; }
 
         [Range(-1, 1, ErrorMessage = "Tacno mora biti između -1 i 1.")]

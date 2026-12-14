@@ -41,6 +41,13 @@ namespace ezZkvi.Models
         public double PrethodniScorePredmeta { get; set; }
         public double NoviScorePredmeta { get; set; }
 
+        // Puni test: pitanja iz svih oblasti predmeta (OblastId je tada null).
+        public bool JePuniTest { get; set; }
+
+        // Bodovanje zapamćeno pri pokretanju. 0/0 znači staru sesiju (staro pravilo bodovanja).
+        public decimal PoeniZaTacan { get; set; }
+        public decimal PoeniZaNetacan { get; set; }
+
         public DateTime DatumPocetka { get; set; }
         public DateTime DatumZavrsetka { get; set; }
     }

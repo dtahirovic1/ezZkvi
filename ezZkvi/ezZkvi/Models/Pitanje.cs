@@ -24,6 +24,10 @@ namespace ezZkvi.Models
         public int OblastId { get; set; }
         public Oblast? Oblast { get; set; }
 
+        // Objašnjenje tačnog odgovora (prikazuje se u pripremi i u pregledu rezultata).
+        [StringLength(2000, ErrorMessage = "Objašnjenje može imati najviše 2000 karaktera.")]
+        public string? Objasnjenje { get; set; }
+
         public Pitanje() { }
     }
 }

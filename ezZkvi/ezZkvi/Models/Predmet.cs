@@ -14,6 +14,10 @@ namespace ezZkvi.Models
         // Ko je kreirao predmet (ID korisnika). Null = stari/sistemski predmeti.
         public string? KreatorId { get; set; }
 
+        // Predmet u formatu Infobip testa: puni test od 36 pitanja (po 9 iz svake oblasti),
+        // bodovanje +1 za tačan i 0 za netačan ili preskočen odgovor.
+        public bool InfobipFormat { get; set; }
+
         public ICollection<Oblast> Oblasti { get; set; } = new List<Oblast>();
         public ICollection<Pitanje> Pitanja { get; set; } = new List<Pitanje>();
 

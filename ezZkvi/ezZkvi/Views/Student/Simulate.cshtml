@@ -11,6 +11,12 @@
         : Model.VremenskoOgranicenjeMinuta * 60;
 
     var pocetniIndex = Model.PocetniIndex;
+    var jeBodovanjeJedanBod = Model.PoeniZaTacan == 1m && Model.PoeniZaNetacan == 0m;
+}
+@functions {
+    private static string Poeni(decimal d) =>
+        d.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',');
+    private static string PoeniSaZnakom(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Poeni(Math.Abs(d));
 }
 
 @section Styles {
@@ -644,6 +650,17 @@
                 width: 100%;
             }
         }
+        .question-text, .review-question { white-space: pre-wrap; }
+        .review-meta { display: inline-block; margin-bottom: 6px; color: var(--muted); font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; }
+        .review-explanation { margin-top: 8px; padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(194, 194, 198, 0.05); border-radius: 6px; color: var(--text); font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; }
+        .area-table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 0.9rem; }
+        .area-table th, .area-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+        .area-table th { color: var(--muted); font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; }
+        .area-table td.num, .area-table th.num { text-align: right; }
+        .area-bar { height: 6px; border-radius: 999px; background: #0a111d; overflow: hidden; margin-top: 5px; }
+        .area-bar span { display: block; height: 100%; border-radius: 999px; }
+        .format-note { display: none; }
+        .format-note.visible { display: block; }
     </style>
 }
 
@@ -664,7 +681,7 @@
             <div class="result-grid">
                 <div class="result-stat">
                     <div class="result-label">Poeni</div>
-                    <div class="result-value accent">@Model.Result!.OsvojeniPoeni.ToString("0.00")</div>
+                    <div class="result-value accent">@Poeni(Model.Result!.OsvojeniPoeni)</div>
                 </div>
 
                 <div class="result-stat">
@@ -684,7 +701,7 @@
             </div>
 
             <div class="quiz-meta">
-                Maksimalno: @Model.Result.MaksimalniPoeni.ToString("0.00") poena · Procenat: @Model.Result.Procenat% · Utrošeno vrijeme: @TimeSpan.FromSeconds(Model.Result.UtrosenoSekundi).ToString(@"mm\:ss")
+                @(Model.JePuniTest ? "Puni test · " : "")Maksimalno: @Poeni(Model.Result.MaksimalniPoeni) poena · Procenat: @Model.Result.Procenat% · Utrošeno vrijeme: @TimeSpan.FromSeconds(Model.Result.UtrosenoSekundi).ToString(@"mm\:ss")
             </div>
 
             <div class="actions">
@@ -692,10 +709,40 @@
                     Nova simulacija
                 </a>
 
+                <a asp-controller="Student" asp-action="Analiza" asp-route-predmetId="@Model.PredmetId" class="btn-secondary">
+                    Analiza slabih oblasti
+                </a>
+
                 <a asp-controller="Student" asp-action="Dashboard" class="btn-secondary">
                     Nazad na dashboard
                 </a>
             </div>
+
+            @if (Model.Result.PoOblastima.Count > 1)
+            {
+                <div class="section-label" style="margin-top:22px">Rezultat po oblastima</div>
+                <table class="area-table">
+                    <thead>
+                        <tr><th>Oblast</th><th class="num">Tačno</th><th class="num">Netačno</th><th class="num">Preskočeno</th><th class="num">%</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.Result.PoOblastima)
+                        {
+                            var boja = o.Procenat >= 80 ? "var(--success)" : o.Procenat >= 60 ? "var(--orange)" : "var(--danger)";
+                            <tr>
+                                <td>
+                                    @o.OblastNaziv
+                                    <div class="area-bar"><span style="width:@(o.Procenat)%;background:@boja"></span></div>
+                                </td>
+                                <td class="num">@o.Tacnih / @o.Ukupno</td>
+                                <td class="num">@o.Netacnih</td>
+                                <td class="num">@o.Preskocenih</td>
+                                <td class="num" style="color:@boja;font-weight:700">@o.Procenat%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
 
             @{
     var previous = ScoreService.Display(Model.Result.PrethodniScore);
@@ -716,6 +763,10 @@
                 @foreach (var item in Model.Result.Pregled)
                 {
                     <div class="review-item">
+                        @if (!string.IsNullOrWhiteSpace(item.OblastNaziv) && Model.Result.PoOblastima.Count > 1)
+                        {
+                            <span class="review-meta">@item.OblastNaziv</span>
+                        }
                         <div class="review-question">@item.TekstPitanja</div>
 
                         <div class="review-line">
@@ -730,8 +781,13 @@
 
                         <div class="review-line">
                             <strong>Poeni:</strong>
-                            @item.OsvojeniPoeni.ToString("0.00")
+                            @Poeni(item.OsvojeniPoeni)
                         </div>
+
+                        @if (!string.IsNullOrWhiteSpace(item.Objasnjenje))
+                        {
+                            <div class="review-explanation">@item.Objasnjenje</div>
+                        }
 
                         @if (item.JePreskoceno)
                         {
@@ -756,13 +812,13 @@
             <div class="quiz-session-path" aria-label="Predmet i oblast simulacije">
                 <span>SIMULACIJA</span><span class="quiz-path-divider">/</span>
                 <span class="quiz-path-subject">@Model.PredmetNaziv</span><span class="quiz-path-divider">/</span>
-                <span class="quiz-path-subject">@(Model.OblastNaziv ?? "Odabrana oblast")</span>
+                <span class="quiz-path-subject">@(Model.OblastNaziv ?? (Model.JePuniTest ? "Puni test" : "Odabrana oblast"))</span>
             </div>
             <div class="quiz-top">
                 <div class="quiz-session-title">
                     <div class="section-label">KVIZ SESIJA</div>
                     <h1 class="quiz-heading">Provjeri svoje znanje.</h1>
-                    <p class="quiz-meta">@Model.BrojPitanja pitanja · +0,15 tačno · −0,05 netačno · 0 preskočeno</p>
+                    <p class="quiz-meta">@Model.BrojPitanja pitanja@(Model.JePuniTest ? " iz svih oblasti" : "") · @PoeniSaZnakom(Model.PoeniZaTacan) tačno · @(Model.PoeniZaNetacan == 0 ? "0" : PoeniSaZnakom(Model.PoeniZaNetacan)) netačno · 0 preskočeno</p>
                 </div>
                 <div class="timer-box" aria-label="Preostalo vrijeme">
                     <div class="timer-label">PREOSTALO</div>
@@ -892,7 +948,7 @@
             <div class="section-label">Pokretanje simulacije</div>
 
             <p class="form-description">
-                Odaberi predmet i oblast. Simulacija sadrži 18 ABCD pitanja i traje 15 minuta.
+                Odaberi predmet i oblast. Za Infobip test možeš pokrenuti i puni test iz svih oblasti.
             </p>
 
             <form asp-controller="Student" asp-action="StartSimulation" method="post" id="startSimulationForm">
@@ -920,6 +976,14 @@
                             class="simulation-select"
                             id="oblastSelect">
                         <option value="">-- Prvo odaberi predmet --</option>
+                        @foreach (var infobipId in Model.InfobipPredmetIds)
+                        {
+                            <option value="@ezZkvi.Services.InfobipFormatPravila.PuniTestOblastId"
+                                    data-predmet-id="@infobipId"
+                                    data-puni-test="1">
+                                ★ Puni test – sve oblasti (@ezZkvi.Services.InfobipFormatPravila.PuniTestBrojPitanja pitanja · @ezZkvi.Services.InfobipFormatPravila.PuniTestMinuta min)
+                            </option>
+                        }
                         @foreach (var oblast in Model.Oblasti)
                         {
                             <option value="@oblast.Id"
@@ -937,7 +1001,9 @@
 <div class="quiz-meta" style="margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:12px">
     <strong>ⓘ Kako simulacija utiče na tvoj Score?</strong>
     <p>Svaka završena simulacija utiče na tvoj Score i poziciju na rang-listi. Dobri rezultati mogu povećati tvoj Score, dok ga slabiji rezultati mogu smanjiti. Score zavisi od ukupne tačnosti i broja riješenih pitanja.</p>
-    <p>18 pitanja · 15 minuta · Tačno: +0,15 · Netačno: −0,05 · Preskočeno: 0 · Maksimalno: 2,70 poena.</p>
+    <p class="format-note visible" data-format="standard">18 pitanja · 15 minuta · Tačno: +0,15 · Netačno: −0,05 · Preskočeno: 0 · Maksimalno: 2,70 poena.</p>
+    <p class="format-note" data-format="infobip-oblast">Infobip format, jedna oblast: @ezZkvi.Services.InfobipFormatPravila.OblastBrojPitanja pitanja · @ezZkvi.Services.InfobipFormatPravila.OblastMinuta minuta · Tačno: +1 · Netačno: 0 · Preskočeno: 0.</p>
+    <p class="format-note" data-format="infobip-puni">Infobip puni test: @ezZkvi.Services.InfobipFormatPravila.PuniTestBrojPitanja pitanja (ravnomjerno iz svih oblasti, svaki put nasumično) · @ezZkvi.Services.InfobipFormatPravila.PuniTestMinuta minuta · Tačno: +1 · Netačno: 0 · Preskočeno: 0. Pitanja se ne mogu vraćati, kao i u ostalim simulacijama.</p>
 </div>
 
                 <div class="actions">
@@ -983,9 +1049,31 @@
             }
         }
 
+        const infobipPredmetIds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.InfobipPredmetIds.Select(id => id.ToString())));
+
+        function prikaziFormat() {
+            if (!predmetSelect || !oblastSelect) {
+                return;
+            }
+
+            const jeInfobip = infobipPredmetIds.includes(predmetSelect.value);
+            const opcija = oblastSelect.selectedOptions.length ? oblastSelect.selectedOptions[0] : null;
+            const jePuni = jeInfobip && opcija && opcija.getAttribute('data-puni-test') === '1';
+            const format = jePuni ? 'infobip-puni' : (jeInfobip ? 'infobip-oblast' : 'standard');
+
+            document.querySelectorAll('.format-note').forEach(function (note) {
+                note.classList.toggle('visible', note.dataset.format === format);
+            });
+        }
+
         if (predmetSelect) {
-            predmetSelect.addEventListener('change', filterOblastiZaPredmet);
+            predmetSelect.addEventListener('change', function () {
+                filterOblastiZaPredmet();
+                prikaziFormat();
+            });
+            oblastSelect.addEventListener('change', prikaziFormat);
             filterOblastiZaPredmet();
+            prikaziFormat();
         }
 
         if (startForm) {

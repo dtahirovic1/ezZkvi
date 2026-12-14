@@ -126,6 +126,12 @@ app.MapControllerRoute(
 
 using (var scope = app.Services.CreateScope())
 {
+    // Verification koristi vlastitu, izolovanu bazu i sam upravlja migracijama.
+    if (!app.Environment.IsEnvironment("Verification"))
+    {
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await db.Database.MigrateAsync();
+    }
 
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     string[] roles = { "Admin", "Moderator", "Student" };
@@ -138,6 +144,12 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
+    if (!app.Environment.IsEnvironment("Verification"))
+    {
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("InfobipSeeder");
+        await InfobipSeeder.SeedAsync(db, logger);
+    }
 }
 
 app.Run();

@@ -365,11 +365,15 @@
           <div class="action-icon amber"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6M19 5l2 2"/></svg></div>
           <div><div class="action-text">Simulacija kviza</div><div class="action-sub">Realni uslovi testiranja</div></div>
         </a>
+        <a class="ez-quick-action" asp-controller="Student" asp-action="Analiza">
+          <div class="action-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <div><div class="action-text">Analiza slabih oblasti</div><div class="action-sub">Gdje najviše griješiš i šta ponoviti</div></div>
+        </a>
         <a class="ez-quick-action" asp-controller="Leaderboard" asp-action="Index">
           <div class="action-icon green"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4M17 5h3v2a4 4 0 0 1-4 4M12 15v4M8 21h8M10 19h4"/></svg></div>
           <div><div class="action-text">Pogledaj rang listu</div><div class="action-sub">Trenutna pozicija: @(Model.Rang.HasValue ? "#" + Model.Rang : "-")</div></div>
         </a>
-        <a class="ez-quick-action" asp-controller="Feedback" asp-action="Create">
+        <a class="ez-quick-action" asp-controller="Feedback" asp-action="Create" style="grid-column:1 / -1">
           <div class="action-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5c0 4.2-3.7 7.5-8.3 7.5-1.3 0-2.5-.3-3.6-.8L4 20l1.2-3.8a7.1 7.1 0 0 1-1.5-4.7C3.7 7.4 7.4 4 12 4s8 3.4 8 7.5Z"/></svg></div>
           <div><div class="action-text">Pošalji feedback</div><div class="action-sub">Prijedlog pitanja ili prijava greške</div></div>
         </a>
@@ -398,7 +402,7 @@
                 <div class="activity-time">@akt.Datum.ToLocalTime().ToString("dd.MM.yyyy. HH:mm")</div>
               </div>
               <div class="activity-score">
-                  <a asp-action="SimulationResult" asp-route-id="@akt.SesijaId">@akt.Poeni.ToString("0.00") / @akt.MaksimalniPoeni.ToString("0.00")</a>
+                  <a asp-action="SimulationResult" asp-route-id="@akt.SesijaId">@akt.Poeni.ToString("0.##") / @akt.MaksimalniPoeni.ToString("0.##")</a>
                   @{ var delta = ScoreService.Display(akt.NoviScore) - ScoreService.Display(akt.PrethodniScore); }
                   <div style="color:@(akt.NoviScore > akt.PrethodniScore ? "var(--success)" : akt.NoviScore < akt.PrethodniScore ? "var(--danger)" : "var(--muted)")">Score @ScoreService.Display(akt.PrethodniScore) → @ScoreService.Display(akt.NoviScore) (@(delta > 0 ? "+" : "")@delta)</div>
                 </div>

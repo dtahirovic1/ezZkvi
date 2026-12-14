@@ -46,6 +46,42 @@ namespace ezZkvi.Controllers
             return stavka.OdgovorId.HasValue || stavka.Tacno == OznakaPreskocenogPitanja;
         }
 
+        private sealed record FormatSimulacije(int BrojPitanja, int Minuta, decimal PoeniTacan, decimal PoeniNetacan, bool PuniTest);
+
+        private static FormatSimulacije OdrediFormat(Predmet predmet, bool puniTest)
+        {
+            if (!predmet.InfobipFormat)
+            {
+                return new FormatSimulacije(SistemskiBrojPitanja, VremenskoOgranicenjeMinuta, PoeniZaTacanOdgovor, PoeniZaNetacanOdgovor, false);
+            }
+
+            return puniTest
+                ? new FormatSimulacije(InfobipFormatPravila.PuniTestBrojPitanja, InfobipFormatPravila.PuniTestMinuta, InfobipFormatPravila.PoeniZaTacan, InfobipFormatPravila.PoeniZaNetacan, true)
+                : new FormatSimulacije(InfobipFormatPravila.OblastBrojPitanja, InfobipFormatPravila.OblastMinuta, InfobipFormatPravila.PoeniZaTacan, InfobipFormatPravila.PoeniZaNetacan, false);
+        }
+
+        // Sesije bez zapamćenog bodovanja (PoeniZaTacan == 0) su starije i koriste staro pravilo.
+        private static decimal PoeniZaOdgovor(KvizSesija sesija, bool tacan)
+        {
+            if (sesija.PoeniZaTacan > 0)
+            {
+                return tacan ? sesija.PoeniZaTacan : sesija.PoeniZaNetacan;
+            }
+
+            return tacan
+                ? (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor)
+                : (sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor);
+        }
+
+        private static decimal PoeniZaTacanUSesiji(KvizSesija sesija) => PoeniZaOdgovor(sesija, true);
+
+        private static decimal PoeniZaNetacanUSesiji(KvizSesija sesija) => PoeniZaOdgovor(sesija, false);
+
+        private async Task<List<int>> GetInfobipPredmetIdsAsync()
+        {
+            return await _context.Predmet.Where(p => p.InfobipFormat).Select(p => p.Id).ToListAsync();
+        }
+
         private async Task<List<SelectListItem>> GetPredmetiZaSimulacijuAsync(int? selectedPredmetId = null)
         {
             return await _context.Predmet
@@ -76,22 +112,26 @@ namespace ezZkvi.Controllers
                 .ToListAsync();
         }
 
-        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int oblastId)
+        // oblastId == null znači puni test (pitanja iz svih oblasti predmeta, ravnomjerno).
+        private async Task<SimulacijaKvizaViewModel> BuildSimulationAsync(int predmetId, int? oblastId)
         {
             var predmet = await _context.Predmet.FindAsync(predmetId);
-            var oblast = await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId && o.PredmetId == predmetId);
+            var oblast = oblastId.HasValue
+                ? await _context.Oblast.FirstOrDefaultAsync(o => o.Id == oblastId.Value && o.PredmetId == predmetId)
+                : null;
 
             var model = new SimulacijaKvizaViewModel
             {
                 PredmetId = predmetId,
                 PredmetNaziv = predmet?.Naziv ?? "Odabrani predmet",
                 OblastId = oblastId,
-                OblastNaziv = oblast?.Naziv,
+                OblastNaziv = oblastId.HasValue ? oblast?.Naziv : "Puni test (sve oblasti)",
                 BrojPitanja = SistemskiBrojPitanja,
                 VremenskoOgranicenjeMinuta = VremenskoOgranicenjeMinuta,
                 StartedAtUtcTicks = DateTime.UtcNow.Ticks,
                 Predmeti = await GetPredmetiZaSimulacijuAsync(predmetId),
-                Oblasti = await GetOblastiZaSimulacijuAsync(oblastId)
+                Oblasti = await GetOblastiZaSimulacijuAsync(oblastId),
+                InfobipPredmetIds = await GetInfobipPredmetIdsAsync()
             };
 
             if (predmet == null)
@@ -100,14 +140,27 @@ namespace ezZkvi.Controllers
                 return model;
             }
 
-            if (oblast == null)
+            if (!oblastId.HasValue && !predmet.InfobipFormat)
+            {
+                model.ErrorMessage = "Puni test postoji samo za predmete u Infobip formatu. Odaberi oblast.";
+                return model;
+            }
+
+            if (oblastId.HasValue && oblast == null)
             {
                 model.ErrorMessage = "Odabrana oblast ne pripada predmetu.";
                 return model;
             }
 
+            var format = OdrediFormat(predmet, !oblastId.HasValue);
+            model.BrojPitanja = format.BrojPitanja;
+            model.VremenskoOgranicenjeMinuta = format.Minuta;
+            model.PoeniZaTacan = format.PoeniTacan;
+            model.PoeniZaNetacan = format.PoeniNetacan;
+            model.JePuniTest = format.PuniTest;
+
             var svaPitanja = await _context.Pitanje
-                .Where(p => p.PredmetId == predmetId && p.OblastId == oblastId)
+                .Where(p => p.PredmetId == predmetId && (!oblastId.HasValue || p.OblastId == oblastId.Value))
                 .ToListAsync();
 
             var pitanjeIds = svaPitanja.Select(p => p.Id).ToList();
@@ -126,11 +179,50 @@ namespace ezZkvi.Controllers
                             && odgovoriPoPitanju[p.Id].Count(o => o.IsTacan) == 1)
                 .ToList();
 
-            var odabranaPitanja = SelectQuestionsByDifficulty(validnaPitanja);
+            List<Pitanje> odabranaPitanja;
 
-            if (odabranaPitanja.Count < SistemskiBrojPitanja)
+            if (format.PuniTest)
             {
-                model.ErrorMessage = "Za simulaciju je potrebno najmanje 18 validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor.";
+                var oblastiPredmeta = await _context.Oblast
+                    .Where(o => o.PredmetId == predmetId)
+                    .OrderBy(o => o.Id)
+                    .ToListAsync();
+
+                if (oblastiPredmeta.Count == 0)
+                {
+                    model.ErrorMessage = "Predmet nema nijednu oblast.";
+                    return model;
+                }
+
+                // Ravnomjerno po oblastima: 36 / 4 = 9. Ako broj ne može tačno, višak ide prvim oblastima.
+                var osnovno = format.BrojPitanja / oblastiPredmeta.Count;
+                var visak = format.BrojPitanja % oblastiPredmeta.Count;
+                odabranaPitanja = new List<Pitanje>();
+
+                for (var i = 0; i < oblastiPredmeta.Count; i++)
+                {
+                    var potrebno = osnovno + (i < visak ? 1 : 0);
+                    var poolOblasti = validnaPitanja.Where(p => p.OblastId == oblastiPredmeta[i].Id).ToList();
+
+                    if (poolOblasti.Count < potrebno)
+                    {
+                        model.ErrorMessage = $"Za puni test treba najmanje {potrebno} validnih ABCD pitanja u oblasti \"{oblastiPredmeta[i].Naziv}\", a ima ih {poolOblasti.Count}.";
+                        return model;
+                    }
+
+                    odabranaPitanja.AddRange(SelectQuestionsByDifficulty(poolOblasti, potrebno, predmet.InfobipFormat));
+                }
+
+                odabranaPitanja = Shuffle(odabranaPitanja);
+            }
+            else
+            {
+                odabranaPitanja = SelectQuestionsByDifficulty(validnaPitanja, format.BrojPitanja, predmet.InfobipFormat);
+            }
+
+            if (odabranaPitanja.Count < format.BrojPitanja)
+            {
+                model.ErrorMessage = $"Za simulaciju je potrebno najmanje {format.BrojPitanja} validnih ABCD pitanja u odabranoj oblasti. Svako pitanje mora imati tačno 4 ponuđena odgovora i tačno jedan tačan odgovor.";
                 return model;
             }
 
@@ -142,11 +234,14 @@ namespace ezZkvi.Controllers
             var sesija = new KvizSesija
             {
                 TraziBrojPitanja = odabranaPitanja.Count,
-                VremenskoOgranicenje = VremenskoOgranicenjeMinuta,
+                VremenskoOgranicenje = format.Minuta,
                 Status = StatusSesije.U_TOKU,
                 StudentId = userId,
                 PredmetId = predmetId,
                 OblastId = oblastId,
+                JePuniTest = format.PuniTest,
+                PoeniZaTacan = format.PoeniTacan,
+                PoeniZaNetacan = format.PoeniNetacan,
                 BrojTacnih = 0,
                 Procenat = 0,
                 DatumPocetka = now,
@@ -170,8 +265,8 @@ namespace ezZkvi.Controllers
             await _context.SaveChangesAsync();
 
             model.KvizSesijaId = sesija.ID;
-            model.PreostaloSekundi = VremenskoOgranicenjeMinuta * 60;
-            model.DeadlineUnixMilliseconds = new DateTimeOffset(DateTime.SpecifyKind(now.AddMinutes(VremenskoOgranicenjeMinuta), DateTimeKind.Utc)).ToUnixTimeMilliseconds();
+            model.PreostaloSekundi = format.Minuta * 60;
+            model.DeadlineUnixMilliseconds = new DateTimeOffset(DateTime.SpecifyKind(now.AddMinutes(format.Minuta), DateTimeKind.Utc)).ToUnixTimeMilliseconds();
             model.PocetniIndex = 0;
 
             model.Questions = odabranaPitanja
@@ -193,13 +288,22 @@ namespace ezZkvi.Controllers
             return model;
         }
 
-        private static List<Pitanje> SelectQuestionsByDifficulty(List<Pitanje> svaPitanja)
+        // Standardno: 4 teška, 7 srednjih i 7 lakih od 18. Infobip format je teži: 40% teških, 40% srednjih, 20% lakih.
+        private static List<Pitanje> SelectQuestionsByDifficulty(List<Pitanje> svaPitanja, int brojPitanja, bool tezakFormat = false)
         {
+            var teskih = tezakFormat
+                ? (int)Math.Round(brojPitanja * 0.4, MidpointRounding.AwayFromZero)
+                : (int)Math.Round(brojPitanja * 4 / 18.0, MidpointRounding.AwayFromZero);
+            var srednjih = tezakFormat
+                ? (int)Math.Round(brojPitanja * 0.4, MidpointRounding.AwayFromZero)
+                : (int)Math.Round(brojPitanja * 7 / 18.0, MidpointRounding.AwayFromZero);
+            var lakih = Math.Max(0, brojPitanja - teskih - srednjih);
+
             var quotas = new List<(Tezina Tezina, int Broj)>
             {
-                (Tezina.TESKO, 4),
-                (Tezina.SREDNJE, 7),
-                (Tezina.LAKO, 7)
+                (Tezina.TESKO, teskih),
+                (Tezina.SREDNJE, srednjih),
+                (Tezina.LAKO, lakih)
             };
 
             var selected = new List<Pitanje>();
@@ -220,10 +324,10 @@ namespace ezZkvi.Controllers
                 }
             }
 
-            if (selected.Count < SistemskiBrojPitanja)
+            if (selected.Count < brojPitanja)
             {
                 var preostalaPitanja = Shuffle(svaPitanja.Where(p => !selectedIds.Contains(p.Id)))
-                    .Take(SistemskiBrojPitanja - selected.Count)
+                    .Take(brojPitanja - selected.Count)
                     .ToList();
 
                 foreach (var pitanje in preostalaPitanja)
@@ -235,7 +339,7 @@ namespace ezZkvi.Controllers
                 }
             }
 
-            return Shuffle(selected).Take(SistemskiBrojPitanja).ToList();
+            return Shuffle(selected).Take(brojPitanja).ToList();
         }
 
         private static List<T> Shuffle<T>(IEnumerable<T> source)
@@ -302,7 +406,10 @@ namespace ezZkvi.Controllers
                     PredmetId = sesija.PredmetId,
                     PredmetNaziv = sesija.Predmet?.Naziv ?? "Odabrani predmet",
                     OblastId = sesija.OblastId,
-                    OblastNaziv = sesija.Oblast?.Naziv,
+                    OblastNaziv = NazivOblastiSesije(sesija),
+                    JePuniTest = sesija.JePuniTest,
+                    PoeniZaTacan = PoeniZaTacanUSesiji(sesija),
+                    PoeniZaNetacan = PoeniZaNetacanUSesiji(sesija),
                     BrojPitanja = rezultat?.UkupnoPitanja ?? 0,
                     VremenskoOgranicenjeMinuta = sesija.VremenskoOgranicenje,
                     Result = rezultat,
@@ -341,7 +448,10 @@ namespace ezZkvi.Controllers
                 PredmetId = sesija.PredmetId,
                 PredmetNaziv = sesija.Predmet?.Naziv ?? "Odabrani predmet",
                 OblastId = sesija.OblastId,
-                OblastNaziv = sesija.Oblast?.Naziv,
+                OblastNaziv = NazivOblastiSesije(sesija),
+                JePuniTest = sesija.JePuniTest,
+                PoeniZaTacan = PoeniZaTacanUSesiji(sesija),
+                PoeniZaNetacan = PoeniZaNetacanUSesiji(sesija),
                 BrojPitanja = stavke.Count,
                 VremenskoOgranicenjeMinuta = sesija.VremenskoOgranicenje,
                 PreostaloSekundi = (int)(deadline - DateTime.UtcNow).TotalSeconds,
@@ -363,6 +473,47 @@ namespace ezZkvi.Controllers
                         : new List<SimulacijaOdgovorViewModel>()
                 }).ToList()
             };
+        }
+
+        private static string? NazivOblastiSesije(KvizSesija sesija)
+        {
+            return sesija.JePuniTest ? "Puni test (sve oblasti)" : sesija.Oblast?.Naziv;
+        }
+
+        // Trajna statistika po pitanju (za analizu slabih oblasti i vježbu grešaka).
+        // Pitanja koja nisu ni odgovorena ni preskočena (isteklo vrijeme) ne ulaze u statistiku.
+        private async Task AzurirajStatistikuPitanjaAsync(string userId, List<KvizSesijaPitanje> stavke)
+        {
+            var obradjene = stavke.Where(x => x.OdgovorId.HasValue || x.Tacno == OznakaPreskocenogPitanja).ToList();
+            if (obradjene.Count == 0)
+            {
+                return;
+            }
+
+            var ids = obradjene.Select(x => x.PitanjeId).ToList();
+            var postojece = await _context.StudentPitanjeStatistike
+                .Where(s => s.KorisnikId == userId && ids.Contains(s.PitanjeId))
+                .ToDictionaryAsync(s => s.PitanjeId);
+
+            var sada = DateTime.UtcNow;
+
+            foreach (var stavka in obradjene)
+            {
+                if (!postojece.TryGetValue(stavka.PitanjeId, out var stat))
+                {
+                    stat = new StudentPitanjeStatistika { KorisnikId = userId, PitanjeId = stavka.PitanjeId };
+                    _context.StudentPitanjeStatistike.Add(stat);
+                    postojece[stavka.PitanjeId] = stat;
+                }
+
+                var tacno = stavka.OdgovorId.HasValue && stavka.Tacno == 1;
+                stat.BrojPokusaja++;
+                if (tacno) stat.BrojTacnih++;
+                else if (stavka.OdgovorId.HasValue) stat.BrojNetacnih++;
+                else stat.BrojPreskocenih++;
+                stat.ZadnjiPokusajTacan = tacno;
+                stat.ZadnjiPokusaj = sada;
+            }
         }
 
         private async Task AzurirajStudentStatistikuAsync(KvizSesija sesija, int ukupnoPitanja, int tacno)
@@ -423,6 +574,7 @@ namespace ezZkvi.Controllers
 
             var stavke = await _context.KvizSesijaPitanja
                 .Include(x => x.Pitanje)
+                    .ThenInclude(p => p!.Oblast)
                 .Include(x => x.Odgovor)
                 .Where(x => x.KvizSesijaId == kvizSesijaId)
                 .OrderBy(x => x.RedniBroj)
@@ -464,6 +616,8 @@ namespace ezZkvi.Controllers
                 pregled.Add(new SimulacijaPregledOdgovoraViewModel
                 {
                     TekstPitanja = stavka.Pitanje?.TekstPitanja ?? "Nepoznato pitanje",
+                    OblastNaziv = stavka.Pitanje?.Oblast?.Naziv,
+                    Objasnjenje = stavka.Pitanje?.Objasnjenje,
                     KorisnickiOdgovor = stavka.Odgovor?.Tekst,
                     TacanOdgovor = tacanOdgovor?.Tekst ?? "Nije definisan tačan odgovor",
                     JeTacno = stavka.Tacno == 1,
@@ -478,7 +632,7 @@ namespace ezZkvi.Controllers
             var netacno = vecObradjena ? sesija.BrojNetacnih : stavke.Count(x => x.OdgovorId.HasValue && x.Tacno == 0);
             var neodgovoreno = vecObradjena ? sesija.BrojPreskocenih : stavke.Count(x => !x.OdgovorId.HasValue);
             var ostvareniPoeni = vecObradjena ? sesija.OsvojeniPoeni : Math.Max(0m, Math.Round(stavke.Sum(x => x.BrojBodova), 2));
-            var maksimalniPoeniZaSesiju = vecObradjena ? sesija.MaksimalniPoeni : Math.Round(sesija.TraziBrojPitanja * (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor), 2);
+            var maksimalniPoeniZaSesiju = vecObradjena ? sesija.MaksimalniPoeni : Math.Round(sesija.TraziBrojPitanja * PoeniZaTacanUSesiji(sesija), 2);
 
             var procenat = maksimalniPoeniZaSesiju == 0
                 ? 0
@@ -499,7 +653,20 @@ namespace ezZkvi.Controllers
                     sesija.DatumPocetka.Ticks,
                     sesija.VremenskoOgranicenje * 60
                 ),
-                Pregled = pregled
+                Pregled = pregled,
+                PoOblastima = stavke
+                    .GroupBy(x => x.Pitanje?.Oblast?.Naziv ?? "Bez oblasti")
+                    .Select(g => new RezultatPoOblastiViewModel
+                    {
+                        OblastNaziv = g.Key,
+                        Ukupno = g.Count(),
+                        Tacnih = g.Count(x => x.OdgovorId.HasValue && x.Tacno == 1),
+                        Netacnih = g.Count(x => x.OdgovorId.HasValue && x.Tacno != 1),
+                        Preskocenih = g.Count(x => !x.OdgovorId.HasValue)
+                    })
+                    .OrderBy(r => r.Ukupno == 0 ? 0 : (double)r.Tacnih / r.Ukupno)
+                    .ThenBy(r => r.OblastNaziv)
+                    .ToList()
             };
 
             if (!vecObradjena)
@@ -519,6 +686,7 @@ namespace ezZkvi.Controllers
                 sesija.DatumZavrsetka = DateTime.UtcNow;
 
                 await AzurirajStudentStatistikuAsync(sesija, ukupno, tacno);
+                await AzurirajStatistikuPitanjaAsync(userId!, stavke);
 
                 await _context.SaveChangesAsync();
                 sesija.NoviScore = await _score.ForUserAsync(userId!);
@@ -604,7 +772,7 @@ namespace ezZkvi.Controllers
 
                 sesijaPitanje.OdgovorId = odgovor.Id;
                 sesijaPitanje.Tacno = odgovor.IsTacan ? 1 : 0;
-                sesijaPitanje.BrojBodova = odgovor.IsTacan ? (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor) : (sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor);
+                sesijaPitanje.BrojBodova = PoeniZaOdgovor(sesija, odgovor.IsTacan);
                 break;
             }
 
@@ -691,17 +859,18 @@ namespace ezZkvi.Controllers
         }
 
         // GET: /Student/Prepare
-        public async Task<IActionResult> Prepare()
+        public async Task<IActionResult> Prepare(int? predmetId, int? oblastId, bool greske = false)
         {
             ViewBag.Predmeti = await _context.Predmet
-                .OrderBy(p => p.Naziv)
-                .Select(p => new { p.Id, p.Naziv })
+                .OrderByDescending(p => p.InfobipFormat)
+                .ThenBy(p => p.Naziv)
+                .Select(p => new { p.Id, p.Naziv, p.InfobipFormat })
                 .ToListAsync();
 
             ViewBag.Oblasti = await _context.Oblast
                 .Include(o => o.Predmet)
                 .OrderBy(o => o.Predmet!.Naziv)
-                .ThenBy(o => o.Naziv)
+                .ThenBy(o => o.Id)
                 .Select(o => new
                 {
                     o.Id,
@@ -711,12 +880,22 @@ namespace ezZkvi.Controllers
                 })
                 .ToListAsync();
 
+            ViewBag.PocetniPredmetId = predmetId;
+            ViewBag.PocetnaOblastId = oblastId;
+            ViewBag.PocetnoSamoGreske = greske;
+
             return View();
         }
 
-        // GET: /Student/PrepareQuestions?predmetId=5&oblastId=2 — JSON pitanja za vježbu (bez tajmera)
-        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId)
+        // GET: /Student/PrepareQuestions?predmetId=5&oblastId=2&samoGreske=true — JSON pitanja za vježbu (bez tajmera)
+        public async Task<IActionResult> PrepareQuestions(int? predmetId, int? oblastId, bool samoGreske = false)
         {
+            if (predmetId.HasValue && !oblastId.HasValue &&
+                await _context.Predmet.AnyAsync(p => p.Id == predmetId.Value && p.InfobipFormat))
+            {
+                return BadRequest("Za ovaj predmet priprema ide po oblastima. Odaberi oblast.");
+            }
+
             var pitanjaQuery = _context.Pitanje.AsQueryable();
 
             if (predmetId.HasValue)
@@ -727,6 +906,16 @@ namespace ezZkvi.Controllers
             if (oblastId.HasValue)
             {
                 pitanjaQuery = pitanjaQuery.Where(p => p.OblastId == oblastId.Value);
+            }
+
+            if (samoGreske)
+            {
+                // Pitanja na kojima je zadnji pokušaj u simulaciji bio netačan ili preskočen.
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var greskeIds = _context.StudentPitanjeStatistike
+                    .Where(s => s.KorisnikId == userId && !s.ZadnjiPokusajTacan)
+                    .Select(s => s.PitanjeId);
+                pitanjaQuery = pitanjaQuery.Where(p => greskeIds.Contains(p.Id));
             }
 
             var pitanja = await pitanjaQuery.ToListAsync();
@@ -755,11 +944,100 @@ namespace ezZkvi.Controllers
                 {
                     tekst = p.TekstPitanja,
                     opcije = promijesani.Select(o => o.Tekst).ToList(),
-                    tacan = tacanIndex
+                    tacan = tacanIndex,
+                    objasnjenje = p.Objasnjenje
                 });
             }
 
             return Json(Shuffle(rezultat));
+        }
+
+        // GET: /Student/Analiza — u kojim oblastima student najviše griješi i koja pitanja treba ponoviti
+        public async Task<IActionResult> Analiza(int? predmetId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+            var predmeti = await _context.Predmet
+                .OrderByDescending(p => p.InfobipFormat)
+                .ThenBy(p => p.Naziv)
+                .Select(p => new { p.Id, p.Naziv })
+                .ToListAsync();
+
+            var model = new AnalizaViewModel
+            {
+                Predmeti = predmeti.Select(p => (p.Id, p.Naziv)).ToList()
+            };
+
+            if (predmeti.Count == 0)
+            {
+                return View(model);
+            }
+
+            var odabrani = predmeti.FirstOrDefault(p => p.Id == predmetId) ?? predmeti[0];
+            model.PredmetId = odabrani.Id;
+            model.PredmetNaziv = odabrani.Naziv;
+
+            var oblasti = await _context.Oblast
+                .Where(o => o.PredmetId == odabrani.Id)
+                .OrderBy(o => o.Id)
+                .Select(o => new { o.Id, o.Naziv, BrojPitanja = o.Pitanja.Count })
+                .ToListAsync();
+
+            var statistike = await _context.StudentPitanjeStatistike
+                .Include(s => s.Pitanje)
+                .Where(s => s.KorisnikId == userId && s.Pitanje!.PredmetId == odabrani.Id)
+                .ToListAsync();
+
+            var poOblasti = statistike.GroupBy(s => s.Pitanje!.OblastId).ToDictionary(g => g.Key, g => g.ToList());
+
+            model.Oblasti = oblasti
+                .Select(o =>
+                {
+                    var st = poOblasti.GetValueOrDefault(o.Id) ?? new List<StudentPitanjeStatistika>();
+                    return new AnalizaOblastViewModel
+                    {
+                        OblastId = o.Id,
+                        Naziv = o.Naziv,
+                        BrojPitanjaUBazi = o.BrojPitanja,
+                        RazlicitihPitanja = st.Count,
+                        Pokusaji = st.Sum(x => x.BrojPokusaja),
+                        Tacnih = st.Sum(x => x.BrojTacnih),
+                        Netacnih = st.Sum(x => x.BrojNetacnih),
+                        Preskocenih = st.Sum(x => x.BrojPreskocenih),
+                        OtvorenihGresaka = st.Count(x => !x.ZadnjiPokusajTacan)
+                    };
+                })
+                .OrderBy(o => o.Pokusaji == 0 ? 1 : 0)
+                .ThenBy(o => o.Procenat)
+                .ThenBy(o => o.Naziv)
+                .ToList();
+
+            var greske = statistike
+                .Where(s => s.BrojNetacnih + s.BrojPreskocenih > 0)
+                .OrderBy(s => s.ZadnjiPokusajTacan)
+                .ThenByDescending(s => s.BrojNetacnih + s.BrojPreskocenih)
+                .ThenByDescending(s => s.ZadnjiPokusaj)
+                .Take(30)
+                .ToList();
+
+            var greskeIds = greske.Select(g => g.PitanjeId).ToList();
+            var tacniOdgovori = await _context.Odgovor
+                .Where(o => greskeIds.Contains(o.PitanjeId) && o.IsTacan)
+                .ToDictionaryAsync(o => o.PitanjeId, o => o.Tekst);
+            var naziviOblasti = oblasti.ToDictionary(o => o.Id, o => o.Naziv);
+
+            model.NajcesceGreske = greske.Select(g => new AnalizaGreskaViewModel
+            {
+                TekstPitanja = g.Pitanje!.TekstPitanja,
+                OblastNaziv = naziviOblasti.GetValueOrDefault(g.Pitanje.OblastId) ?? "",
+                TacanOdgovor = tacniOdgovori.GetValueOrDefault(g.PitanjeId) ?? "",
+                Objasnjenje = g.Pitanje.Objasnjenje,
+                Pokusaji = g.BrojPokusaja,
+                Greske = g.BrojNetacnih + g.BrojPreskocenih,
+                ZadnjiPokusajTacan = g.ZadnjiPokusajTacan
+            }).ToList();
+
+            return View(model);
         }
 
         // GET: /Student/Simulate
@@ -770,7 +1048,8 @@ namespace ezZkvi.Controllers
             var model = new SimulacijaKvizaViewModel
             {
                 Predmeti = await GetPredmetiZaSimulacijuAsync(),
-                Oblasti = await GetOblastiZaSimulacijuAsync()
+                Oblasti = await GetOblastiZaSimulacijuAsync(),
+                InfobipPredmetIds = await GetInfobipPredmetIdsAsync()
             };
 
             var aktivnaSesija = await _context.KvizSesije
@@ -792,7 +1071,8 @@ namespace ezZkvi.Controllers
                     model.PredmetId = aktivnaSesija.PredmetId;
                     model.PredmetNaziv = aktivnaSesija.Predmet?.Naziv ?? "Odabrani predmet";
                     model.OblastId = aktivnaSesija.OblastId;
-                    model.OblastNaziv = aktivnaSesija.Oblast?.Naziv;
+                    model.OblastNaziv = NazivOblastiSesije(aktivnaSesija);
+                    model.JePuniTest = aktivnaSesija.JePuniTest;
                     model.BrojPitanja = rezultat?.UkupnoPitanja ?? 0;
 
                     return View(model);
@@ -800,7 +1080,7 @@ namespace ezZkvi.Controllers
 
                 model.AktivnaSesijaId = aktivnaSesija.ID;
                 model.AktivnaSesijaPredmetNaziv = aktivnaSesija.Predmet?.Naziv ?? "Odabrani predmet";
-                model.AktivnaSesijaOblastNaziv = aktivnaSesija.Oblast?.Naziv;
+                model.AktivnaSesijaOblastNaziv = NazivOblastiSesije(aktivnaSesija);
                 model.PreostaloSekundi = (int)(deadline - DateTime.UtcNow).TotalSeconds;
             }
 
@@ -836,11 +1116,25 @@ namespace ezZkvi.Controllers
                 return RedirectToAction(nameof(Simulate));
             }
 
-            var oblastValidna = await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value);
-            if (!oblastValidna)
+            var puniTest = model.OblastId.Value == InfobipFormatPravila.PuniTestOblastId;
+
+            if (puniTest)
             {
-                TempData["SimulationError"] = "Odabrana oblast ne pripada odabranom predmetu.";
-                return RedirectToAction(nameof(Simulate));
+                var infobipPredmet = await _context.Predmet.AnyAsync(p => p.Id == model.PredmetId.Value && p.InfobipFormat);
+                if (!infobipPredmet)
+                {
+                    TempData["SimulationError"] = "Puni test postoji samo za predmete u Infobip formatu.";
+                    return RedirectToAction(nameof(Simulate));
+                }
+            }
+            else
+            {
+                var oblastValidna = await _context.Oblast.AnyAsync(o => o.Id == model.OblastId.Value && o.PredmetId == model.PredmetId.Value);
+                if (!oblastValidna)
+                {
+                    TempData["SimulationError"] = "Odabrana oblast ne pripada odabranom predmetu.";
+                    return RedirectToAction(nameof(Simulate));
+                }
             }
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -866,7 +1160,7 @@ namespace ezZkvi.Controllers
                 await FinishSimulationAndBuildResultAsync(sesija.ID);
             }
 
-            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, model.OblastId.Value);
+            var simulationModel = await BuildSimulationAsync(model.PredmetId.Value, puniTest ? null : model.OblastId.Value);
 
             if (!string.IsNullOrWhiteSpace(simulationModel.ErrorMessage))
             {
@@ -942,7 +1236,9 @@ namespace ezZkvi.Controllers
             var result = await FinishSimulationAndBuildResultAsync(id);
             return View("Simulate", new SimulacijaKvizaViewModel {
                 KvizSesijaId = id, PredmetId = sesija.PredmetId, OblastId = sesija.OblastId,
-                PredmetNaziv = sesija.Predmet?.Naziv, OblastNaziv = sesija.Oblast?.Naziv,
+                PredmetNaziv = sesija.Predmet?.Naziv, OblastNaziv = NazivOblastiSesije(sesija),
+                JePuniTest = sesija.JePuniTest,
+                PoeniZaTacan = PoeniZaTacanUSesiji(sesija), PoeniZaNetacan = PoeniZaNetacanUSesiji(sesija),
                 BrojPitanja = sesija.TraziBrojPitanja, VremenskoOgranicenjeMinuta = sesija.VremenskoOgranicenje,
                 Result = result
             });
@@ -1028,7 +1324,7 @@ namespace ezZkvi.Controllers
 
             sesijaPitanje.OdgovorId = odgovor.Id;
             sesijaPitanje.Tacno = odgovor.IsTacan ? 1 : 0;
-            sesijaPitanje.BrojBodova = odgovor.IsTacan ? (sesija.VremenskoOgranicenje == 3 ? 0.1m : PoeniZaTacanOdgovor) : (sesija.VremenskoOgranicenje == 3 ? -0.03m : PoeniZaNetacanOdgovor);
+            sesijaPitanje.BrojBodova = PoeniZaOdgovor(sesija, odgovor.IsTacan);
 
             await _context.SaveChangesAsync();
 

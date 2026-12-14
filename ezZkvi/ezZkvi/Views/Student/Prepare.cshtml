@@ -37,7 +37,11 @@
 
   .q-card { width:100%; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:32px; animation:fadeUp 0.4s ease both; }
   .q-number { font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
-  .q-text { font-size:1.15rem; font-weight:600; line-height:1.6; margin-bottom:28px; }
+  .q-text { font-size:1.15rem; font-weight:600; line-height:1.6; margin-bottom:28px; white-space:pre-wrap; }
+  .fb-explanation { margin-top:8px; color:var(--text); white-space:pre-wrap; }
+  .mistakes-toggle { display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); cursor:pointer; }
+  .mistakes-toggle input { accent-color:var(--accent); }
+  .mistakes-hint { font-size:0.72rem; color:var(--muted); margin-top:6px; line-height:1.4; }
   .options { display:flex; flex-direction:column; gap:12px; }
   .option { padding:16px 20px; background:var(--surface); border:1.5px solid var(--border); border-radius:10px; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:14px; font-size:0.95rem; }
   .option:hover { border-color:var(--accent); background:rgba(194,194,198,0.04); }
@@ -91,7 +95,7 @@
     <select id="subjectSelect" class="subject-dropdown" onchange="selectSubject(this)">
       @foreach (var p in ViewBag.Predmeti)
       {
-        <option value="@p.Id">@p.Naziv</option>
+        <option value="@p.Id" data-infobip="@(p.InfobipFormat ? "1" : "0")" selected="@(ViewBag.PocetniPredmetId != null && ViewBag.PocetniPredmetId == p.Id)">@p.Naziv</option>
       }
     </select>
   }
@@ -107,6 +111,8 @@
     <div id="areaFilters">
       <button type="button" class="area-filter active">Sve oblasti</button>
     </div>
+    <label class="mistakes-toggle"><input type="checkbox" id="mistakesOnly" checked="@((bool)ViewBag.PocetnoSamoGreske)" onchange="toggleMistakes(this)" /> Samo moje greške</label>
+    <div class="mistakes-hint">Pitanja na kojima je zadnji pokušaj u simulaciji bio netačan ili preskočen.</div>
   </aside>
 
   <main class="practice-main">
@@ -150,7 +156,9 @@
   const allAreas = @Html.Raw(Json.Serialize(ViewBag.Oblasti));
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+  const initialOblastId = @Html.Raw(ViewBag.PocetnaOblastId == null ? "null" : ViewBag.PocetnaOblastId.ToString());
   let currentQuestions = [], currentPredmetId = null, currentOblastId = null, currentQ = 0, correctCount = 0, wrongCount = 0;
+  let samoGreske = !!document.getElementById('mistakesOnly')?.checked;
   let stanje = [];
 
   function areaProp(o, name) {
@@ -161,17 +169,38 @@
     return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function renderAreaFilters(predmetId) {
+  function isInfobipSubject(predmetId) {
+    const opt = document.querySelector('#subjectSelect option[value="' + predmetId + '"]');
+    return !!opt && opt.dataset.infobip === '1';
+  }
+
+  // Vraća oblast koju treba učitati: za Infobip predmete nema opcije "Sve oblasti", pa se bira prva oblast.
+  function renderAreaFilters(predmetId, preferredOblastId) {
     const wrap = document.getElementById('areaFilters');
     const filtered = allAreas.filter(o => String(areaProp(o, 'predmetId')) === String(predmetId));
+    const perArea = isInfobipSubject(predmetId);
 
-    let html = '<button type="button" class="area-filter active" data-oblast="" onclick="selectArea(null, this)">Sve oblasti</button>';
+    let active = null;
+    if (preferredOblastId && filtered.some(o => String(areaProp(o, 'id')) === String(preferredOblastId))) {
+      active = preferredOblastId;
+    } else if (perArea && filtered.length) {
+      active = areaProp(filtered[0], 'id');
+    }
+
+    let html = perArea ? '' : '<button type="button" class="area-filter' + (active ? '' : ' active') + '" data-oblast="" onclick="selectArea(null, this)">Sve oblasti</button>';
 
     filtered.forEach(o => {
-      html += '<button type="button" class="area-filter" data-oblast="' + areaProp(o, 'id') + '" onclick="selectArea(' + areaProp(o, 'id') + ', this)">' + esc(areaProp(o, 'naziv')) + '</button>';
+      const id = areaProp(o, 'id');
+      html += '<button type="button" class="area-filter' + (String(id) === String(active) ? ' active' : '') + '" data-oblast="' + id + '" onclick="selectArea(' + id + ', this)">' + esc(areaProp(o, 'naziv')) + '</button>';
     });
 
-    wrap.innerHTML = html;
+    wrap.innerHTML = html || '<div style="color:var(--muted);font-size:0.82rem">Predmet nema oblasti.</div>';
+    return active;
+  }
+
+  function toggleMistakes(el) {
+    samoGreske = el.checked;
+    loadSubject(currentPredmetId, currentOblastId);
   }
 
   function selectArea(oblastId, btn) {
@@ -184,20 +213,26 @@
   function selectSubject(el) {
     var naziv = el.options ? el.options[el.selectedIndex].text : el.textContent;
     currentPredmetId = el.value;
-    currentOblastId = null;
     document.getElementById('headerSub').textContent = naziv + ' · Priprema za kviz';
-    renderAreaFilters(currentPredmetId);
-    loadSubject(currentPredmetId, null);
+    currentOblastId = renderAreaFilters(currentPredmetId, null);
+    loadSubject(currentPredmetId, currentOblastId);
   }
 
   function loadSubject(predmetId, oblastId) {
     currentPredmetId = predmetId;
 
+    if (isInfobipSubject(predmetId) && !oblastId) {
+      document.getElementById('qCard').innerHTML =
+        '<div style="text-align:center;padding:40px 0;color:var(--muted)">Odaberi oblast za vježbu.</div>';
+      return;
+    }
+
     let url = PREPARE_URL + '?predmetId=' + encodeURIComponent(predmetId || '');
     if (oblastId) url += '&oblastId=' + encodeURIComponent(oblastId);
+    if (samoGreske) url += '&samoGreske=true';
 
     fetch(url)
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(data => {
         currentQuestions = data;
         currentQ = 0; correctCount = 0; wrongCount = 0;
@@ -212,7 +247,9 @@
           document.querySelector('.prog-bar')?.setAttribute('aria-valuenow', '0');
           document.getElementById('qCurrent').textContent = '0';
           document.getElementById('qCard').innerHTML =
-            '<div style="text-align:center;padding:40px 0;color:var(--muted)">Za odabrani filter nema pitanja za vježbu.<br>Pitanje mora imati bar 2 odgovora i tačno jedan tačan.</div>';
+            (samoGreske
+              ? '<div style="text-align:center;padding:40px 0;color:var(--muted)">Nemaš otvorenih grešaka u ovoj oblasti.<br>Greške se bilježe kad u simulaciji netačno odgovoriš ili preskočiš pitanje.</div>'
+              : '<div style="text-align:center;padding:40px 0;color:var(--muted)">Za odabrani filter nema pitanja za vježbu.<br>Pitanje mora imati bar 2 odgovora i tačno jedan tačan.</div>');
           return;
         }
         renderQuestion();
@@ -273,17 +310,24 @@
     opts.forEach(o => { o.disabled = true; });
     const fb = document.getElementById('feedbackBox');
 
+    const fbText = document.getElementById('fbText');
     if (odabrani === q.tacan) {
       if (opts[odabrani]) opts[odabrani].classList.add('correct');
       fb.className = 'feedback-box correct-fb';
       document.getElementById('fbTitle').textContent = 'Tačan odgovor';
-      document.getElementById('fbText').textContent = '';
+      fbText.textContent = '';
     } else {
       if (odabrani != null && opts[odabrani]) opts[odabrani].classList.add('wrong');
       if (opts[q.tacan]) opts[q.tacan].classList.add('correct');
       fb.className = 'feedback-box wrong-fb';
       document.getElementById('fbTitle').textContent = 'Netačan odgovor';
-      document.getElementById('fbText').textContent = 'Tačan odgovor: ' + q.opcije[q.tacan];
+      fbText.textContent = 'Tačan odgovor: ' + q.opcije[q.tacan];
+    }
+    if (q.objasnjenje) {
+      const ex = document.createElement('div');
+      ex.className = 'fb-explanation';
+      ex.textContent = q.objasnjenje;
+      fbText.appendChild(ex);
     }
 
     fb.style.display = 'block';
@@ -347,8 +391,8 @@
   if (sel) {
     currentPredmetId = sel.value;
     document.getElementById('headerSub').textContent = sel.options[sel.selectedIndex].text + ' · Priprema za kviz';
-    renderAreaFilters(sel.value);
-    loadSubject(sel.value, null);
+    currentOblastId = renderAreaFilters(sel.value, initialOblastId);
+    loadSubject(sel.value, currentOblastId);
   } else {
     document.getElementById('qCard').innerHTML =
       '<div style="text-align:center;padding:40px 0;color:var(--muted)">Nema predmeta u bazi. Moderator prvo treba dodati predmet, oblast i pitanja.</div>';

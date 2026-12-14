@@ -21,6 +21,7 @@ namespace ezZkvi.Data
         public DbSet<Feedback> Feedback { get; set; }
         public DbSet<KvizSesijaPitanje> KvizSesijaPitanja { get; set; }
         public DbSet<StudentStatistika> StudentStatistike { get; set; }
+        public DbSet<StudentPitanjeStatistika> StudentPitanjeStatistike { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -33,6 +34,26 @@ namespace ezZkvi.Data
             modelBuilder.Entity<Feedback>().ToTable("Feedback");
             modelBuilder.Entity<KvizSesijaPitanje>().ToTable("KvizSesijaPitanje");
             modelBuilder.Entity<StudentStatistika>().ToTable("StudentStatistika");
+            modelBuilder.Entity<StudentPitanjeStatistika>().ToTable("StudentPitanjeStatistika");
+
+            modelBuilder.Entity<StudentPitanjeStatistika>()
+                .HasIndex(s => new { s.KorisnikId, s.PitanjeId })
+                .IsUnique();
+
+            modelBuilder.Entity<StudentPitanjeStatistika>()
+                .HasOne<Korisnik>()
+                .WithMany()
+                .HasForeignKey(s => s.KorisnikId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<StudentPitanjeStatistika>()
+                .HasOne(s => s.Pitanje)
+                .WithMany()
+                .HasForeignKey(s => s.PitanjeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<KvizSesija>().Property(s => s.PoeniZaTacan).HasPrecision(10, 2);
+            modelBuilder.Entity<KvizSesija>().Property(s => s.PoeniZaNetacan).HasPrecision(10, 2);
 
             modelBuilder.Entity<Oblast>()
                 .HasOne(o => o.Predmet)

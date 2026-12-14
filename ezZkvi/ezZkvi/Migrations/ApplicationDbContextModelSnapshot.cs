@@ -162,6 +162,9 @@ namespace ezZkvi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("InfobipSeedVerzija")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("RequireAdminApproval")
                         .HasColumnType("boolean");
 
@@ -173,6 +176,7 @@ namespace ezZkvi.Migrations
                         new
                         {
                             Id = 1,
+                            InfobipSeedVerzija = 0,
                             RequireAdminApproval = true
                         });
                 });
@@ -305,6 +309,9 @@ namespace ezZkvi.Migrations
                     b.Property<DateTime>("DatumZavrsetka")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("JePuniTest")
+                        .HasColumnType("boolean");
+
                     b.Property<decimal>("MaksimalniPoeni")
                         .HasColumnType("numeric");
 
@@ -319,6 +326,14 @@ namespace ezZkvi.Migrations
 
                     b.Property<decimal>("OsvojeniPoeni")
                         .HasColumnType("numeric");
+
+                    b.Property<decimal>("PoeniZaNetacan")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<decimal>("PoeniZaTacan")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<int?>("PredmetId")
                         .HasColumnType("integer");
@@ -450,6 +465,10 @@ namespace ezZkvi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Objasnjenje")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
                     b.Property<int>("OblastId")
                         .HasColumnType("integer");
 
@@ -481,6 +500,9 @@ namespace ezZkvi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("InfobipFormat")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("KreatorId")
                         .HasColumnType("text");
 
@@ -492,6 +514,49 @@ namespace ezZkvi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Predmet", (string)null);
+                });
+
+            modelBuilder.Entity("ezZkvi.Models.StudentPitanjeStatistika", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BrojNetacnih")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BrojPokusaja")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BrojPreskocenih")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BrojTacnih")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("KorisnikId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("PitanjeId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ZadnjiPokusaj")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("ZadnjiPokusajTacan")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PitanjeId");
+
+                    b.HasIndex("KorisnikId", "PitanjeId")
+                        .IsUnique();
+
+                    b.ToTable("StudentPitanjeStatistika", (string)null);
                 });
 
             modelBuilder.Entity("ezZkvi.Models.StudentStatistika", b =>
@@ -668,6 +733,23 @@ namespace ezZkvi.Migrations
                     b.Navigation("Oblast");
 
                     b.Navigation("Predmet");
+                });
+
+            modelBuilder.Entity("ezZkvi.Models.StudentPitanjeStatistika", b =>
+                {
+                    b.HasOne("ezZkvi.Models.Korisnik", null)
+                        .WithMany()
+                        .HasForeignKey("KorisnikId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ezZkvi.Models.Pitanje", "Pitanje")
+                        .WithMany()
+                        .HasForeignKey("PitanjeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pitanje");
                 });
 
             modelBuilder.Entity("ezZkvi.Models.StudentStatistika", b =>
