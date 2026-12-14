@@ -1,1 +1,3145 @@
-{"predmet":"Infobip test","oblasti":[]}
+{
+ "predmet": "Infobip test",
+ "oblasti": [
+  {
+   "naziv": "Algoritmi i strukture podataka",
+   "pitanja": [
+    {
+     "tekst": "Binarna pretraga (petlja while lo <= hi, poređenje sa srednjim elementom) traži vrijednost u sortiranom nizu od 1000 različitih elemenata. Koliko je iteracija petlje potrebno u najgorem slučaju?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "10",
+      "9",
+      "11",
+      "500"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Najgori slučaj je ⌊log₂ n⌋ + 1 iteracija, jer svaka iteracija prepolovi interval (1000 → 500 → 250 → … → 1). Za n = 1000 to je 9 + 1 = 10. Vrijednost 9 izostavlja zadnju iteraciju nad intervalom od jednog elementa, a 11 bi važilo tek za n od 1024 do 2047. Složenost je O(log n), a 500 bi odgovaralo linearnom pretraživanju pola niza."
+    },
+    {
+     "tekst": "Kolika je vremenska složenost BFS obilaska grafa s V čvorova i E grana ako je graf predstavljen matricom susjedstva?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(V²)",
+      "O(V + E)",
+      "O(V · E)",
+      "O(E log V)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Za svaki čvor izvađen iz reda mora se proći cijeli njegov red matrice (V ćelija) da bi se našli susjedi, pa je ukupno V · V = O(V²), bez obzira na broj grana. O(V + E) važi tek kad je graf predstavljen listom susjedstva. BFS koristi red (FIFO), pa nema logaritamskog faktora kao Dijkstra s heapom."
+    },
+    {
+     "tekst": "Quick sort za pivot uvijek uzima prvi element podniza. Kakvo je njegovo ponašanje na već rastuće sortiranom nizu od n različitih elemenata?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "O(n²) vremena i dubina rekurzije O(n)",
+      "O(n log n) vremena i dubina rekurzije O(log n)",
+      "O(n²) vremena i dubina rekurzije O(log n)",
+      "O(n log n) vremena i dubina rekurzije O(n)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Pivot je uvijek najmanji element, pa particija odvoji samo njega, a preostalih n − 1 elemenata ide u jedan rekurzivni poziv. Ukupno (n − 1) + (n − 2) + … + 1 = O(n²) poređenja, a lanac rekurzivnih poziva je dug oko n, pa je i dubina steka O(n). O(n log n) vremena uz dubinu O(log n) je prosječan slučaj, npr. uz nasumičan pivot."
+    },
+    {
+     "tekst": "Koliko puta se izvrši naredba s += 1 za n = 10?\n\ns = 0\nfor i in range(n):\n    for j in range(i, n):\n        s += 1",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "45",
+      "100",
+      "55",
+      "50"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Za i = 0 unutrašnja petlja ima 10 koraka, za i = 1 devet, …, za i = 9 jedan: 10 + 9 + … + 1 = 10·11/2 = 55. Vrijednost 45 bi bila za range(i + 1, n), a 100 za range(n). Asimptotski je to n(n + 1)/2 = O(n²)."
+    },
+    {
+     "tekst": "Koji od navedenih algoritama sortiranja je istovremeno stabilan i sortira u mjestu (in-place), s O(1) dodatne memorije?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "merge sort (klasični, nad nizom)",
+      "heap sort",
+      "insertion sort",
+      "quick sort"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Insertion sort pomjera element ulijevo samo preko strogo većih elemenata, pa jednaki elementi zadržavaju međusobni redoslijed, a sve se radi u istom nizu. Merge sort je stabilan, ali nad nizom treba O(n) pomoćne memorije. Heap sort radi u mjestu, ali nije stabilan. Quick sort nije stabilan i troši bar O(log n) memorije za stek rekurzije."
+    },
+    {
+     "tekst": "Preorder obilazak (čvor, lijevo, desno) binarnog stabla pretrage (BST) daje redoslijed 8, 3, 1, 6, 4, 7, 10, 14, 13. Koji je postorder obilazak (lijevo, desno, čvor) tog stabla?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1, 3, 4, 6, 7, 8, 10, 13, 14",
+      "1, 4, 7, 6, 3, 14, 13, 10, 8",
+      "1, 4, 7, 6, 3, 13, 14, 10, 8",
+      "1, 7, 4, 6, 3, 13, 14, 10, 8"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Korijen je 8; manji ključevi (3, 1, 6, 4, 7) čine lijevo, a veći (10, 14, 13) desno podstablo. Rekurzivno: 3 ima djecu 1 i 6, a 6 ima djecu 4 i 7; 10 ima samo desno dijete 14, a 14 ima lijevo dijete 13. Postorder je zato 1, 4, 7, 6, 3, pa 13, 14, 10 i na kraju 8. Sortiran niz je inorder obilazak, a 13 dolazi prije 14 jer je 13 dijete od 14."
+    },
+    {
+     "tekst": "Koje je rješenje rekurentne jednačine T(n) = 2T(n/2) + n log n?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(n log n · log log n)",
+      "Θ(n log² n)"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Ovdje je n^(log₂2) = n, a f(n) = n log n je veće samo za faktor log n, a ne za polinomijalni faktor, pa ovo nije treći slučaj master teoreme. Na i-tom nivou stabla rekurzije posao je oko n · log(n/2ⁱ), a zbir preko log n nivoa je Θ(n log² n) (prošireni drugi slučaj: f(n) = Θ(n^c · logᵏ n) daje Θ(n^c · logᵏ⁺¹ n)). Θ(n log n) je rješenje za T(n) = 2T(n/2) + n (merge sort)."
+    },
+    {
+     "tekst": "Usmjeren graf ima neke grane s negativnom težinom, ali nema ciklusa negativne težine. Koja tvrdnja o najkraćim putevima iz jednog izvora je tačna?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "Bellman-Ford daje tačne najkraće puteve, a Dijkstra može dati pogrešne",
+      "Dijkstra daje tačne puteve ako se svim granama doda ista konstanta tako da sve težine postanu nenegativne",
+      "Najkraći putevi nisu dobro definisani, pa ih nijedan algoritam ne može tačno izračunati",
+      "Dijkstra uvijek daje tačne puteve, samo mu složenost raste na O(V · E)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Dijkstra pohlepno \"zaključa\" čvor kad ga izvadi iz reda, a kasnija negativna grana može dati kraći put do njega. Bellman-Ford radi V − 1 krugova relaksacije svih grana i tačan je kad god nema negativnog ciklusa. Dodavanje iste konstante svakoj grani ne pomaže: put s više grana dobije veći dodatak, pa se može promijeniti koji put je najkraći."
+    },
+    {
+     "tekst": "Hash tabela s ulančavanjem (chaining) ima m = 100 korpi i n = 250 ključeva, uz pretpostavku uniformnog heširanja. Koliki je očekivani broj ključeva s kojima se poredi traženi ključ pri NEUSPJEŠNOJ pretrazi?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2,5",
+      "2,25",
+      "3,5",
+      "1,25"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Faktor popunjenosti je α = n/m = 2,5. Kod neuspješne pretrage prođe se cijela lista u korpi, a njena očekivana dužina je α, dakle 2,5 poređenja (ukupno vrijeme je Θ(1 + α), gdje 1 dolazi od računanja hasha, a ne od poređenja ključeva). Vrijednost 1 + α/2 = 2,25 je približan broj poređenja kod uspješne pretrage. Dok je α ograničen konstantom, pretraga je u prosjeku O(1)."
+    },
+    {
+     "tekst": "Brojevi 1, 2, 3, 4 se tim redoslijedom stavljaju (push) na početno prazan stek, a pop se može izvršiti u bilo kojem trenutku i izvađeni broj se ispiše. Koji od navedenih izlaza NIJE moguć?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2, 1, 4, 3",
+      "3, 2, 4, 1",
+      "3, 1, 4, 2",
+      "1, 3, 2, 4"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Da bi se prvo ispisao 3, moraju se ubaciti 1, 2 i 3, pa nakon pop-a na steku ostaju 1 i 2, s 2 na vrhu. Broj 1 se zato ne može ispisati prije broja 2 (stek je LIFO). Ostali izlazi su mogući, npr. 3, 2, 4, 1: push 1, 2, 3, pop, pop, push 4, pop, pop; a 1, 3, 2, 4: push 1, pop, push 2, 3, pop, pop, push 4, pop."
+    },
+    {
+     "tekst": "Kolika je složenost izgradnje binarnog heapa od n elemenata koji su već u nizu, ako se sift-down (heapify) primijeni redom od posljednjeg unutrašnjeg čvora prema korijenu?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n²)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Većina čvorova je blizu dna: oko n/4 čvorova se spušta najviše 1 nivo, n/8 najviše 2 nivoa itd. Zbir Σ h · n/2ʰ⁺¹ je ograničen sa n, pa je izgradnja O(n). O(n log n) je granica za n uzastopnih umetanja (svako O(log n)) i čest je pogrešan odgovor, ali bottom-up izgradnja je linearna. Jedno umetanje u heap je O(log n)."
+    },
+    {
+     "tekst": "Koliko puta se izvrši tijelo petlje za n = 100?\n\ni = n\nwhile i > 1:\n    i = i // 2",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "7",
+      "5",
+      "50",
+      "6"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Vrijednosti i su 100, 50, 25, 12, 6, 3, 1. Tijelo petlje se izvrši pri svakom prelazu, dakle 6 puta, a kad i postane 1, petlja staje. To je ⌊log₂ 100⌋ = 6, pa je složenost O(log n). Vrijednost 7 je broj različitih vrijednosti koje i poprimi, a ne broj iteracija."
+    },
+    {
+     "tekst": "Koji algoritam sortiranja ima složenost O(n) na već sortiranom nizu?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "heap sort",
+      "insertion sort",
+      "selection sort",
+      "merge sort"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Na sortiranom nizu je svaki novi element veći ili jednak prethodnom, pa unutrašnja petlja insertion sorta odmah staje: ukupno n − 1 poređenja, O(n). Selection sort uvijek radi O(n²), jer svaki put traži minimum ostatka, a heap sort i klasični merge sort ostaju O(n log n) i na sortiranom nizu."
+    },
+    {
+     "tekst": "Koliko memorije zauzima graf s V čvorova i E grana predstavljen listom susjedstva?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "O(E²)",
+      "O(V + E)",
+      "O(V²)",
+      "O(V · E)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Čuva se po jedna lista za svaki čvor (V) i po jedan zapis za svaku granu (E; kod neusmjerenog grafa 2E). Matrica susjedstva zauzima O(V²) bez obzira na broj grana, pa je lista susjedstva bolja za rijetke grafove."
+    },
+    {
+     "tekst": "Koliko najmanje nivoa mora imati binarno stablo s 5000 čvorova (stablo koje ima samo korijen ima 1 nivo)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "12",
+      "13",
+      "14",
+      "2500"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Stablo s h nivoa ima najviše 2ʰ − 1 čvorova. Kako je 2¹² − 1 = 4095 < 5000 ≤ 8191 = 2¹³ − 1, treba najmanje 13 nivoa, tj. ⌈log₂(n + 1)⌉. Vrijednost 12 = ⌊log₂ 5000⌋ je visina mjerena u granama (od korijena do najdubljeg lista), a ne broj nivoa. Zato balansirano stablo pretrage ima visinu O(log n)."
+    },
+    {
+     "tekst": "Kolika je složenost Floyd-Warshall algoritma za graf s V čvorova?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(V · E)",
+      "O(V² log V)",
+      "O(V³)",
+      "O(V²)"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Tri ugniježđene petlje po čvorovima (k, i, j): za svaki međučvor k provjerava se da li je d[i][k] + d[k][j] < d[i][j]. To je O(V³) vremena i O(V²) memorije za matricu udaljenosti, bez obzira na broj grana. O(V · E) je Bellman-Ford iz jednog izvora, a O(V²) je samo veličina matrice."
+    },
+    {
+     "tekst": "Kojom tehnikom se efikasno rješavaju problemi s preklapajućim podproblemima i optimalnom podstrukturom?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "dinamičkim programiranjem",
+      "pohlepnim algoritmom",
+      "binarnom pretragom",
+      "podijeli pa vladaj bez pamćenja"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Dinamičko programiranje pamti rezultate podproblema (memoizacija ili tabela), pa se svaki računa samo jednom. Podijeli pa vladaj bez pamćenja bi iste podprobleme računao iznova (kao naivni Fibonacci), a pohlepni pristup ne garantuje optimum kad nema svojstva pohlepnog izbora."
+    },
+    {
+     "tekst": "Min-heap s n = 15 različitih elemenata čuva se u nizu s indeksima od 0 do 14 (djeca čvora i su na indeksima 2i + 1 i 2i + 2). Na kojim indeksima se može nalaziti najveći element?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "samo na indeksu 14",
+      "na bilo kojem od indeksa 1 do 14",
+      "na bilo kojem od indeksa 8 do 14",
+      "na bilo kojem od indeksa 7 do 14"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Svaki unutrašnji čvor ima dijete koje je veće od njega, pa najveći element mora biti u listu. Listovi su čvorovi bez djece, tj. oni za koje je 2i + 1 > 14, odnosno i ≥ 7: indeksi 7 do 14 (od ⌊n/2⌋ do n − 1). Heap nije sortiran niz, pa maksimum ne mora biti na zadnjem indeksu. Zato je traženje maksimuma u min-heapu O(n), dok je minimum uvijek na indeksu 0."
+    },
+    {
+     "tekst": "Jednostruko povezana lista čuva pokazivače na glavu (head) i na rep (tail). Koja od navedenih operacija ima složenost O(n)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "umetanje na kraj liste",
+      "brisanje prvog elementa",
+      "brisanje posljednjeg elementa",
+      "čitanje posljednjeg elementa"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Pri brisanju posljednjeg čvora tail treba pomjeriti na pretposljednji čvor, a do njega se u jednostruko povezanoj listi dolazi samo prolazom od glave, O(n). Umetanje na kraj i čitanje posljednjeg elementa su O(1) zahvaljujući pokazivaču tail, a brisanje prvog je O(1). Dvostruko povezana lista briše i posljednji element u O(1)."
+    },
+    {
+     "tekst": "Koliko dodatne memorije koristi merge sort nad nizom od n elemenata?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n²)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Spajanje dvije sortirane polovine traži pomoćni niz veličine do n. Quick sort koristi O(log n) (u prosjeku) za stek rekurzije, a heap sort O(1)."
+    },
+    {
+     "tekst": "Koliko ukupno poziva funkcije fib (računajući i prvi poziv) nastane izvršavanjem fib(10)?\n\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "89",
+      "143",
+      "1023",
+      "177"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Broj poziva zadovoljava C(n) = C(n − 1) + C(n − 2) + 1, uz C(0) = C(1) = 1, pa je C(n) = 2·F(n + 1) − 1. Za n = 10: F(11) = 89, pa je C(10) = 2·89 − 1 = 177. Vrijednost 89 je broj poziva koji završe u baznom slučaju (listova stabla rekurzije), a 2¹⁰ − 1 = 1023 je samo gruba gornja granica. Rast je eksponencijalan (oko 1,618ⁿ); uz memoizaciju bi bilo O(n) poziva."
+    },
+    {
+     "tekst": "Za koju vrstu grafa postoji topološko sortiranje?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "potpuni neusmjereni graf",
+      "usmjereni aciklički graf (DAG)",
+      "usmjereni graf s ciklusom",
+      "neusmjereni povezani graf"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Topološki poredak traži da svaka grana u → v ide \"naprijed\" (u prije v). To je moguće tačno onda kad usmjereni graf nema ciklusa, jer bi u ciklusu neki čvor morao biti i prije i poslije drugog."
+    },
+    {
+     "tekst": "Zašto baze podataka za indekse koriste B-stabla umjesto binarnih stabala pretrage?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "jer ne zahtijevaju balansiranje",
+      "jer zauzimaju manje memorije",
+      "jer smanjuju broj pristupa disku",
+      "jer su jednostavnija za implementaciju"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Čvor B-stabla sadrži mnogo ključeva i staje u jedan blok diska, pa je stablo vrlo plitko (visina log_m n za veliki m) i pretraga treba malo čitanja s diska. B-stabla su takođe balansirana (svi listovi su na istoj dubini) i složenija su za implementaciju od binarnih stabala."
+    },
+    {
+     "tekst": "Koliko traje pretraga riječi dužine L u trieu (prefiksnom stablu) sa n riječi?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "O(n)",
+      "O(log n)",
+      "O(L)",
+      "O(L · n)"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Za svako slovo tražene riječi prelazi se u jedno dijete trenutnog čvora, pa je pretraga O(L), bez obzira na broj riječi u trieu. Broj riječi n utiče samo na memoriju."
+    },
+    {
+     "tekst": "Kovanice su [1, 3, 4], a iznos je 6. Koliko kovanica koristi pohlepni algoritam koji uvijek uzima najveću kovanicu koja stane?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "6",
+      "2",
+      "3",
+      "4"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Pohlepno: 4, pa ostaje 2, što se plaća sa 1 + 1, ukupno tri kovanice. Optimum je 3 + 3, dvije kovanice, a nalazi ga dinamičko programiranje. Ovaj sistem kovanica pokazuje da pohlepni pristup nije uvijek optimalan."
+    },
+    {
+     "tekst": "Koja struktura je najprikladnija za stalno održavanje k najvećih elemenata iz toka podataka?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "povezana lista veličine k",
+      "min-heap veličine k",
+      "sortirani niz svih elemenata",
+      "max-heap svih elemenata"
+     ],
+     "tacan": 1,
+     "objasnjenje": "U korijenu min-heapa je najmanji od k najvećih elemenata. Novi element ga zamjenjuje samo ako je veći, u O(log k), pa je ukupno O(n log k) uz O(k) memorije. Max-heap svih elemenata bi trošio O(n) memorije, a sortirani niz O(n) po umetanju."
+    },
+    {
+     "tekst": "Koliko najmanje čvorova ima AVL stablo visine 5, ako stablo s jednim čvorom ima visinu 0?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "20",
+      "12",
+      "33",
+      "6"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Najmanje AVL stablo visine h ima korijen, jedno najmanje AVL podstablo visine h − 1 i jedno visine h − 2 (dozvoljena razlika visina je 1): N(h) = N(h − 1) + N(h − 2) + 1, uz N(0) = 1 i N(1) = 2. Redom: N(2) = 4, N(3) = 7, N(4) = 12, N(5) = 20. Vrijednost 12 je N(4), a 33 je N(6). Obično binarno stablo visine 5 može imati samo 6 čvorova (lanac), ali to nije AVL stablo. Zbog ovog rasta sličnog Fibonaccijevom, visina AVL stabla je O(log n)."
+    },
+    {
+     "tekst": "Insertion sort sortira niz [5, 1, 4, 2, 3] rastuće. Koliko ukupno zamjena susjednih elemenata (pomjeranja elementa za jedno mjesto) izvrši?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "6",
+      "5",
+      "4",
+      "10"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Broj zamjena susjednih elemenata jednak je broju inverzija, tj. parova i < j za koje je a[i] > a[j]: (5, 1), (5, 4), (5, 2), (5, 3), (4, 2), (4, 3), ukupno 6. Vrijednost 10 = 5·4/2 je najgori slučaj, za niz sortiran obrnuto, kada je insertion sort O(n²)."
+    },
+    {
+     "tekst": "Kolika je vremenska složenost sljedećeg koda za niz a dužine n?\n\nres = [-1] * n\nst = []\nfor i in range(n):\n    while st and a[st[-1]] < a[i]:\n        res[st.pop()] = a[i]\n    st.append(i)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n)",
+      "O(n²) u najgorem, a O(n) u prosjeku"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Svaki indeks se tačno jednom stavi na stek i najviše jednom skine, pa unutrašnja while petlja kroz sve iteracije for petlje ukupno ima najviše n koraka. Ukupno je O(n) i u najgorem slučaju (amortizovana analiza). Ugniježđena petlja ne znači automatski O(n²). Ovo je \"monotoni stek\" koji za svaki element nalazi sljedeći veći element."
+    },
+    {
+     "tekst": "Kako se kod hash tabele rješavaju kolizije metodom ulančavanja (chaining)?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "svaka korpa čuva listu elemenata",
+      "traži se sljedeća slobodna korpa",
+      "novi element zamijeni stari",
+      "tabela se odmah udvostručuje"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kod ulančavanja svi ključevi s istim hashom čuvaju se u listi (ili drugoj strukturi) u toj korpi. Traženje sljedeće slobodne korpe je otvoreno adresiranje (npr. linear probing)."
+    },
+    {
+     "tekst": "Šta koristi obilazak grafa u dubinu (DFS) za pamćenje čvorova koje treba obraditi?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "red (queue)",
+      "prioritetni red (heap)",
+      "stek ili rekurziju",
+      "listu sortiranu po stepenu čvora"
+     ],
+     "tacan": 2,
+     "objasnjenje": "DFS ide što dublje, pa se vraća (backtracking), a to prirodno radi stek, eksplicitno ili kroz stek poziva rekurzije. BFS koristi red, a prioritetni red koristi Dijkstra."
+    },
+    {
+     "tekst": "Kolika je složenost koda?\n\nfor i in range(n):\n    for j in range(10):\n        s += i * j",
+     "tezina": "LAKO",
+     "odgovori": [
+      "O(n²)",
+      "O(n)",
+      "O(10n²)",
+      "O(n log n)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Unutrašnja petlja ima konstantan broj koraka (10), pa je ukupno 10n operacija, odnosno O(n). Konstante se u O-notaciji zanemaruju."
+    },
+    {
+     "tekst": "Koliko dodatne memorije koristi heap sort?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(1)"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Heap sort gradi max-heap u samom ulaznom nizu, pa maksimum zamjenjuje s posljednjim elementom heapa i radi sift-down. Iterativni sift-down ne treba stek, pa je dodatna memorija O(1). Merge sort treba O(n), a quick sort O(log n) za rekurziju."
+    },
+    {
+     "tekst": "Koje je rješenje rekurentne jednačine T(n) = 4T(n/2) + n?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "Θ(n log n)",
+      "Θ(n)",
+      "Θ(n²)",
+      "Θ(n² log n)"
+     ],
+     "tacan": 2,
+     "objasnjenje": "n^(log₂4) = n², a f(n) = n raste polinomijalno sporije. To je prvi slučaj master teoreme: dominiraju listovi stabla rekurzije, pa je T(n) = Θ(n²). Θ(n² log n) bi bilo za f(n) = n²."
+    },
+    {
+     "tekst": "Kako se iz binarnog stabla pretrage (BST) briše čvor koji ima dvoje djece?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "zamijeni se inorder nasljednikom",
+      "zamijeni se korijenom stabla",
+      "briše se cijelo njegovo podstablo",
+      "zamijeni se lijevim djetetom"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Inorder nasljednik (najmanji element u desnom podstablu) je veći od svih u lijevom i manji od svih ostalih u desnom podstablu, pa zamjena čuva svojstvo BST-a; nasljednik ima najviše jedno dijete, pa se lako ukloni. Može se koristiti i inorder prethodnik. Zamjena lijevim djetetom ne radi kad ono ima desno podstablo."
+    },
+    {
+     "tekst": "Neusmjeren težinski graf ima čvorove A, B, C, D, E i grane: A–B 4, A–C 1, B–C 3, B–D 2, C–D 5, C–E 6, D–E 7, B–E 8. Kolika je ukupna težina minimalnog razapinjućeg stabla (MST)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "12",
+      "10",
+      "13",
+      "14"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kruskal uzima grane po rastućoj težini i preskače one koje prave ciklus: uzme A–C 1, B–D 2 i B–C 3; A–B 4 bi zatvorila ciklus A–B–C, a C–D 5 ciklus C–B–D; zatim uzme C–E 6. Četiri grane za pet čvorova: 1 + 2 + 3 + 6 = 12. Vrijednost 10 = 1 + 2 + 3 + 4 se dobije ako se ne provjerava ciklus."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći kod?\n\ndef f(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] <= x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n\nprint(f([1, 3, 5, 5, 5, 8, 9], 5))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Zbog uslova a[mid] <= x granica lo prelazi preko svih elemenata ≤ 5, pa funkcija vraća prvi indeks s elementom strogo većim od x (kao bisect_right): to je indeks 5, gdje je 8. Tok: mid = 3 → lo = 4; mid = 5 → hi = 5; mid = 4 → lo = 5. Vrijednost 2 bi vratila varijanta s a[mid] < x (bisect_left, prvo pojavljivanje), a 4 je indeks posljednje petice. Binarna pretraga radi samo nad sortiranim nizom, u O(log n)."
+    },
+    {
+     "tekst": "Kolika je složenost koda?\n\nfor i in range(n):\n    j = n\n    while j > 0:\n        j //= 2",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(n²)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Spoljašnja petlja ima n koraka, a unutrašnja svaki put polovi j od n do 0, što je oko log₂n + 1 koraka. Ukupno O(n log n). Unutrašnja petlja ne zavisi od i, pa se ništa ne skraćuje."
+    },
+    {
+     "tekst": "Kolika je složenost counting sorta za n elemenata s cjelobrojnim vrijednostima iz raspona 0 do k − 1?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(n log n)",
+      "O(n + k)",
+      "O(n · k)",
+      "O(k log k)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Jedan prolaz kroz ulaz za brojanje (n) i jedan kroz niz brojača (k), pa O(n + k) vremena i O(k) dodatne memorije. Nije zasnovan na poređenju, pa ga ne ograničava donja granica Ω(n log n), ali je isplativ samo kad k nije mnogo veće od n."
+    },
+    {
+     "tekst": "Koje od navedenih pravila važi za red-black stablo?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "crveni čvor ne smije imati crveno dijete",
+      "crni čvor ne smije imati crno dijete",
+      "korijen mora biti crven",
+      "svi listovi moraju biti crveni"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Uz to su korijen i NIL listovi crni, a svaki put od čvora do listova ima isti broj crnih čvorova. Ta pravila garantuju da je najduži put najviše dvostruko duži od najkraćeg, pa je visina O(log n). Crni čvor smije imati crno dijete."
+    },
+    {
+     "tekst": "Kolika je složenost pristupa elementu po indeksu u nizu, a kolika u povezanoj listi?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "niz O(n), lista O(1)",
+      "oboje O(log n)",
+      "niz O(1), lista O(n)",
+      "oboje O(1)"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Adresa elementa niza se izračuna direktno (početna adresa + indeks · veličina elementa), a kroz povezanu listu se ide čvor po čvor od glave."
+    },
+    {
+     "tekst": "Kolika je složenost Dijkstrinog algoritma uz binarni heap, za graf s V čvorova i E grana?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(V² log E)",
+      "O((V + E) log V)",
+      "O(V · E)",
+      "O((V + E) · V)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Svaki čvor se jednom izvadi iz heapa (V · log V), a svaka relaksacija grane može ubaciti ili smanjiti ključ (E · log V). O(V · E) je Bellman-Ford, O(V³) Floyd-Warshall, a O(V + E) BFS na netežinskom grafu."
+    },
+    {
+     "tekst": "Kolika je najveća suma uzastopnog (nepraznog) podniza niza [2, −3, 4, −1, −2, 1, 5, −3]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "6",
+      "10",
+      "12",
+      "7"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Kadaneov algoritam: cur = max(x, cur + x), best = max(best, cur). Vrijednosti cur su redom 2, −1, 4, 3, 1, 2, 7, 4, pa je najbolja suma 7, za podniz [4, −1, −2, 1, 5]. Vrijednost 6 je samo [1, 5], a 12 je zbir svih pozitivnih elemenata, koji nisu uzastopni. Složenost je O(n)."
+    },
+    {
+     "tekst": "Šta znači da je algoritam sortiranja stabilan?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "jednaki elementi zadržavaju međusobni redoslijed",
+      "uvijek ima istu složenost bez obzira na ulaz",
+      "ne koristi dodatnu memoriju osim ulaznog niza",
+      "radi ispravno i za negativne i za realne brojeve"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Elementi s jednakim ključem ostaju u istom međusobnom redoslijedu kao na ulazu. To je bitno kod sortiranja po više ključeva, npr. prvo po imenu, pa stabilno po godinama. Rad bez dodatne memorije je osobina \"in-place\", a ne stabilnost."
+    },
+    {
+     "tekst": "Kolika je složenost rješenja problema Two Sum (naći dva broja čiji je zbir target) pomoću hash mape?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "O(n²)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Za svaki broj x se u O(1) provjeri da li je target − x već viđen, pa se x doda u mapu: ukupno O(n). Brute force je O(n²), a sortiranje uz dva pokazivača O(n log n)."
+    },
+    {
+     "tekst": "Usmjeren aciklički graf ima čvorove A, B, C, D, E, F i samo grane A → B, B → C, D → E i E → F. Koliko različitih topoloških poredaka ima ovaj graf?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2",
+      "6",
+      "120",
+      "20"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Graf čine dva nezavisna lanca od po tri čvora, a unutar svakog lanca redoslijed je fiksan. Topološki poredak je bilo koje preplitanje ta dva lanca: bira se koje 3 od 6 pozicija zauzimaju A, B, C (redom), pa je broj C(6, 3) = 20. Vrijednost 2 broji samo poretke u kojima jedan lanac ide cijeli prije drugog, a 120 = C(6, 3)·3! bi bilo kad bi redoslijed unutar jednog od lanaca bio slobodan."
+    },
+    {
+     "tekst": "U početno prazan binarni min-heap (niz, djeca čvora i su na indeksima 2i + 1 i 2i + 2) redom se umeću 5, 3, 8, 1, 4, 7, 2, svaki uz sift-up. Kako izgleda niz nakon svih umetanja?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "[1, 3, 2, 5, 4, 7, 8]",
+      "[1, 2, 3, 4, 5, 7, 8]",
+      "[1, 3, 2, 4, 5, 8, 7]",
+      "[1, 3, 2, 5, 4, 8, 7]"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Nakon 5 i 3: [3, 5]; nakon 8: [3, 5, 8]; 1 se penje preko 5 i 3: [1, 3, 8, 5]; 4 ostaje ispod 3: [1, 3, 8, 5, 4]; 7 zamijeni mjesto s 8: [1, 3, 7, 5, 4, 8]; 2 zamijeni mjesto sa 7: [1, 3, 2, 5, 4, 8, 7]. Niz [1, 3, 2, 5, 4, 7, 8] daje bottom-up heapify istih elemenata, a sortiran niz jeste ispravan heap, ali ga ova umetanja ne proizvode."
+    },
+    {
+     "tekst": "Hash tabela ima 7 korpi (indeksi 0 do 6), h(k) = k mod 7, a kolizije se rješavaju linearnim ispitivanjem (linear probing: indeksi h, h + 1, h + 2, … po modulu 7). Redom se umeću ključevi 10, 17, 24, 3, 5. Na kojem indeksu završi ključ 5?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5",
+      "6",
+      "1",
+      "0"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Ključevi 10, 17 i 24 imaju hash 3, pa zauzmu indekse 3, 4 i 5. Ključ 3 ima hash 3 i prvi slobodan indeks mu je 6. Ključ 5 ima hash 5, ali su indeksi 5 i 6 zauzeti, pa se ispitivanje vraća na početak tabele i staje na indeksu 0. Ovakvo nakupljanje uzastopnih zauzetih korpi zove se primarno grupisanje (primary clustering)."
+    },
+    {
+     "tekst": "Kolika je Levenshteinova udaljenost (najmanji broj umetanja, brisanja i zamjena pojedinačnih znakova) između riječi STABLO i TABLOS?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1",
+      "2",
+      "3",
+      "6"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Obriše se početno S (TABLO) i doda S na kraj (TABLOS): 2 operacije. Jedna operacija nije dovoljna: riječi su iste dužine, pa bi to morala biti jedna zamjena, a one se razlikuju na svih 6 pozicija. Vrijednost 6 je Hammingova udaljenost (broj različitih pozicija), koja ne dozvoljava umetanje i brisanje. Levenshteinova udaljenost se računa DP tabelom u O(m · n)."
+    },
+    {
+     "tekst": "Kolika je dužina najdužeg zajedničkog podniza (LCS; znakovi ne moraju biti uzastopni, ali moraju biti istim redom) riječi ALGORITAM i LOGARITAM?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "6",
+      "7",
+      "5",
+      "8"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Zajednički podniz dužine 7 je npr. L, G, R, I, T, A, M (ili L, O, R, I, T, A, M). DP tabela (dp[i][j] = dp[i−1][j−1] + 1 kad se znakovi poklapaju, inače max(dp[i−1][j], dp[i][j−1])) potvrđuje da duži zajednički podniz ne postoji. Vrijednost 6 je broj pozicija na kojima su slova ista (G, R, I, T, A, M), ali LCS ne traži iste pozicije. DP za LCS je O(m · n)."
+    },
+    {
+     "tekst": "Ranac (0/1 knapsack) ima kapacitet 10, a predmeti (težina, vrijednost) su: (6, 30), (3, 14), (4, 16), (2, 9). Svaki predmet se uzima cijeli ili nikako. Kolika je najveća moguća ukupna vrijednost?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "44",
+      "46",
+      "48",
+      "39"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Najbolje je uzeti predmete težine 6 i 4: ukupna težina 10, vrijednost 30 + 16 = 46. Pohlepni izbor po omjeru vrijednost/težina uzme (6, 30), pa (3, 14), i ostane mu kapacitet 1, pa dobije 44. Vrijednost 48 = 30 + 14 + ¼·16 bi važila za razlomljeni ranac (fractional knapsack), gdje se predmet smije podijeliti. Tačno rješenje daje DP u O(n · W)."
+    },
+    {
+     "tekst": "Dinamički niz počinje s kapacitetom 1. Kad je pun, prije novog umetanja kapacitet se udvostruči i svi postojeći elementi se kopiraju u novi niz. Koliko ukupno kopiranja elemenata nastane tokom 17 operacija append nad praznim nizom?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "15",
+      "16",
+      "32",
+      "31"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Proširenja se dešavaju pri 2., 3., 5., 9. i 17. umetanju i kopiraju redom 1, 2, 4, 8 i 16 elemenata: ukupno 31. Vrijednost 15 izostavlja zadnje proširenje (pri 17. elementu), a 32 je novi kapacitet niza. Ukupan broj kopiranja je manji od 2n, pa je append amortizovano O(1)."
+    },
+    {
+     "tekst": "Koje je rješenje rekurentne jednačine T(n) = 2T(n/4) + √n?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Θ(√n)",
+      "Θ(n)",
+      "Θ(n log n)",
+      "Θ(√n log n)"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Ovdje je a = 2 i b = 4, pa je n^(log₄2) = n^(1/2) = √n, što je isto kao f(n). To je drugi slučaj master teoreme: svaki od oko log₄n nivoa stabla rekurzije doprinosi √n, pa je T(n) = Θ(√n log n). Θ(√n) je rješenje za T(n) = 2T(n/4) + 1, kada dominiraju listovi."
+    },
+    {
+     "tekst": "Union-Find (disjoint set) koristi i kompresiju puta i spajanje po rangu. Kolika je amortizovana složenost jedne operacije find ili union nad n elemenata?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "Θ(α(n)) amortizovano (inverzna Ackermannova funkcija)",
+      "Θ(log n) amortizovano (visina stabla po rangu)",
+      "Θ(log log n) amortizovano (zbog kompresije puta)",
+      "Θ(1) u najgorem slučaju za svaku pojedinačnu operaciju"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Tarjanova analiza daje amortizovano Θ(α(n)) po operaciji, a α(n) ≤ 4 za svaki praktičan n, pa je to \"skoro konstantno\". Samo spajanje po rangu ograničava visinu na O(log n), a kompresija puta to dodatno smanjuje. Pojedinačna operacija i dalje može trajati O(log n), pa strogo O(1) za svaku operaciju ne važi."
+    },
+    {
+     "tekst": "Koja tvrdnja o obilascima grafa je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "BFS u netežinskom grafu nalazi najkraći put (po broju grana) od početnog do svakog dostižnog čvora",
+      "Usmjeren graf ima ciklus ako i samo ako DFS pronađe povratnu (back) granu",
+      "Pri DFS-u neusmjerenog grafa svaka grana koja nije u DFS stablu spaja čvor s nekim njegovim pretkom",
+      "DFS koji pamti posjećene čvorove nalazi najkraći put (po broju grana) od početnog do svakog čvora netežinskog grafa"
+     ],
+     "tacan": 3,
+     "objasnjenje": "DFS ide u dubinu i čvor može prvi put dosegnuti zaobilaznim putem: u trouglu s granama A–B, B–C i A–C DFS iz A može otkriti C preko B (put dužine 2), iako postoji direktna grana. BFS obrađuje čvorove po slojevima udaljenosti, pa daje najkraće puteve. Ostale dvije tvrdnje su standardna svojstva DFS-a: povratna grana zatvara ciklus, a kod neusmjerenog grafa nema poprečnih (cross) grana."
+    },
+    {
+     "tekst": "Kolika je vremenska složenost koda u zavisnosti od n?\n\nc = 0\ni = 1\nwhile i < n:\n    for j in range(i):\n        c += 1\n    i *= 2",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Θ(n log n)",
+      "Θ(n)",
+      "Θ(log n)",
+      "Θ(n²)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Spoljašnja petlja ima oko log₂n koraka, ali unutrašnja ima i koraka, a ne n: 1 + 2 + 4 + … + 2ᵏ, gdje je 2ᵏ < n. Taj geometrijski zbir je 2ᵏ⁺¹ − 1 < 2n (npr. za n = 100 je c = 127), pa je složenost Θ(n). Θ(n log n) je čest pogrešan odgovor kad se broj koraka spoljašnje petlje pomnoži s najvećim brojem koraka unutrašnje."
+    },
+    {
+     "tekst": "Quickselect traži k-ti najmanji element niza od n elemenata: bira nasumičan pivot, particioniše niz i nastavlja rekurziju samo u jednom dijelu. Kolika mu je prosječna, a kolika najgora složenost?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "prosječno O(n log n), najgore O(n²)",
+      "prosječno O(log n), najgore O(n)",
+      "prosječno O(n), najgore O(n log n)",
+      "prosječno O(n), najgore O(n²)"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Za razliku od quick sorta, rekurzija ide samo u jedan dio, pa je očekivani posao oko n + n/2 + n/4 + … = O(n). Uz stalno loš pivot dio se smanjuje samo za jedan element, pa je najgori slučaj O(n²). Garantovano O(n) daje algoritam medijana medijana, a sortiranje pa uzimanje k-tog elementa bi bilo O(n log n)."
+    },
+    {
+     "tekst": "Koliko poređenja u najgorem slučaju mora napraviti svaki algoritam sortiranja zasnovan na poređenju da bi sortirao 5 različitih elemenata (donja granica iz stabla odlučivanja)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5",
+      "10",
+      "7",
+      "12"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Stablo odlučivanja mora imati bar 5! = 120 listova, po jedan za svaku permutaciju. Binarno stablo dubine d ima najviše 2ᵈ listova, a 2⁶ = 64 < 120 ≤ 128 = 2⁷, pa treba bar ⌈log₂ 120⌉ = 7 poređenja (i postoji algoritam koji to postiže). Vrijednost 10 = C(5, 2) je broj svih parova, a 12 = ⌈5 · log₂ 5⌉ je samo procjena n log n, a ne tačna granica."
+    },
+    {
+     "tekst": "Koliko strukturno različitih binarnih stabala pretrage (BST) se može napraviti od 4 različita ključa (npr. 1, 2, 3, 4)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "24",
+      "16",
+      "42",
+      "14"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Ako je korijen ključ i, lijevo podstablo gradi i − 1 manjih, a desno 4 − i većih ključeva: C₄ = C₀C₃ + C₁C₂ + C₂C₁ + C₃C₀ = 5 + 2 + 2 + 5 = 14 (Catalanov broj). 4! = 24 je broj redoslijeda umetanja, ali različiti redoslijedi mogu dati isto stablo (npr. 2, 1, 3, 4 i 2, 3, 1, 4). Vrijednost 42 je C₅, broj stabala za 5 ključeva."
+    },
+    {
+     "tekst": "Neusmjeren povezan graf ima pozitivne težine grana. Koja tvrdnja o minimalnom razapinjućem stablu (MST) je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Ako su sve težine grana različite, MST je jedinstveno",
+      "Grana koja je strogo najteža na nekom ciklusu ne pripada nijednom MST-u",
+      "Put između bilo koja dva čvora u MST-u je najkraći put između njih u grafu",
+      "Grana koja je jedinstveno najlakša među granama koje prelaze neki rez grafa pripada svakom MST-u"
+     ],
+     "tacan": 2,
+     "objasnjenje": "MST minimizuje zbir težina svih grana, a ne udaljenosti između parova čvorova. Primjer: trougao A–B 2, B–C 2, A–C 3. MST čine A–B i B–C (težina 4), pa je put od A do C u MST-u dug 4, a direktna grana ima težinu 3. Ostale tvrdnje su svojstvo reza, svojstvo ciklusa i jedinstvenost MST-a kod različitih težina, na kojima počivaju Kruskalov i Primov algoritam."
+    },
+    {
+     "tekst": "Treba spojiti k sortiranih lista s ukupno N elemenata u jednu sortiranu listu, koristeći min-heap koji u svakom trenutku čuva po jedan (trenutno prvi neobrađeni) element iz svake liste. Kolika je složenost?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "O(N log k)",
+      "O(N log N)",
+      "O(N · k)",
+      "O(k log N)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Heap ima najviše k elemenata, pa svako vađenje minimuma i umetanje sljedećeg elementa iz iste liste košta O(log k), a to se radi za svih N elemenata. O(N · k) bi bilo kad bi se u svakom koraku linearno tražio minimum među k glava lista, a O(N log N) kad bi se sve spojilo i ponovo sortiralo."
+    },
+    {
+     "tekst": "Koliko je poređenja u najgorem slučaju dovoljno da se istovremeno nađu i minimum i maksimum niza od 100 elemenata, ako se elementi obrađuju u parovima?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "148",
+      "198",
+      "150",
+      "99"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Prvi par se uporedi jednom i daje početni minimum i maksimum. Za svaki od preostalih 49 parova: elementi se uporede međusobno, manji s trenutnim minimumom, a veći s trenutnim maksimumom, tj. 3 poređenja. Ukupno 1 + 49·3 = 148 = 3n/2 − 2. Odvojeno traženje minimuma i maksimuma troši 2(n − 1) = 198 poređenja."
+    },
+    {
+     "tekst": "Postfiksni izraz 4 8 2 − 3 * + 6 2 / − izračunava se pomoću steka: operand se stavlja na stek, a operator skida dva operanda, pri čemu je prvi skinuti desni operand. Koliki je rezultat?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "22",
+      "19",
+      "−19",
+      "25"
+     ],
+     "tacan": 1,
+     "objasnjenje": "8 2 − = 6; 6 3 * = 18; 4 18 + = 22; 6 2 / = 3; 22 3 − = 19. Vrijednost −19 se dobije ako se u zadnjem koraku zamijene operandi (3 − 22), a 22 ako se izostavi zadnja operacija. Izračunavanje postfiksnog izraza stekom je O(n)."
+    },
+    {
+     "tekst": "Usmjeren graf ima čvorove 1 do 8 i grane: 1→2, 2→3, 3→1, 2→4, 4→5, 5→6, 6→4, 7→6, 7→8, 8→7. Koliko ima jako povezanih komponenti?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Komponente su {1, 2, 3} (ciklus 1→2→3→1), {4, 5, 6} (ciklus 4→5→6→4) i {7, 8} (7→8→7). Grana 2→4 vodi iz prve u drugu komponentu, ali nema puta nazad, a isto važi za granu 7→6. Kad se smjerovi zanemare, graf je povezan (jedna slabo povezana komponenta). Jako povezane komponente nalaze Tarjanov ili Kosarajuov algoritam u O(V + E)."
+    },
+    {
+     "tekst": "Koja tvrdnja o standardnom Bloom filteru (niz bitova i k hash funkcija) je tačna?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "Može javiti da ne postoji element koji je ubačen, ali nikad ne javi da postoji element koji nije ubačen",
+      "Element se iz njega briše u O(k) postavljanjem njegovih k bitova na 0, bez uticaja na ostale elemente",
+      "Vjerovatnoća lažno pozitivnog odgovora opada kako se ubacuje sve više elemenata",
+      "Može javiti da element postoji iako nije ubačen, ali nikad ne javi da ne postoji element koji je ubačen"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Ubacivanje postavlja k bitova na 1, a upit javlja \"postoji\" ako je svih k bitova 1. To se može desiti i slučajno zbog drugih elemenata (lažno pozitivno), dok ubačen element uvijek ima svoje bitove postavljene (nema lažno negativnih). Brisanje postavljanjem bitova na 0 moglo bi obrisati bitove drugih elemenata. Što je više ubačenih elemenata, više je jedinica i više lažno pozitivnih odgovora."
+    }
+   ]
+  },
+  {
+   "naziv": "Osnove računarstva",
+   "pitanja": [
+    {
+     "tekst": "Koliko je 0x3F + 0o17 + 0b101 u decimalnom sistemu?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "85",
+      "83",
+      "87",
+      "79"
+     ],
+     "tacan": 1,
+     "objasnjenje": "0x3F = 3·16 + 15 = 63, 0o17 = 1·8 + 7 = 15, 0b101 = 5, pa je zbir 63 + 15 + 5 = 83. Vrijednost 85 se dobije ako se oktalni 0o17 pročita kao decimalno 17."
+    },
+    {
+     "tekst": "Kako izgleda broj −100 u 8-bitnom dvojnom komplementu?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "10011100",
+      "10011011",
+      "11100100",
+      "10011101"
+     ],
+     "tacan": 0,
+     "objasnjenje": "100 = 01100100. Invertovanjem se dobije 10011011 (to je jedinični komplement), a dodavanjem 1 dobije se 10011100. Zapis 11100100 je znak i magnituda (bit znaka + 1100100). Provjera: 10011100 neoznačeno je 156, a 156 − 256 = −100."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nprint(6 ^ 3 & 5)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5",
+      "1",
+      "3",
+      "7"
+     ],
+     "tacan": 3,
+     "objasnjenje": "U Pythonu & ima veći prioritet od ^, a ^ veći od |. Zato se računa 6 ^ (3 & 5) = 6 ^ 1 = 110 XOR 001 = 111 = 7. Vrijednost 5 se dobije ako se računa slijeva nadesno: (6 ^ 3) & 5 = 5 & 5 = 5."
+    },
+    {
+     "tekst": "Koji od navedenih NIJE jedan od četiri (Coffmanova) uslova za nastanak deadlocka?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "kružno čekanje među procesima",
+      "resurs može koristiti samo jedan proces odjednom",
+      "resursi se mogu oduzeti procesu koji ih drži",
+      "proces drži jedan resurs i čeka na drugi"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Uslov je upravo suprotan: resursi se NE mogu oduzeti (no preemption). Ostala tri su međusobno isključivanje, drži i čekaj i kružno čekanje. Ako OS smije oduzeti resurs, deadlock se može razriješiti."
+    },
+    {
+     "tekst": "Šta niti istog procesa dijele međusobno?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "stek",
+      "heap i globalne podatke",
+      "programski brojač",
+      "vrijednosti registara procesora"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Svaka nit ima vlastiti stek, registre i programski brojač (to je njen kontekst izvršavanja), a heap, globalne podatke, kod i otvorene fajlove dijeli s ostalim nitima procesa."
+    },
+    {
+     "tekst": "Zašto se za glasovne pozive u realnom vremenu (VoIP) tipično koristi UDP, a ne TCP?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "zakašnjeli paket govora je beskoristan, a TCP bi zadržao sve naredne podatke dok se izgubljeni paket ponovo ne pošalje",
+      "UDP garantuje da paketi stižu istim redoslijedom kojim su poslani",
+      "UDP ima ugrađenu kontrolu zagušenja prilagođenu audio prenosu",
+      "TCP ne može prenositi binarne podatke kao što su audio uzorci"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kod govora je niska latencija važnija od pouzdanosti. TCP isporučuje bajtove strogo po redu, pa jedan izgubljen segment blokira sve iza njega dok ne stigne retransmisija (head-of-line blocking). UDP ne garantuje ni redoslijed ni isporuku i nema kontrolu zagušenja; to rješavaju aplikacija ili RTP."
+    },
+    {
+     "tekst": "Koji HTTP statusni kod se vraća nakon uspješnog kreiranja novog resursa?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "204",
+      "200",
+      "202",
+      "201"
+     ],
+     "tacan": 3,
+     "objasnjenje": "201 Created, obično uz Location zaglavlje s adresom novog resursa. 204 je uspjeh bez tijela odgovora, a 202 znači da je zahtjev prihvaćen na kasniju obradu."
+    },
+    {
+     "tekst": "Koja tvrdnja o HTTP metodama je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "PATCH nije nužno idempotentan",
+      "DELETE je idempotentan iako drugi isti poziv može vratiti 404",
+      "PUT je siguran (safe) metod jer je idempotentan",
+      "GET, HEAD i OPTIONS su sigurni (safe) metodi"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Siguran (safe) metod ne mijenja stanje na serveru, a idempotentan znači da više istih zahtjeva ostavlja isto stanje kao jedan. PUT mijenja resurs, pa nije siguran, iako jeste idempotentan. Kod DELETE se idempotentnost odnosi na stanje servera, ne na statusni kod, pa drugi poziv može vratiti 404."
+    },
+    {
+     "tekst": "Koja je razlika između WHERE i HAVING u SQL-u?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "HAVING se izvršava prije GROUP BY",
+      "HAVING filtrira grupe nakon agregacije",
+      "WHERE radi samo uz JOIN",
+      "WHERE filtrira grupe nakon agregacije"
+     ],
+     "tacan": 1,
+     "objasnjenje": "WHERE filtrira pojedinačne redove prije grupisanja, a HAVING grupe nakon GROUP BY, pa u njemu mogu biti agregatne funkcije (npr. HAVING COUNT(*) > 5)."
+    },
+    {
+     "tekst": "Bitovi 101101 se tumače kao 6-bitni označeni cijeli broj u dvojnom komplementu. Koju vrijednost predstavljaju?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "−19",
+      "−13",
+      "−18",
+      "45"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Najviši bit ima težinu −2⁵ = −32: −32 + 8 + 4 + 1 = −19 (ili 45 − 64 = −19). Vrijednost −13 bi bila u zapisu znak i magnituda, −18 u jediničnom komplementu, a 45 je neoznačena vrijednost."
+    },
+    {
+     "tekst": "U 16-bitnom dvojnom komplementu izračuna se −x za x = −32768 (najmanji mogući broj), uz odbacivanje prenosa. Šta je rezultat?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "32768",
+      "32767",
+      "0",
+      "−32768"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Raspon 16-bitnog dvojnog komplementa je od −32768 do 32767, pa 32768 nije predstavljiv. −x = ~x + 1: ~1000000000000000 = 0111111111111111, plus 1 daje opet 1000000000000000 = −32768 (prekoračenje). Zato je npr. abs(INT_MIN) u C-u nedefinisano ponašanje."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nprint(0.1 + 0.2 == 0.3, 0.5 + 0.25 == 0.75)",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "False False",
+      "True True",
+      "False True",
+      "True False"
+     ],
+     "tacan": 2,
+     "objasnjenje": "0,1, 0,2 i 0,3 nemaju tačan binarni zapis, pa je 0.1 + 0.2 jednako 0.30000000000000004. Brojevi 0,5 = 2⁻¹ i 0,25 = 2⁻² su tačno predstavljivi, kao i njihov zbir 0,75, pa je drugo poređenje True. Za poređenje decimalnih brojeva koristi se math.isclose."
+    },
+    {
+     "tekst": "Šta je najčešći uzrok greške stack overflow?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "prevelik niz alociran na heapu",
+      "preduboka ili beskonačna rekurzija",
+      "nezatvoren fajl ili konekcija",
+      "neoslobođena memorija na heapu"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Svaki poziv funkcije zauzima okvir na steku, koji je ograničene veličine. Neoslobođena memorija na heapu je curenje memorije (memory leak), a ne stack overflow."
+    },
+    {
+     "tekst": "Web preglednik šalje HTTP zahtjev. Kojim redom se podaci enkapsuliraju dok idu niz mrežni stek pošiljaoca?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "HTTP poruka → TCP segment → IP paket → Ethernet okvir",
+      "HTTP poruka → IP paket → TCP segment → Ethernet okvir",
+      "Ethernet okvir → IP paket → TCP segment → HTTP poruka",
+      "HTTP poruka → TCP segment → Ethernet okvir → IP paket"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Svaki niži sloj dodaje svoje zaglavlje: aplikacijski (HTTP), transportni (TCP, sloj 4), mrežni (IP, sloj 3), pa sloj veze podataka (Ethernet, sloj 2). Redoslijed od Ethernet okvira prema HTTP-u je dekapsulacija na strani primaoca."
+    },
+    {
+     "tekst": "Koja je broadcast adresa mreže kojoj pripada host 192.168.10.77/26?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "192.168.10.255",
+      "192.168.10.126",
+      "192.168.10.63",
+      "192.168.10.127"
+     ],
+     "tacan": 3,
+     "objasnjenje": "/26 ostavlja 6 bita za hostove, pa su blokovi po 64 adrese: 0–63, 64–127, 128–191, 192–255. Adresa .77 je u bloku 64–127, pa je mreža 192.168.10.64, a broadcast 192.168.10.127. Adresa .126 je zadnji upotrebljivi host, a .255 bi bio broadcast za /24."
+    },
+    {
+     "tekst": "Klijent pošalje zahtjev bez tokena za autentifikaciju na zaštićeni endpoint. Koji statusni kod je prikladan?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "403",
+      "400",
+      "401",
+      "404"
+     ],
+     "tacan": 2,
+     "objasnjenje": "401 Unauthorized znači da korisnik nije autentificiran (nedostaje ili je neispravan token). 403 Forbidden je za korisnika čiji je identitet poznat, ali nema dozvolu."
+    },
+    {
+     "tekst": "Tabela A ima kolonu id s vrijednostima 1, 2, 2, 3, a tabela B kolonu id s vrijednostima 2, 2, 3, 4. Koliko redova vraća\n\nSELECT * FROM A INNER JOIN B ON A.id = B.id;",
+     "tezina": "TESKO",
+     "odgovori": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "tacan": 1,
+     "objasnjenje": "INNER JOIN vraća svaki par redova koji zadovoljava uslov. Za id = 2 to su 2 · 2 = 4 para, a za id = 3 jedan par, ukupno 5. Vrijednost 3 se dobije ako se duplikati zanemare (kao da se broje redovi iz A koji imaju par), a 2 je broj različitih zajedničkih vrijednosti."
+    },
+    {
+     "tekst": "Šta je GIL u CPythonu?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "brava koja dozvoljava samo jednoj niti da u datom trenutku izvršava Python bytecode",
+      "biblioteka za pisanje asinhronog koda s async i await",
+      "mehanizam koji automatski oslobađa nekorištenu memoriju",
+      "brava koja sprječava pokretanje više procesa istovremeno"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Global Interpreter Lock. Zbog njega niti ne ubrzavaju CPU-bound kod, ali I/O-bound kod i dalje ima koristi od niti jer se GIL otpušta tokom čekanja. Za paralelno računanje koristi se multiprocessing."
+    },
+    {
+     "tekst": "Kako se broj 0xFF zapisuje u oktalnom sistemu?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0o777",
+      "0o376",
+      "0o177",
+      "0o377"
+     ],
+     "tacan": 3,
+     "objasnjenje": "0xFF = 11111111₂ = 255. Grupisanjem bita po tri s desna: 11 111 111 = 3 7 7, pa je 0o377 (3·64 + 7·8 + 7 = 255). 0o777 = 511 se dobije ako se grupe bita pogrešno dopune jedinicama, a 0o177 = 127."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nprint(-17 >> 2, -17 // 4, int(-17 / 4))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "-4 -5 -4",
+      "-4 -4 -4",
+      "-5 -5 -4",
+      "-5 -4 -4"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Aritmetički pomak udesno za k je dijeljenje sa 2ᵏ zaokruženo naniže (prema −∞): −17 >> 2 = −5. I // zaokružuje prema −∞: −4,25 → −5. int() odsijeca decimalni dio prema nuli, pa je int(−4.25) = −4."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći kod na Unix sistemu?\n\nimport os\nx = 1\npid = os.fork()\nif pid == 0:\n    x = 5\n    os._exit(0)\nos.waitpid(pid, 0)\nprint(x)",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "5",
+      "1",
+      "6",
+      "nedeterministički 1 ili 5, zavisno od raspoređivanja"
+     ],
+     "tacan": 1,
+     "objasnjenje": "fork() pravi novi proces s vlastitom kopijom adresnog prostora (copy-on-write). Dijete mijenja svoju kopiju x, pa roditelj i dalje vidi 1. Ispis 5 bi bio moguć da su u pitanju niti, koje dijele globalne podatke."
+    },
+    {
+     "tekst": "Četiri posla stignu u trenutku 0 s trajanjima 6, 8, 7 i 3 (tim redom). Koliko je prosječno vrijeme čekanja uz SJF (bez prekidanja)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "7",
+      "13",
+      "10,25",
+      "9,33"
+     ],
+     "tacan": 0,
+     "objasnjenje": "SJF izvršava redom 3, 6, 7, 8. Čekanja su 0, 3, 9 i 16, prosjek 28/4 = 7. Vrijednost 13 je prosječno vrijeme obrade (turnaround), a 10,25 prosječno čekanje uz FCFS (0, 6, 14, 21)."
+    },
+    {
+     "tekst": "Klijent pošalje SYN sa seq = 1000, a server odgovori sa SYN-ACK u kojem je seq = 5000. Koje vrijednosti ima treći segment (ACK) koji šalje klijent?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "seq = 1000, ack = 5000",
+      "seq = 1001, ack = 5000",
+      "seq = 5001, ack = 1001",
+      "seq = 1001, ack = 5001"
+     ],
+     "tacan": 3,
+     "objasnjenje": "SYN troši jedan redni broj, pa server u SYN-ACK potvrđuje ack = 1001. Klijent zatim šalje seq = 1001 i potvrđuje serverov SYN sa ack = 5000 + 1 = 5001. ack uvijek označava sljedeći bajt koji se očekuje."
+    },
+    {
+     "tekst": "Koja od navedenih HTTP metoda je idempotentna?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "POST",
+      "PATCH",
+      "PUT",
+      "CONNECT"
+     ],
+     "tacan": 2,
+     "objasnjenje": "PUT zamjenjuje cijeli resurs, pa ponovljen ostavlja isto stanje. POST obično kreira novi resurs pri svakom pozivu, a PATCH opisuje izmjenu (npr. \"povećaj za 1\"), pa nije nužno idempotentan."
+    },
+    {
+     "tekst": "Šta uklanja treća normalna forma (3NF)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "parcijalne zavisnosti od dijela ključa",
+      "tranzitivne zavisnosti neključnih atributa od ključa",
+      "ponavljajuće grupe u ćelijama",
+      "višeznačne zavisnosti (multivalued dependencies)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "U 3NF nijedan neključni atribut ne zavisi od ključa preko drugog neključnog atributa (A → B → C). Parcijalne zavisnosti uklanja 2NF, ponavljajuće grupe 1NF, a višeznačne zavisnosti 4NF."
+    },
+    {
+     "tekst": "Isti poziv metode animal.speak() vraća \"Vau\" za psa, a \"Mjau\" za mačku. Koji je ovo OOP princip?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "polimorfizam",
+      "kompozicija",
+      "apstrakcija",
+      "enkapsulacija"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Ponašanje zavisi od stvarnog tipa objekta (overriding metode u podklasi). Enkapsulacija je skrivanje unutrašnjeg stanja, a apstrakcija izdvajanje bitnog interfejsa."
+    },
+    {
+     "tekst": "Kako asyncio postiže konkurentnost?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "pokretanjem više procesa",
+      "pokretanjem niti za svaki zadatak",
+      "zaobilaženjem GIL-a",
+      "jednom niti i petljom događaja"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Korutine se izmjenjuju na jednoj niti. Kod await korutina predaje kontrolu petlji događaja, koja nastavlja neku drugu. Zato asyncio pomaže kod čekanja na I/O, ali ne ubrzava računanje."
+    },
+    {
+     "tekst": "Kako se broj 156 zapisuje u heksadecimalnom sistemu?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "0xC9",
+      "0x9A",
+      "0x9C",
+      "0x8C"
+     ],
+     "tacan": 2,
+     "objasnjenje": "156 = 9·16 + 12, a 12 je C. 0xC9 ima obrnut redoslijed cifara (201), a 0x8C = 140."
+    },
+    {
+     "tekst": "Šta ispisuje Python izraz ~5 ?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "4",
+      "−6",
+      "250",
+      "−5"
+     ],
+     "tacan": 1,
+     "objasnjenje": "U dvojnom komplementu je ~x = −x − 1, pa je ~5 = −6. Python cijeli brojevi nemaju fiksnu širinu, pa se ne dobije 250 kao kod 8-bitnog neoznačenog bajta."
+    },
+    {
+     "tekst": "Koji izraz za BILO koje ASCII slovo c (malo ili veliko) vraća odgovarajuće veliko slovo?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "chr(ord(c) & ~32)",
+      "chr(ord(c) ^ 32)",
+      "chr(ord(c) | 32)",
+      "chr(ord(c) - 32)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "'A' = 65 = 1000001₂, a 'a' = 97 = 1100001₂: razlikuju se samo u bitu vrijednosti 32. & ~32 briše taj bit, pa malo slovo postaje veliko, a veliko ostaje veliko. ^ 32 mijenja veličinu (od 'A' pravi 'a'), | 32 daje malo slovo, a − 32 pokvari već veliko slovo ('A' postaje '!')."
+    },
+    {
+     "tekst": "Koja tehnika sprječava deadlock upravo narušavanjem uslova kružnog čekanja?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "proces mora zatražiti sve potrebne resurse odjednom prije početka rada",
+      "operativni sistem smije oduzeti resurs procesu koji ga drži",
+      "bankarov algoritam provjerava da li je stanje sigurno prije svake dodjele",
+      "sve niti zaključavaju resurse uvijek istim globalnim redoslijedom (npr. po rastućem ID-u)"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Uz fiksni redoslijed zaključavanja ne može nastati ciklus u grafu čekanja. Traženje svih resursa odjednom narušava uslov \"drži i čekaj\", oduzimanje resursa narušava \"nema oduzimanja\", a bankarov algoritam je izbjegavanje (avoidance), koje ne ukida nijedan uslov."
+    },
+    {
+     "tekst": "Sistem ima 3 okvira u memoriji (na početku prazna) i niz referenci na stranice 1 2 3 4 1 2 5 1 2 3 4 5. Koliko promašaja stranica (page faults) daje LRU?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "9",
+      "7",
+      "10",
+      "8"
+     ],
+     "tacan": 2,
+     "objasnjenje": "LRU izbacuje stranicu koja je najdavnije korištena. Jedini pogoci su reference 1 i 2 odmah nakon učitavanja stranice 5 (8. i 9. referenca), pa ima 12 − 2 = 10 promašaja. FIFO na istom nizu daje 9, a optimalni algoritam 7."
+    },
+    {
+     "tekst": "Koja tvrdnja o DNS-u je NETAČNA?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "DNS koristi port 53 i preko UDP-a i preko TCP-a",
+      "CNAME zapis preslikava ime direktno u IPv6 adresu",
+      "TCP se u DNS-u koristi npr. za prenos zone i za odgovore prevelike za UDP",
+      "TTL zapisa određuje koliko dugo resolver smije čuvati odgovor u kešu"
+     ],
+     "tacan": 1,
+     "objasnjenje": "CNAME je alias: preslikava jedno ime u drugo (kanonsko) ime. Ime u IPv6 adresu preslikava AAAA zapis, a u IPv4 adresu A zapis. Ostale tvrdnje su tačne."
+    },
+    {
+     "tekst": "Klijent pošalje PUT na /users/7, a server za taj resurs podržava samo GET i DELETE. Koji statusni kod je prikladan?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "405",
+      "403",
+      "404",
+      "400"
+     ],
+     "tacan": 0,
+     "objasnjenje": "405 Method Not Allowed: resurs postoji, ali ne podržava taj metod. Odgovor treba sadržavati zaglavlje Allow s dozvoljenim metodama. 404 bi značio da resurs ne postoji, a 403 da korisnik nema dozvolu."
+    },
+    {
+     "tekst": "Tabela A ima 5 redova, a tabela B 3 reda. Koliko redova može vratiti A LEFT JOIN B ON <uslov>?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "najmanje 0, najviše 15",
+      "najmanje 5, najviše 8",
+      "najmanje 3, najviše 5",
+      "najmanje 5, najviše 15"
+     ],
+     "tacan": 3,
+     "objasnjenje": "LEFT JOIN zadržava svaki red iz A barem jednom (gdje nema para, kolone iz B su NULL), pa je minimum 5. Ako svaki red iz A odgovara svim redovima iz B, dobije se 5 · 3 = 15. Minimum 0 bi važio za INNER JOIN."
+    },
+    {
+     "tekst": "Izolacija (\"I\" u ACID) podešava se nivoima izolacije. Koja anomalija je prema SQL standardu moguća na nivou READ COMMITTED, a spriječena na REPEATABLE READ?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "prljavo čitanje (dirty read)",
+      "fantomsko čitanje (phantom read)",
+      "neponovljivo čitanje (non-repeatable read)",
+      "prljavo pisanje (dirty write)"
+     ],
+     "tacan": 2,
+     "objasnjenje": "READ COMMITTED sprječava čitanje nepotvrđenih podataka, ali isti red pročitan dvaput može imati različitu vrijednost. REPEATABLE READ to sprječava. Prljavo čitanje je spriječeno već na READ COMMITTED, fantomi su po standardu mogući i na REPEATABLE READ (sprječava ih tek SERIALIZABLE), a prljavo pisanje je zabranjeno na svim nivoima."
+    },
+    {
+     "tekst": "Koliko je 13 & 6?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "11",
+      "4",
+      "15",
+      "2"
+     ],
+     "tacan": 1,
+     "objasnjenje": "1101 AND 0110 = 0100 = 4. Vrijednost 15 je OR, a 11 je XOR."
+    },
+    {
+     "tekst": "Šta provjerava izraz n > 0 and (n & (n − 1)) == 0 ?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "da li je n stepen broja 2",
+      "da li je n paran",
+      "da li je n neparan",
+      "da li je n prost broj"
+     ],
+     "tacan": 0,
+     "objasnjenje": "n & (n − 1) briše najniži postavljeni bit. Rezultat je 0 samo ako je postojao tačno jedan postavljen bit, tj. n = 2ᵏ. Uslov n > 0 isključuje nulu."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\ns = 'čaj€'\nprint(len(s), len(s.encode('utf-8')))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "4 6",
+      "4 8",
+      "7 7",
+      "4 7"
+     ],
+     "tacan": 3,
+     "objasnjenje": "len(s) broji znakove (4). U UTF-8 ASCII znakovi zauzimaju 1 bajt, 'č' 2 bajta (U+010D), a '€' 3 bajta (U+20AC), pa je 2 + 1 + 1 + 3 = 7. Vrijednost 6 se dobije ako se pretpostavi da i '€' zauzima 2 bajta."
+    },
+    {
+     "tekst": "Dvije niti istovremeno izvršavaju counter += 1 bez zaključavanja (CPython). Šta se može desiti?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "uvijek je tačno jer GIL čini counter += 1 atomarnom operacijom",
+      "dolazi do deadlocka",
+      "jedno povećanje se može izgubiti",
+      "program se sigurno sruši s izuzetkom"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Race condition: counter += 1 je više bytecode instrukcija (čitanje, sabiranje, upis), a GIL se može predati između njih. Obje niti mogu pročitati istu vrijednost i upisati istu vrijednost uvećanu za 1. GIL štiti interpreter, a ne tvoje složene operacije."
+    },
+    {
+     "tekst": "Python program obrađuje velike količine brojeva u 4 niti, ali nije brži. Šta je najbolje rješenje?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "dodati još niti",
+      "koristiti multiprocessing",
+      "koristiti asyncio",
+      "povećati prioritet niti"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Zbog GIL-a niti ne izvršavaju Python kod paralelno. Više procesa ima više interpretera i više GIL-ova. asyncio pomaže samo kod čekanja na ulaz i izlaz."
+    },
+    {
+     "tekst": "Firma treba jednu podmrežu za 500 hostova. Koja je najmanja podmreža (najduži prefiks) koja to zadovoljava?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "/23",
+      "/24",
+      "/22",
+      "/25"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Treba 2ʰ − 2 ≥ 500 upotrebljivih adresa. h = 8 daje 254 (premalo), h = 9 daje 510, pa prefiks je 32 − 9 = /23. /22 bi također bila dovoljna (1022 hosta), ali nije najmanja."
+    },
+    {
+     "tekst": "Koji HTTP statusni kod znači da je klijent poslao previše zahtjeva (rate limiting)?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "503",
+      "403",
+      "409",
+      "429"
+     ],
+     "tacan": 3,
+     "objasnjenje": "429 Too Many Requests, često uz zaglavlje Retry-After. 503 znači da je server privremeno nedostupan, a 409 da postoji konflikt sa stanjem resursa."
+    },
+    {
+     "tekst": "Kakav odnos opisuje kompozicija u OOP-u?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "\"je\": pas je životinja",
+      "\"koristi privremeno\": funkcija prima objekat",
+      "\"ima\": auto ima motor",
+      "\"nasljeđuje\": podklasa i nadklasa"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Kompozicija je odnos \"ima\": objekat sadrži druge objekte kao dijelove. Nasljeđivanje je odnos \"je\". Kompozicija je često fleksibilnija od nasljeđivanja."
+    },
+    {
+     "tekst": "32-bitni broj 0x12345678 smješta se u memoriju od adrese 0x100, u little-endian redoslijedu. Koji bajt je na adresi 0x102?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0x56",
+      "0x34",
+      "0x43",
+      "0x12"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Kod little-endiana je najmanje značajan bajt na najnižoj adresi: 0x100 = 0x78, 0x101 = 0x56, 0x102 = 0x34, 0x103 = 0x12. U big-endianu bi na 0x102 bio 0x56."
+    },
+    {
+     "tekst": "Stranice su veličine 4 KiB. Tabela stranica sadrži: stranica 0x3 → okvir 0x9, stranica 0x3A → okvir 0x15, stranica 0xA → okvir 0x2. Na koju fizičku adresu se preslikava virtuelna adresa 0x3A7F?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0x9A7F",
+      "0x157F",
+      "0x93A7F",
+      "0x2A7F"
+     ],
+     "tacan": 0,
+     "objasnjenje": "4 KiB = 2¹² bajta, pa donjih 12 bita (3 heks cifre) čine pomak: 0xA7F, a ostatak je broj stranice: 0x3. Stranica 0x3 je u okviru 0x9, pa je fizička adresa 0x9 · 0x1000 + 0xA7F = 0x9A7F. Rezultat 0x157F bi važio za stranice od 256 bajta (pomak od 8 bita)."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nfs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+     "tezina": "TESKO",
+     "odgovori": [
+      "[0, 1, 2]",
+      "[3, 3, 3]",
+      "NameError, jer i ne postoji nakon comprehensiona",
+      "[2, 2, 2]"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Lambda ne pamti vrijednost i u trenutku kreiranja, nego referencu na varijablu i iz okruženja (late binding). Kada se funkcije pozovu, petlja je završila s i = 2, pa sve vraćaju 2. Closure drži varijablu živom, pa nema NameError. Rješenje: lambda i=i: i."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nimport copy\na = [[1, 2], [3]]\nb = copy.copy(a)\nb[0].append(9)\nb.append([7])\nprint(len(a), a[0])",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2 [1, 2]",
+      "3 [1, 2, 9]",
+      "2 [1, 2, 9]",
+      "3 [1, 2]"
+     ],
+     "tacan": 2,
+     "objasnjenje": "copy.copy pravi plitku kopiju: nova vanjska lista, ali isti unutrašnji objekti. b.append mijenja samo b, pa a i dalje ima 2 elementa, ali b[0] i a[0] su ista lista, pa se 9 vidi i u a. Sa copy.deepcopy bi se ispisalo 2 [1, 2]."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nclass A:\n    def f(self): return \"A\"\nclass B(A):\n    def f(self): return \"B\" + super().f()\nclass C(A):\n    def f(self): return \"C\" + super().f()\nclass D(B, C):\n    def f(self): return \"D\" + super().f()\nprint(D().f())",
+     "tezina": "TESKO",
+     "odgovori": [
+      "DBA",
+      "DBCA",
+      "DBACA",
+      "DCBA"
+     ],
+     "tacan": 1,
+     "objasnjenje": "super() ne znači \"roditelj klase\", nego sljedeća klasa u MRO-u objekta. MRO za D (C3 linearizacija) je D, B, C, A, object. Zato super() u B poziva C.f, a ne A.f, i A se poziva samo jednom: \"DBCA\". \"DBA\" bi bio rezultat kad bi super() u B uvijek vodio direktno u A."
+    },
+    {
+     "tekst": "Koju vrijednost predstavlja 32-bitni IEEE 754 broj čiji su bitovi (znak | eksponent | mantisa)\n0 | 10000001 | 01000000000000000000000 ?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5,0",
+      "2,5",
+      "10,0",
+      "0,3125"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Znak 0 je pozitivan. Eksponent 10000001₂ = 129, uz bias 127 daje 2. Mantisa sa skrivenom jedinicom je 1,01₂ = 1,25. Vrijednost je 1,25 · 2² = 5,0. 2,5 se dobije uz grešku od jedan u eksponentu, a 0,3125 = 1,25 · 2⁻² ako se bias pogrešno primijeni."
+    },
+    {
+     "tekst": "TCP veza ima prozor primaoca od 64 KiB (bez skaliranja), RTT je 80 ms, a kapacitet linka 100 Mbit/s. Kolika je najveća moguća propusnost veze?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 0,82 Mbit/s",
+      "≈ 13,1 Mbit/s",
+      "100 Mbit/s",
+      "≈ 6,55 Mbit/s"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Pošiljalac smije imati najviše jedan prozor nepotvrđenih podataka po RTT-u: 65536 B · 8 / 0,08 s ≈ 6,55 Mbit/s, što je daleko ispod kapaciteta linka. 0,82 je ista vrijednost u MB/s (bajti, ne biti), a 13,1 se dobije ako se umjesto RTT-a uzme jednosmjerno kašnjenje od 40 ms."
+    },
+    {
+     "tekst": "Klijent ima u kešu verziju resursa s ETag \"abc\" i šalje GET sa zaglavljem If-None-Match: \"abc\". Resurs se u međuvremenu nije promijenio. Šta server treba vratiti?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "200 OK s cijelim tijelom i istim ETag-om",
+      "412 Precondition Failed",
+      "304 Not Modified, bez tijela odgovora",
+      "204 No Content"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Uslovni GET: ako se ETag poklapa, server vraća 304 i klijent koristi keširanu kopiju, čime se štedi prenos. 412 se koristi kad ne uspije uslov If-Match (npr. kod optimističkog zaključavanja pri PUT-u), a 204 je uspjeh bez sadržaja, koji ne govori ništa o kešu."
+    },
+    {
+     "tekst": "Korisnik otvori https://banka.example/racun?id=42 (TLS 1.3, bez Encrypted Client Hello, DNS preko HTTPS-a). Šta pasivni posmatrač na mreži može vidjeti?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "putanju /racun i query parametar id=42",
+      "naziv hosta (iz SNI polja) i IP adresu servera",
+      "vrijednosti Cookie i Authorization zaglavlja",
+      "HTTP metod i statusni kod odgovora"
+     ],
+     "tacan": 1,
+     "objasnjenje": "TLS šifruje cijelu HTTP poruku: metod, putanju, query parametre, zaglavlja i tijelo. Vidljivi ostaju IP adrese (potrebne za rutiranje) i naziv hosta, koji se u ClientHello šalje u SNI polju nešifrovano, osim ako se koristi ECH."
+    },
+    {
+     "tekst": "Kolona x tabele t ima vrijednosti 10, NULL, 20, NULL, 30. Šta vraća\n\nSELECT COUNT(*), COUNT(x), AVG(x) FROM t;",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5, 3, 20",
+      "5, 5, 12",
+      "3, 3, 20",
+      "5, 3, 12"
+     ],
+     "tacan": 0,
+     "objasnjenje": "COUNT(*) broji redove (5), COUNT(x) samo ne-NULL vrijednosti (3). AVG ignoriše NULL: (10 + 20 + 30) / 3 = 20. Vrijednost 12 bi se dobila kad bi se NULL tretirao kao 0 i dijelilo sa 5."
+    },
+    {
+     "tekst": "Tabela A(id) ima redove 1, 2, 3, a tabela B(a_id) redove 1 i NULL. Šta vraća\n\nSELECT COUNT(*) FROM A\nWHERE id NOT IN (SELECT a_id FROM B);",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "tacan": 3,
+     "objasnjenje": "id NOT IN (1, NULL) znači id <> 1 AND id <> NULL. Poređenje s NULL daje UNKNOWN, pa uslov nikad nije TRUE i ne prolazi nijedan red. Intuitivno očekivani rezultat 2 daje NOT EXISTS ili NOT IN uz filtriranje WHERE a_id IS NOT NULL."
+    },
+    {
+     "tekst": "Na tabeli postoji B-stablo indeks na kolonama (prezime, ime), tim redom. Koji uslov po pravilu najlijevijeg prefiksa NE može iskoristiti ovaj indeks za direktnu pretragu?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "WHERE prezime = 'Hodžić'",
+      "WHERE prezime = 'Hodžić' AND ime = 'Ana'",
+      "WHERE ime = 'Ana'",
+      "WHERE ime = 'Ana' AND prezime = 'Hodžić'"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Složeni indeks je sortiran prvo po prezimenu, pa po imenu unutar istog prezimena, kao telefonski imenik. Bez uslova na prezime, imena su rasuta po cijelom indeksu. Redoslijed uslova u WHERE nije bitan: optimizator prepoznaje da su zadane obje kolone."
+    },
+    {
+     "tekst": "Round Robin s kvantumom 2. U trenutku 0 u redu su redom P1 (trajanje 5), P2 (3) i P3 (1); proces kojem istekne kvantum ide na kraj reda. Koliko je prosječno vrijeme obrade (turnaround)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 4,33",
+      "≈ 7,33",
+      "≈ 4,67",
+      "9"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Raspored: P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–9. Završeci su P1 = 9, P2 = 8, P3 = 5, prosjek 22/3 ≈ 7,33. 4,33 je prosječno čekanje (4 + 5 + 4)/3, a 4,67 prosječna obrada uz SJF."
+    },
+    {
+     "tekst": "Koja tvrdnja o Beladyjevoj anomaliji (više okvira daje više promašaja stranica) je tačna?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "može se javiti kod FIFO, ali ne kod LRU i optimalnog algoritma",
+      "javlja se kod LRU kada se stranice referenciraju ciklično",
+      "znači da optimalni algoritam ponekad ima više promašaja od LRU",
+      "javlja se kod svih algoritama kada je broj okvira neparan"
+     ],
+     "tacan": 0,
+     "objasnjenje": "LRU i OPT su stack algoritmi: skup stranica u memoriji sa k okvira je uvijek podskup skupa sa k + 1 okvira, pa više okvira nikad ne povećava broj promašaja. FIFO to ne garantuje; npr. niz 1 2 3 4 1 2 5 1 2 3 4 5 daje 9 promašaja sa 3 okvira i 10 sa 4."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\ng = (x * x for x in range(4))\nprint(4 in g, sum(g))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "True 14",
+      "True 0",
+      "True 13",
+      "True 9"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Generator daje 0, 1, 4, 9 i može se proći samo jednom. Operator in troši elemente dok ne nađe 4, pa su 0, 1 i 4 već potrošeni, a sum dobije samo 9. 14 bi bio zbir cijelog niza (kao da je u pitanju lista)."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\n\na = f(1)\nb = f(2, [])\nc = f(3)\nprint(a, b, c)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "[1] [2] [3]",
+      "[1] [2] [1, 3]",
+      "[1, 3] [2] [1, 3]",
+      "[1, 2, 3] [2] [1, 2, 3]"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Podrazumijevana vrijednost se izračuna jednom, pri definiciji funkcije, pa svi pozivi bez acc dijele istu listu. a i c su isti objekat, pa nakon f(3) a također pokazuje [1, 3]. Poziv f(2, []) koristi novu listu i ne dira podrazumijevanu. Uobičajeno rješenje je acc=None."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nt = ([1],)\ntry:\n    t[0] += [2]\nexcept TypeError:\n    print(\"greška\", end=\" \")\nprint(t)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "greška ([1],)",
+      "greška ([1, 2],)",
+      "([1, 2],)",
+      "([1],)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "t[0] += [2] se izvršava kao: uzmi t[0], pozovi list.__iadd__ (koji listu mijenja na mjestu), pa dodijeli rezultat nazad u t[0]. Lista je već izmijenjena, a tek dodjela u tuple baca TypeError. Zato se ispiše i greška i izmijenjena lista."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nclass A:\n    n = 0\n    xs = []\n\na, b = A(), A()\na.n += 1\na.xs.append(1)\nprint(A.n, len(b.xs))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0 1",
+      "1 1",
+      "0 0",
+      "1 0"
+     ],
+     "tacan": 0,
+     "objasnjenje": "a.n += 1 čita klasni atribut (0), ali upisuje novi atribut instance a.n = 1, pa A.n ostaje 0. a.xs.append(1) ne dodjeljuje ništa, nego mijenja listu koja je klasni atribut i koju dijele sve instance, pa b.xs ima 1 element."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći Python kod?\n\nx = 88\nprint(x & -x, x & (x - 1))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "80 8",
+      "8 87",
+      "16 72",
+      "8 80"
+     ],
+     "tacan": 3,
+     "objasnjenje": "88 = 1011000₂. U dvojnom komplementu −x = ~x + 1, pa x & −x izdvaja najniži postavljeni bit: 1000₂ = 8. x & (x − 1) briše taj bit: 1010000₂ = 80."
+    },
+    {
+     "tekst": "Koliko znakova ima Base64 zapis (sa paddingom '=') niza od 10 bajtova?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "14",
+      "13",
+      "16",
+      "20"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Base64 kodira svaka 3 bajta (24 bita) u 4 znaka po 6 bita. 10 bajtova su 3 puna bloka i 1 preostali bajt, pa je ⌈10/3⌉ · 4 = 16 znakova (zadnji blok završava sa '=='). Bez paddinga bi bilo ⌈80/6⌉ = 14, a 20 bi bio heksadecimalni zapis."
+    },
+    {
+     "tekst": "Proces je završio izvršavanje, ali njegov roditelj još nije pozvao wait(). Šta je tačno?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "to je proces siroče (orphan): usvaja ga init (PID 1)",
+      "to je zombi proces: ostaje samo unos u tabeli procesa s izlaznim statusom",
+      "to je daemon proces koji nastavlja raditi u pozadini",
+      "to je zombi proces: i dalje zauzima svoju memoriju i otvorene fajlove"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Kada proces završi, OS oslobađa njegovu memoriju i zatvara fajlove, ali čuva unos u tabeli procesa (PID i izlazni status) dok ga roditelj ne pokupi sa wait(). Siroče je obrnuta situacija: roditelj je završio prije djeteta, koje i dalje radi."
+    }
+   ]
+  },
+  {
+   "naziv": "Vjerovatnoća i statistika",
+   "pitanja": [
+    {
+     "tekst": "Bacaju se dvije ispravne kocke. Poznato je da je barem na jednoj kocki pao broj 5. Kolika je vjerovatnoća da je zbir 7?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "2/11",
+      "1/6",
+      "1/3",
+      "1/18"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Uslov \"barem jedna petica\" ostavlja 11 od 36 ishoda (36 − 25). Od njih zbir 7 daju samo (2,5) i (5,2), pa je P = 2/11. Vrijednost 1/6 je bezuslovna vjerovatnoća zbira 7, a 1/3 nastaje ako se dva povoljna ishoda podijele sa 6 umjesto s 11."
+    },
+    {
+     "tekst": "Događaji A i B su nezavisni, P(A) = 0,3 i P(B) = 0,4. Kolika je vjerovatnoća da se desi TAČNO JEDAN od ta dva događaja?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0,58",
+      "0,70",
+      "0,46",
+      "0,12"
+     ],
+     "tacan": 2,
+     "objasnjenje": "P(A ∩ Bᶜ) + P(Aᶜ ∩ B) = 0,3·0,6 + 0,7·0,4 = 0,18 + 0,28 = 0,46. Drugi način: P(A ∪ B) − P(A ∩ B) = 0,58 − 0,12 = 0,46. Vrijednost 0,58 je P(A ∪ B) i uključuje slučaj kad se dese oba, a 0,12 je P(A ∩ B)."
+    },
+    {
+     "tekst": "Događaji A i B su disjunktni i oba imaju vjerovatnoću veću od 0. Šta važi?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "P(A ∩ B) = P(A)·P(B)",
+      "A i B su zavisni",
+      "P(A) + P(B) = 1",
+      "A i B su nezavisni"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Ako se A desio, B se sigurno nije desio, pa saznanje o A mijenja vjerovatnoću B. Formalno P(A ∩ B) = 0, a P(A)·P(B) > 0, pa nezavisnost ne važi. P(A) + P(B) = 1 bi važilo samo ako su A i B još i komplementarni."
+    },
+    {
+     "tekst": "X ima binomnu raspodjelu s n = 10 i p = 0,3. Koliko je E[X²]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "9",
+      "2,1",
+      "5,1",
+      "11,1"
+     ],
+     "tacan": 3,
+     "objasnjenje": "E[X] = np = 3, Var(X) = np(1 − p) = 2,1. Iz Var(X) = E[X²] − (E[X])² slijedi E[X²] = 2,1 + 9 = 11,1. Vrijednost 9 je (E[X])², što bi bilo tačno samo kad bi varijansa bila 0, a 2,1 je sama varijansa."
+    },
+    {
+     "tekst": "Var(X) = 5. Koliko je Var(3 − 2X)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "10",
+      "23",
+      "20",
+      "17"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Var(aX + b) = a²·Var(X), pa je Var(3 − 2X) = (−2)²·5 = 20. Konstanta 3 samo pomjera raspodjelu i ne utiče na rasipanje, a predznak koeficijenta nestaje kvadriranjem. Vrijednost 10 se dobije ako se koeficijent ne kvadrira, a 23 i 17 ako se konstanta pogrešno doda ili oduzme."
+    },
+    {
+     "tekst": "Pozivi stižu u call centar po Poissonovom procesu, u prosjeku 3 poziva u minuti. Kolika je vjerovatnoća da u narednih 20 sekundi stignu tačno 2 poziva?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 0,184",
+      "≈ 0,368",
+      "≈ 0,224",
+      "≈ 0,264"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Za interval od 20 s parametar se skalira: λ = 3·(20/60) = 1. P(X = 2) = λ²e^(−λ)/2! = e^(−1)/2 ≈ 0,184. Vrijednost ≈ 0,224 se dobije ako se zaboravi skaliranje (λ = 3), ≈ 0,368 je P(X = 0) = P(X = 1) za λ = 1, a ≈ 0,264 je P(X ≥ 2)."
+    },
+    {
+     "tekst": "Koliki je medijan podataka 3, 1, 4, 1, 5, 9?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "2,5",
+      "≈ 3,83",
+      "4",
+      "3,5"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Sortirano: 1, 1, 3, 4, 5, 9. Broj podataka je paran, pa je medijan prosjek dva srednja elementa: (3 + 4)/2 = 3,5. Vrijednost 2,5 je prosjek srednjih elemenata NEsortiranog niza (4 i 1), a ≈ 3,83 je aritmetička sredina (23/6)."
+    },
+    {
+     "tekst": "Dvostrani z-test hipoteze H₀: μ = 50 dao je p = 0,03. Koja tvrdnja je TAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "95% interval povjerenja za μ sadrži vrijednost 50",
+      "Uz α = 0,01 nulta hipoteza se ne bi odbacila",
+      "Nulta hipoteza je tačna s vjerovatnoćom 3%",
+      "Vjerovatnoća greške tipa I ovog testa je 3%"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Odbacuje se kad je p < α: 0,03 < 0,05, ali 0,03 > 0,01, pa se uz α = 0,01 H₀ ne odbacuje. Dvostrani test na nivou 5% i 95% interval povjerenja su dualni: kako se H₀ odbacuje na 5%, interval NE sadrži 50. p-vrijednost nije vjerovatnoća da je H₀ tačna, a vjerovatnoća greške tipa I je unaprijed izabrani α, a ne izračunato p."
+    },
+    {
+     "tekst": "U jednostavnoj linearnoj regresiji Y na X (s odsječkom) Pearsonov koeficijent korelacije je r = −0,9. Koliki udio varijanse Y objašnjava model (R²)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "90%",
+      "81%",
+      "19%",
+      "10%"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Kod jednostavne linearne regresije je R² = r² = (−0,9)² = 0,81. Predznak samo kaže da je veza negativna (jaka, jer je |r| blizu 1). Vrijednost 90% bi bila |r|, a 19% je udio varijanse koji model NE objašnjava (1 − R²)."
+    },
+    {
+     "tekst": "Novčić se baci 5 puta. Kolika je vjerovatnoća da padnu barem dvije glave?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "31/32",
+      "5/16",
+      "27/32",
+      "13/16"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Preko komplementa: P(0 glava) = 1/32, P(1 glava) = 5/32, pa je P(≥ 2) = 1 − 6/32 = 26/32 = 13/16. Vrijednost 31/32 je \"barem jedna glava\", 5/16 = 10/32 je \"tačno dvije\", a 27/32 se dobije ako se oduzme samo P(1 glava), a zaboravi P(0 glava)."
+    },
+    {
+     "tekst": "Od 5 muškaraca i 4 žene bira se komisija od 3 člana (redoslijed nije bitan). Na koliko načina se može izabrati komisija u kojoj je barem jedna žena?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "74",
+      "84",
+      "112",
+      "40"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Sve komisije: C(9,3) = 84, komisije bez žena: C(5,3) = 10, pa je 84 − 10 = 74. Vrijednost 112 = 4·C(8,2) je česta greška: \"izaberi jednu ženu, pa bilo koja dva\" broji iste komisije više puta. 40 = 4·C(5,2) su komisije s tačno jednom ženom."
+    },
+    {
+     "tekst": "P(A) = 0,3, P(B) = 0,5 i P(A | B) = 0,4. Koliko je P(A | Bᶜ)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0,6",
+      "0,1",
+      "0,2",
+      "0,3"
+     ],
+     "tacan": 2,
+     "objasnjenje": "P(A ∩ B) = P(A | B)·P(B) = 0,2, pa je P(A ∩ Bᶜ) = 0,3 − 0,2 = 0,1. Zatim P(A | Bᶜ) = 0,1/P(Bᶜ) = 0,1/0,5 = 0,2. Vrijednost 0,6 = 1 − P(A | B) je P(Aᶜ | B), a 0,1 je P(A ∩ Bᶜ) bez dijeljenja s P(Bᶜ)."
+    },
+    {
+     "tekst": "Visina ljudi ima normalnu raspodjelu s μ = 170 cm i σ = 10 cm. Kolika je približno vjerovatnoća da je visina između 160 i 190 cm?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 82%",
+      "≈ 95%",
+      "≈ 98%",
+      "≈ 84%"
+     ],
+     "tacan": 0,
+     "objasnjenje": "160 je μ − σ, a 190 je μ + 2σ. Po pravilu 68-95-99,7: P(μ − σ < X < μ) ≈ 34%, a P(μ < X < μ + 2σ) ≈ 47,5%, ukupno ≈ 81,5% (tačno 81,9%). Vrijednost ≈ 84% je P(X > 160), ≈ 98% je P(X < 190), a 95% bi bio simetričan interval μ ± 2σ."
+    },
+    {
+     "tekst": "Koliko je u prosjeku bacanja ispravne kocke potrebno dok ne padne svaka od vrijednosti 1, 2, …, 6 barem jednom?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "21",
+      "≈ 10,75",
+      "14,7",
+      "6"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Ovo je problem kolekcionara kupona. Kad je već viđeno k različitih vrijednosti, čekanje na novu je geometrijsko s p = (6 − k)/6 i očekivanjem 6/(6 − k). Zbir: 6·(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 6·2,45 = 14,7. Vrijednost 6 je očekivano čekanje na jednu konkretnu vrijednost, ≈ 10,75 = 6·ln 6 je gruba aproksimacija harmonijskog broja, a 21 = 1 + 2 + … + 6."
+    },
+    {
+     "tekst": "Plate u firmi imaju dugačak rep udesno (nekoliko vrlo visokih plata). Šta je tipično tačno?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "mod je veći od sredine",
+      "sredina je veća od medijana",
+      "medijan je veći od sredine",
+      "sredina i medijan su jednaki"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Ekstremno visoke vrijednosti povlače aritmetičku sredinu nagore, a medijan je otporan na njih. Kod raspodjele asimetrične udesno tipično važi mod < medijan < sredina."
+    },
+    {
+     "tekst": "Testira se 1000 hipoteza. Kod 100 je alternativna hipoteza zaista tačna, a kod 900 je tačna H₀. Svaki test ima α = 0,05 i snagu 0,8. Koji udio statistički značajnih rezultata su lažno pozitivni (greške tipa I)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5%",
+      "20%",
+      "4,5%",
+      "36%"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Lažno pozitivnih: 900·0,05 = 45. Stvarno pozitivnih: 100·0,8 = 80. Udio lažnih među značajnima je 45/(45 + 80) = 45/125 = 36%. α = 5% je vjerovatnoća greške tipa I kad je H₀ tačna, a ne udio grešaka među odbacivanjima. 20% = 1 − snaga je vjerovatnoća greške tipa II."
+    },
+    {
+     "tekst": "Klasifikator na test skupu ima TP = 40, FP = 10, FN = 20 i TN = 130. Kolika je njegova preciznost (precision)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 0,67",
+      "0,85",
+      "0,80",
+      "≈ 0,93"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Preciznost = TP/(TP + FP) = 40/50 = 0,80: od svih koje je model proglasio pozitivnim, koliko ih je stvarno pozitivno. ≈ 0,67 = 40/60 je recall, 0,85 = 170/200 je tačnost (accuracy), a ≈ 0,93 = 130/140 je specifičnost."
+    },
+    {
+     "tekst": "Šta tvrdi centralna granična teorema?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "prosjek velikog uzorka ima približno normalnu raspodjelu",
+      "prosjek uzorka je uvijek tačno jednak očekivanju populacije",
+      "svaki dovoljno veliki uzorak ima približno normalnu raspodjelu",
+      "varijansa prosjeka uzorka raste kako raste veličina uzorka"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Bez obzira na polaznu raspodjelu (uz konačnu varijansu), X̄ ≈ N(μ, σ²/n) za veliko n. Sami podaci ne postaju normalni, a varijansa prosjeka σ²/n opada s n."
+    },
+    {
+     "tekst": "U kutiji je 5 crvenih i 3 plave kuglice. Izvlače se 3 kuglice bez vraćanja. Kolika je vjerovatnoća da su tačno 2 crvene?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "225/512",
+      "5/28",
+      "3/8",
+      "15/28"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Hipergeometrijska raspodjela: C(5,2)·C(3,1)/C(8,3) = 10·3/56 = 30/56 = 15/28. Vrijednost 225/512 = 3·(5/8)²·(3/8) bi važila uz vraćanje (binomna), a 5/28 = C(5,3)/56 je vjerovatnoća da su sve tri crvene."
+    },
+    {
+     "tekst": "Koliko različitih rasporeda slova ima riječ \"ANANAS\"?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "720",
+      "60",
+      "120",
+      "360"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Slovo A se ponavlja 3 puta, N 2 puta, S jednom: 6!/(3!·2!) = 720/12 = 60. Vrijednost 720 ignoriše ponavljanja, 120 = 6!/3! uzima u obzir samo ponavljanje slova A, a 360 = 6!/2! samo ponavljanje slova N."
+    },
+    {
+     "tekst": "Bolest ima 1% populacije. Test otkriva 90% bolesnih, a kod 10% zdravih daje lažno pozitivan rezultat. Kolika je vjerovatnoća bolesti uz pozitivan test?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "oko 50%",
+      "oko 8%",
+      "oko 10%",
+      "oko 90%"
+     ],
+     "tacan": 1,
+     "objasnjenje": "P(+) = 0,9·0,01 + 0,1·0,99 = 0,108, pa je P(bolest | +) = 0,009/0,108 ≈ 0,083. Odgovor 90% miješa P(+ | bolest) i P(bolest | +): zbog niske početne učestalosti većina pozitivnih su zapravo zdravi."
+    },
+    {
+     "tekst": "X ima Poissonovu raspodjelu s λ = 2. Koliko je približno P(X ≥ 2)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0,406",
+      "0,271",
+      "0,865",
+      "0,594"
+     ],
+     "tacan": 3,
+     "objasnjenje": "P(X ≥ 2) = 1 − P(0) − P(1) = 1 − e^(−2) − 2e^(−2) = 1 − 3e^(−2) ≈ 1 − 0,406 = 0,594. Vrijednost 0,406 je P(X ≤ 1), 0,271 je P(X = 2), a 0,865 = 1 − e^(−2) je P(X ≥ 1)."
+    },
+    {
+     "tekst": "Kolika je varijansa populacije za podatke 2, 4, 6?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "≈ 2,67",
+      "4",
+      "≈ 1,63",
+      "2"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Sredina je 4, a zbir kvadrata odstupanja 4 + 0 + 4 = 8. Za populaciju se dijeli s n = 3: 8/3 ≈ 2,67. Varijansa uzorka bi bila 8/2 = 4, a ≈ 1,63 je standardna devijacija populacije."
+    },
+    {
+     "tekst": "Vrijeme do kvara uređaja ima eksponencijalnu raspodjelu sa srednjom vrijednošću 10 godina. Uređaj je već ispravno radio 10 godina. Kolika je vjerovatnoća da će raditi još barem 5 godina?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 0,22",
+      "0,50",
+      "≈ 0,61",
+      "≈ 0,39"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Eksponencijalna raspodjela je bez memorije: P(X > 15 | X > 10) = P(X > 5) = e^(−5/10) = e^(−0,5) ≈ 0,61. Vrijednost ≈ 0,22 = e^(−1,5) je bezuslovna P(X > 15), a ≈ 0,39 je vjerovatnoća kvara u narednih 5 godina."
+    },
+    {
+     "tekst": "Pearsonov koeficijent korelacije je 0. Šta se sigurno može zaključiti?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "nema linearne veze između varijabli",
+      "varijable imaju istu varijansu",
+      "nema nikakve veze između varijabli",
+      "varijable su nezavisne"
+     ],
+     "tacan": 0,
+     "objasnjenje": "r mjeri samo linearnu vezu. Može postojati jaka nelinearna veza, npr. Y = X² za X simetrično oko 0, koja daje r = 0, iako su varijable očito zavisne."
+    },
+    {
+     "tekst": "Koliko puta treba povećati veličinu uzorka da bi se širina intervala povjerenja za μ smanjila 3 puta (isti nivo povjerenja, ista σ)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "3",
+      "≈ 1,73",
+      "9",
+      "6"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Širina intervala je proporcionalna σ/√n. Da bi se smanjila 3 puta, √n mora porasti 3 puta, pa n raste 3² = 9 puta. Odgovor 3 zanemaruje korijen, a ≈ 1,73 = √3 ga primjenjuje u pogrešnom smjeru."
+    },
+    {
+     "tekst": "Model ima preciznost 0,6 i recall 0,9. Koliki je F1 skor?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0,75",
+      "0,72",
+      "≈ 0,73",
+      "0,54"
+     ],
+     "tacan": 1,
+     "objasnjenje": "F1 je harmonijska sredina: 2·P·R/(P + R) = 2·0,54/1,5 = 0,72. Vrijednost 0,75 je aritmetička sredina, ≈ 0,73 = √0,54 je geometrijska sredina, a 0,54 je proizvod P·R. Harmonijska sredina je uvijek najmanja od ove tri sredine."
+    },
+    {
+     "tekst": "Koliko najmanje puta treba baciti ispravnu kocku da vjerovatnoća da padne barem jedna šestica bude veća od 1/2?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "tacan": 3,
+     "objasnjenje": "P(barem jedna šestica u n bacanja) = 1 − (5/6)ⁿ. Za n = 3: 1 − 125/216 ≈ 0,42; za n = 4: 1 − 625/1296 ≈ 0,52 > 0,5. Odgovor 3 dolazi od pogrešnog sabiranja 3·1/6 = 0,5 (a i tada ne bi bilo strogo veće), a 6 od pogrešnog 6·1/6 = 1."
+    },
+    {
+     "tekst": "Od 8 kandidata bira se komisija od 4 člana: jedan predsjednik i 3 ravnopravna člana. Na koliko načina se to može uraditi?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "70",
+      "1680",
+      "280",
+      "336"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Predsjednik se bira na 8 načina, a zatim 3 ravnopravna člana od preostalih 7 na C(7,3) = 35 načina: 8·35 = 280. Isto daje C(8,4)·4 = 70·4. Vrijednost 70 zanemaruje izbor predsjednika, a 1680 = 8·7·6·5 tretira sva četiri mjesta kao različite uloge."
+    },
+    {
+     "tekst": "Var(X) = 2, Var(Y) = 3 i Cov(X, Y) = 1. Koliko je Var(X − Y)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "3",
+      "5",
+      "7",
+      "4"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Var(X − Y) = Var(X) + Var(Y) − 2·Cov(X, Y) = 2 + 3 − 2 = 3. Vrijednost 5 važi samo za nekorelisane varijable, 7 je Var(X + Y), a 4 se dobije ako se zaboravi faktor 2 uz kovarijansu."
+    },
+    {
+     "tekst": "X ima uniformnu raspodjelu na intervalu [0, 10]. Kolika je varijansa od X?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 2,89",
+      "25",
+      "≈ 33,33",
+      "≈ 8,33"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Za uniformnu raspodjelu na [a, b] je Var(X) = (b − a)²/12 = 100/12 ≈ 8,33. Vrijednost ≈ 2,89 je standardna devijacija, a ≈ 33,33 = 100/3 je E[X²] (bez oduzimanja (E[X])² = 25)."
+    },
+    {
+     "tekst": "IQ ima normalnu raspodjelu s μ = 100 i σ = 15. Definiše se Y = 2·IQ − 50. Koliki je z-skor vrijednosti Y = 210 u raspodjeli varijable Y?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "4",
+      "2",
+      "≈ 0,33",
+      "≈ 2,83"
+     ],
+     "tacan": 1,
+     "objasnjenje": "E[Y] = 2·100 − 50 = 150, a σ_Y = |2|·15 = 30. z = (210 − 150)/30 = 2 (isto kao IQ = 130, jer linearna transformacija s pozitivnim koeficijentom čuva z-skor). 4 se dobije ako se ostavi σ = 15, ≈ 0,33 ako se zaboravi −50, a ≈ 2,83 ako se uzme Var(Y) = 2·225 umjesto 4·225."
+    },
+    {
+     "tekst": "Zašto se kod varijanse uzorka dijeli s n − 1, a ne s n?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "da varijansa bude uvijek veća od 1",
+      "da procjena varijanse bude nepristrasna",
+      "da se izbjegne dijeljenje nulom",
+      "da varijansa uzorka bude manja od varijanse populacije"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Podaci su bliži x̄ nego pravom μ, pa bi dijeljenje s n sistematski potcijenilo varijansu. Dijeljenje s n − 1 (Besselova korekcija) daje E[s²] = σ²."
+    },
+    {
+     "tekst": "Šta je p-vrijednost?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "vjerovatnoća da je nulta hipoteza tačna, izračunata iz podataka",
+      "vjerovatnoća da je alternativna hipoteza tačna, ako se H₀ odbaci",
+      "vjerovatnoća greške tipa II za dati test i uzorak",
+      "vjerovatnoća ovako ili još ekstremnijih podataka ako je H₀ tačna"
+     ],
+     "tacan": 3,
+     "objasnjenje": "p se računa pod pretpostavkom da je H₀ tačna, pa ne može biti vjerovatnoća te iste hipoteze. Vjerovatnoća greške tipa II je β i zavisi od stvarne vrijednosti parametra."
+    },
+    {
+     "tekst": "Šta je greška tipa II?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "neodbacivanje nulte hipoteze koja je netačna",
+      "izbor prevelikog nivoa značajnosti",
+      "prihvatanje alternativne hipoteze",
+      "odbacivanje nulte hipoteze koja je tačna"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Greška tipa II je lažno negativan rezultat, s vjerovatnoćom β. Snaga testa je 1 − β. Odbacivanje tačne H₀ je greška tipa I."
+    },
+    {
+     "tekst": "Od 1000 transakcija 50 su prevare. Model za svaku transakciju kaže \"nije prevara\". Kolika je tačnost (accuracy) i recall za klasu \"prevara\"?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "tačnost 0,95, recall 0,95",
+      "tačnost 0,05, recall 0",
+      "tačnost 0,95, recall 0",
+      "tačnost 0,95, recall 1"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Model je tačan za svih 950 legitimnih transakcija: 950/1000 = 0,95. Recall = TP/(TP + FN) = 0/(0 + 50) = 0, jer nije pronađena nijedna prevara. Zato je tačnost loša metrika kod neuravnoteženih klasa. Recall 0,95 brka recall s tačnošću, a recall 1 bi imao model koji sve proglašava prevarom."
+    },
+    {
+     "tekst": "Porodica ima dvoje djece i poznato je da je barem jedno dječak. Kolika je vjerovatnoća da su oba dječaci (spol svakog djeteta je nezavisno M ili Ž s vjerovatnoćom 1/2)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "1/3",
+      "1/4",
+      "1/2",
+      "2/3"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Jednako vjerovatni ishodi su MM, MŽ, ŽM, ŽŽ. Uslov isključuje ŽŽ, a od preostala tri samo MM ima oba dječaka: 1/3. Odgovor 1/2 bi bio tačan da je poznato da je npr. STARIJE dijete dječak."
+    },
+    {
+     "tekst": "Koliko PIN-ova od 4 cifre (cifre 0–9, vodeća nula je dozvoljena) ima barem jednu cifru koja se ponavlja?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "5040",
+      "4536",
+      "4960",
+      "5464"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Ukupno ima 10⁴ = 10.000 PIN-ova, a onih sa svim različitim ciframa 10·9·8·7 = 5040. Barem jedno ponavljanje: 10.000 − 5040 = 4960. Vrijednost 5040 je broj PIN-ova BEZ ponavljanja, a 4536 = 9·9·8·7 i 5464 nastaju ako se pogrešno zabrani vodeća nula."
+    },
+    {
+     "tekst": "P(A) = 0,5, P(B) = 0,4 i P(A ∪ B) = 0,7. Koja tvrdnja je tačna?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "A i B su disjunktni",
+      "A i B su nezavisni",
+      "P(A | B) = 0,4",
+      "P(Aᶜ ∩ Bᶜ) = 0,5"
+     ],
+     "tacan": 1,
+     "objasnjenje": "P(A ∩ B) = 0,5 + 0,4 − 0,7 = 0,2 = 0,5·0,4 = P(A)·P(B), pa su nezavisni. Nisu disjunktni jer je presjek 0,2 > 0. P(A | B) = 0,2/0,4 = 0,5 (jednako P(A), kako i treba za nezavisne), a P(Aᶜ ∩ Bᶜ) = 1 − P(A ∪ B) = 0,3."
+    },
+    {
+     "tekst": "X ima binomnu raspodjelu s n = 100 i p = 0,2. Kolika je standardna devijacija?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "20",
+      "0,4",
+      "16",
+      "4"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Var = np(1 − p) = 100·0,2·0,8 = 16, pa je σ = 4. Vrijednost 20 je očekivanje, a 16 je varijansa."
+    },
+    {
+     "tekst": "Populacija ima σ = 10. Kolika je standardna greška prosjeka uzorka od n = 25?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "50",
+      "0,4",
+      "2",
+      "10"
+     ],
+     "tacan": 2,
+     "objasnjenje": "SE = σ/√n = 10/5 = 2. Vrijednost 0,4 = 10/25 se dobije dijeljenjem s n umjesto s √n."
+    },
+    {
+     "tekst": "Prodaja sladoleda i broj utapanja su jako pozitivno korelisani. Koje objašnjenje je najvjerovatnije?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "oba zavise od treće varijable, npr. ljeta",
+      "utapanje povećava prodaju sladoleda",
+      "korelacija je sigurno slučajna",
+      "sladoled uzrokuje utapanje"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Tipičan primjer zbunjujuće varijable (confoundera): toplo vrijeme povećava i prodaju sladoleda i broj kupača. Korelacija ne znači uzročnost."
+    },
+    {
+     "tekst": "20% mailova je spam. Riječ \"besplatno\" se javlja u 60% spam mailova i u 5% običnih. Kolika je vjerovatnoća da je mail s tom riječju spam?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "0,12",
+      "0,60",
+      "0,92",
+      "0,75"
+     ],
+     "tacan": 3,
+     "objasnjenje": "P(riječ) = 0,6·0,2 + 0,05·0,8 = 0,12 + 0,04 = 0,16, pa je P(spam | riječ) = 0,12/0,16 = 0,75. Vrijednost 0,60 je P(riječ | spam), a 0,12 je P(spam ∩ riječ) bez dijeljenja s P(riječ)."
+    },
+    {
+     "tekst": "Radi se 10 nezavisnih testova, svaki na nivou α = 0,05, a sve nulte hipoteze su tačne. Kolika je vjerovatnoća barem jednog lažno pozitivnog rezultata?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0,05",
+      "≈ 0,40",
+      "0,50",
+      "≈ 0,60"
+     ],
+     "tacan": 1,
+     "objasnjenje": "P(nijedna greška) = 0,95¹⁰ ≈ 0,599, pa je P(barem jedna) ≈ 0,401. Vrijednost 0,50 = 10·0,05 je samo gornja granica (Booleova nejednakost), a ≈ 0,60 je vjerovatnoća da nema nijedne greške. Zato se koristi Bonferronijeva korekcija: α/10 = 0,005 po testu."
+    },
+    {
+     "tekst": "Binarni klasifikator ima AUC = 0,8. Šta to znači?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "model je tačno klasifikovao 80% svih primjera iz test skupa, bez obzira na klasu",
+      "nasumično izabran pozitivan primjer s vjerovatnoćom 0,8 dobija veći skor od nasumično izabranog negativnog",
+      "uz podrazumijevani prag 0,5 model pronalazi 80% stvarno pozitivnih primjera",
+      "80% primjera koje model označi kao pozitivne su zaista pozitivni, na svakom pragu"
+     ],
+     "tacan": 1,
+     "objasnjenje": "AUC je površina ispod ROC krive i ne zavisi od praga: jednaka je vjerovatnoći da model pozitivnom primjeru dodijeli veći skor nego negativnom. Tačnost, recall i preciznost zavise od izabranog praga, pa AUC nije nijedna od njih. AUC = 0,5 odgovara nasumičnom pogađanju."
+    },
+    {
+     "tekst": "Igra ima 4 zatvorena vrata, a iza tačno jednih je nagrada. Biraš jedna vrata. Voditelj, koji zna gdje je nagrada, zatim otvori jedna od preostalih vrata iza kojih NEMA nagrade. Nakon toga prelaziš na jedna od dvoje preostalih zatvorenih vrata, birajući nasumično. Kolika je vjerovatnoća da osvojiš nagradu?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "3/8"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Prvi izbor je pogrešan s vjerovatnoćom 3/4. Tada je nagrada sigurno iza jednih od dvoje preostalih zatvorenih vrata, pa nasumičan prelazak pogađa s 1/2: 3/4 · 1/2 = 3/8. Ako je prvi izbor tačan (1/4), prelaskom se gubi. Ostajanje daje 1/4, a 1/3 bi bilo kad bi se pogrešno smatralo da su sva tri zatvorena vrata jednako vjerovatna."
+    },
+    {
+     "tekst": "Koliko je najmanje ljudi potrebno da vjerovatnoća da barem dvoje ima rođendan istog dana bude veća od 50% (365 jednako vjerovatnih dana, bez prestupnih godina)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "23",
+      "183",
+      "57",
+      "32"
+     ],
+     "tacan": 0,
+     "objasnjenje": "P(svi različiti) = 365·364·…·(365 − n + 1)/365ⁿ. Za n = 23 je ≈ 0,493, pa je P(barem jedan par) ≈ 0,507 > 0,5 (za n = 22 je ≈ 0,476). Broj parova raste kvadratno (za 23 osobe 253 para), zato je n tako malo. 183 ≈ 365/2 je česta intuitivna greška, a uz 57 osoba vjerovatnoća prelazi 99%."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći kod?\n\nfrom itertools import product\n\nc = 0\nfor a, b, d in product(range(1, 7), repeat=3):\n    if a < b < d:\n        c += 1\nprint(c)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "120",
+      "56",
+      "20",
+      "35"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Petlja prolazi kroz svih 6³ = 216 trojki i broji one sa strogo rastućim vrijednostima. Svakom izboru 3 različita broja od 6 odgovara tačno jedan rastući raspored, pa je rezultat C(6,3) = 20. 120 = 6·5·4 broji uređene trojke različitih brojeva, a 56 = C(8,3) bi bio broj neopadajućih trojki (a ≤ b ≤ d)."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći kod?\n\nfrom fractions import Fraction\nfrom itertools import product\n\nishodi = list(product(range(1, 7), repeat=2))\nA = [o for o in ishodi if sum(o) >= 10]\nB = [o for o in A if o[0] == 6]\nprint(Fraction(len(B), len(A)))",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1/2",
+      "1/6",
+      "1/12",
+      "1/3"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kod računa P(prva kocka = 6 | zbir ≥ 10). Zbir ≥ 10 daju (4,6), (5,5), (6,4), (5,6), (6,5), (6,6), dakle 6 ishoda; od njih 3 imaju šesticu na prvoj kocki: 3/6 = 1/2. Vrijednost 1/6 je bezuslovna vjerovatnoća šestice, a 1/12 = 3/36 je P(A ∩ B) bez uslovljavanja."
+    },
+    {
+     "tekst": "Bacaju se dvije ispravne kocke i posmatra se VEĆI od dva pala broja (maksimum). Koliko je njegovo očekivanje?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "3,5",
+      "≈ 2,53",
+      "≈ 4,47",
+      "4"
+     ],
+     "tacan": 2,
+     "objasnjenje": "P(max ≤ k) = (k/6)², pa je P(max = k) = (2k − 1)/36. E[max] = Σ k(2k − 1)/36 = (1 + 6 + 15 + 28 + 45 + 66)/36 = 161/36 ≈ 4,47. Vrijednost 3,5 je očekivanje jedne kocke, a ≈ 2,53 = 91/36 je očekivanje MINIMUMA (E[max] + E[min] = 7)."
+    },
+    {
+     "tekst": "Deset osoba ostavi kapute u garderobi, a garderober ih vrati potpuno nasumično (svaka permutacija jednako vjerovatna). Koliki je očekivani broj osoba koje dobiju svoj kaput?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0,1",
+      "1",
+      "≈ 0,37",
+      "5"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Neka je Iₖ indikator da k-ta osoba dobije svoj kaput; P(Iₖ = 1) = 1/10. Po linearnosti očekivanja (koja važi i za zavisne indikatore) E = 10·1/10 = 1, za bilo koje n. Vrijednost ≈ 0,37 ≈ 1/e je vjerovatnoća da NIKO ne dobije svoj kaput, a 0,1 je vjerovatnoća za jednu konkretnu osobu."
+    },
+    {
+     "tekst": "Koeficijent korelacije između X i Y je −0,9. Koliki je koeficijent korelacije između U = −2X + 5 i Y?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "−0,9",
+      "0,45",
+      "0,81",
+      "0,9"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Korelacija je invarijantna na pomjeranje i pozitivno skaliranje, a negativan koeficijent samo mijenja predznak: corr(aX + b, Y) = sign(a)·corr(X, Y) = −(−0,9) = 0,9. Apsolutna vrijednost se ne mijenja jer se kovarijansa i standardna devijacija skaliraju istim faktorom |a| = 2, pa 0,45 nije tačno. 0,81 je r², a ne r."
+    },
+    {
+     "tekst": "Lijek A ima veću stopu izlječenja od lijeka B i kod muškaraca i kod žena. Šta se može reći o ukupnim stopama izlječenja (svi pacijenti zajedno)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "A sigurno ima veću ukupnu stopu, jer je bolji u obje grupe",
+      "ukupne stope moraju biti jednake ako se lijekovi razlikuju samo po grupama",
+      "moguće je da B ima veću ukupnu stopu izlječenja od A",
+      "B može imati veću ukupnu stopu samo ako je ukupno liječeno više pacijenata lijekom B"
+     ],
+     "tacan": 2,
+     "objasnjenje": "To je Simpsonov paradoks. Primjer: A muškarci 9/10 (90%), žene 30/100 (30%); B muškarci 80/100 (80%), žene 2/10 (20%). A je bolji u obje grupe, a ukupno A = 39/110 ≈ 35%, B = 82/110 ≈ 75%. Uzrok je različit sastav grupa (B je davan uglavnom lakšim slučajevima), a ne ukupan broj pacijenata: u primjeru obje grupe imaju po 110."
+    },
+    {
+     "tekst": "Ispravan novčić se baca sve dok ne padnu dvije glave zaredom. Koliki je očekivani broj bacanja?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "6",
+      "4",
+      "3",
+      "8"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Neka je E očekivanje od početka. Ako prvo padne pismo (1/2), počinje se ispočetka: 1 + E. Ako padne glava pa pismo (1/4): 2 + E. Ako padnu dvije glave (1/4): 2. E = 1/2·(1 + E) + 1/4·(2 + E) + 1/4·2, pa je E/4 = 3/2 i E = 6. Vrijednost 4 = 1/(1/2)² je očekivanje za uzorak \"glava pa pismo\" (koji se ne preklapa sam sa sobom), ali ne i za \"glava, glava\"."
+    },
+    {
+     "tekst": "Uzorak 2, 7, 4 dolazi iz uniformne raspodjele na [0, θ]. Kolika je procjena θ metodom maksimalne vjerodostojnosti (MLE)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 8,67",
+      "≈ 4,33",
+      "≈ 9,33",
+      "7"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Vjerodostojnost je L(θ) = θ⁻³ za θ ≥ max xᵢ = 7, a 0 za manje θ. Funkcija opada s θ, pa je maksimum u najmanjem dozvoljenom θ: θ̂ = 7. ≈ 8,67 = 2x̄ je procjena metodom momenata, ≈ 9,33 = (n + 1)/n · max je nepristrasna korekcija MLE-a, a ≈ 4,33 je sama sredina uzorka."
+    },
+    {
+     "tekst": "Za slučajnu varijablu X poznato je samo μ = 50 i σ = 5 (raspodjela nije poznata). Koju gornju granicu za P(|X − 50| ≥ 15) daje Čebiševljeva nejednakost?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1/3",
+      "1/9",
+      "≈ 0,0027",
+      "8/9"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Čebišev: P(|X − μ| ≥ kσ) ≤ 1/k². Ovdje je 15 = 3σ, pa je granica 1/9 ≈ 0,111. ≈ 0,0027 je tačna vjerovatnoća za NORMALNU raspodjelu, ali raspodjela nije poznata. 1/3 = 1/k je pogrešna formula, a 8/9 je donja granica za vjerovatnoću suprotnog događaja |X − 50| < 15."
+    },
+    {
+     "tekst": "Vrijeme se modeluje Markovljevim lancem sa stanjima \"sunčano\" i \"kišno\". Iz sunčanog dana sutra je kišno s vjerovatnoćom 0,3, a iz kišnog dana sutra je sunčano s vjerovatnoćom 0,1. Koliki je dugoročni udio sunčanih dana?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0,75",
+      "0,25",
+      "0,7",
+      "0,5"
+     ],
+     "tacan": 1,
+     "objasnjenje": "U stacionarnoj raspodjeli tok iz sunčanog u kišno jednak je toku obrnuto: π_S·0,3 = π_K·0,1, uz π_S + π_K = 1. Slijedi π_S = 0,1/(0,1 + 0,3) = 0,25. Vrijednost 0,75 je udio kišnih dana (zamijenjeni prelazi), a 0,7 je samo vjerovatnoća da poslije sunčanog dana opet bude sunčano."
+    },
+    {
+     "tekst": "X i Y su nezavisne, X ~ N(10, 9) i Y ~ N(5, 16), gdje je drugi parametar varijansa. Kolika je približno P(X > Y)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 0,16",
+      "≈ 0,76",
+      "0,50",
+      "≈ 0,84"
+     ],
+     "tacan": 3,
+     "objasnjenje": "D = X − Y je normalna s E[D] = 10 − 5 = 5 i Var(D) = 9 + 16 = 25, pa je σ_D = 5. P(D > 0) = P(Z > −1) = Φ(1) ≈ 0,84. ≈ 0,76 se dobije ako se sabiraju standardne devijacije (σ = 3 + 4 = 7) umjesto varijansi, a ≈ 0,16 je P(X < Y)."
+    },
+    {
+     "tekst": "Koja tvrdnja o zbiru nezavisnih slučajnih varijabli je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "zbir dvije nezavisne varijable s uniformnom raspodjelom na [0, 1] ima uniformnu raspodjelu na [0, 2]",
+      "zbir nezavisnih Poissonovih varijabli s parametrima λ₁ i λ₂ ima Poissonovu raspodjelu s parametrom λ₁ + λ₂",
+      "razlika dvije nezavisne normalne varijable ima normalnu raspodjelu",
+      "zbir n nezavisnih Bernoullijevih varijabli s istim p ima binomnu raspodjelu Bin(n, p)"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Zbir dvije nezavisne U[0, 1] ima trouglastu raspodjelu na [0, 2]: vrijednosti oko 1 su najvjerovatnije (kao zbir 7 kod dvije kocke), a krajevi najmanje. Ostale tri tvrdnje su tačne: Poissonove i normalne raspodjele su zatvorene za zbir nezavisnih varijabli (razlika normalnih je zbir X i −Y), a binomna je po definiciji zbir nezavisnih Bernoullijevih."
+    },
+    {
+     "tekst": "Test za bolest koja ima 1% populacije otkriva 90% bolesnih, a kod 10% zdravih daje lažno pozitivan rezultat. Pacijent uradi test dva puta i oba puta je pozitivan. Ishodi testova su uslovno nezavisni uz poznato stanje pacijenta. Kolika je vjerovatnoća da je bolestan?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 0,08",
+      "0,81",
+      "0,45",
+      "≈ 0,17"
+     ],
+     "tacan": 2,
+     "objasnjenje": "P(++ | bolestan) = 0,9² = 0,81, P(++ | zdrav) = 0,1² = 0,01. P(bolestan | ++) = 0,01·0,81/(0,01·0,81 + 0,99·0,01) = 0,0081/0,018 = 0,45. Isto preko šansi: početne 1:99, svaki pozitivan test množi šanse s 9, pa je 81:99 = 0,45. ≈ 0,08 je rezultat poslije samo jednog testa, a ≈ 0,17 je pogrešno udvostručen taj rezultat."
+    },
+    {
+     "tekst": "Kolika je varijansa broja koji padne pri jednom bacanju ispravne kocke?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "35/12 ≈ 2,92",
+      "3,5",
+      "≈ 1,71",
+      "91/6 ≈ 15,17"
+     ],
+     "tacan": 0,
+     "objasnjenje": "E[X] = 3,5, a E[X²] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6. Var(X) = 91/6 − 3,5² = 91/6 − 49/4 = 35/12 ≈ 2,92. Vrijednost 3,5 je očekivanje, ≈ 1,71 je standardna devijacija, a 91/6 je E[X²] bez oduzimanja kvadrata očekivanja."
+    },
+    {
+     "tekst": "Koliko najmanje ispitanika treba anketirati da bi margina greške 95% intervala povjerenja za proporciju bila najviše 3 procentna poena, ako o proporciji nemamo nikakvu prethodnu procjenu (z = 1,96)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2135",
+      "752",
+      "1068",
+      "33"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Margina je z·√(p(1 − p)/n), a p(1 − p) je najveće za p = 0,5 (0,25). n ≥ 1,96²·0,25/0,03² ≈ 1067,1, pa se zaokružuje NAGORE na 1068. 2135 se dobije s p(1 − p) = 0,5 umjesto 0,25, 752 sa z = 1,645 (to je 90% interval), a 33 ako se izostavi kvadriranje (1,96·0,5/0,03)."
+    },
+    {
+     "tekst": "Šta ispisuje sljedeći kod?\n\nimport statistics\n\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(round(statistics.pstdev(data), 2), round(statistics.stdev(data), 2))",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "2.14 2.0",
+      "2.0 2.14",
+      "2.0 2.0",
+      "4 4.57"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Sredina je 5, a zbir kvadrata odstupanja 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32. pstdev je standardna devijacija populacije: √(32/8) = 2.0. stdev je standardna devijacija uzorka (dijeli s n − 1): √(32/7) ≈ 2.14. Zamijenjeni redoslijed brka populacijsku i uzoračku verziju, a 4 i 4.57 su varijanse (pvariance i variance), a ne standardne devijacije."
+    },
+    {
+     "tekst": "Baci se ispravna kocka, a zatim se ispravan novčić baci onoliko puta koliki je broj pao na kocki. Koliki je očekivani broj glava?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "3,5",
+      "2,5",
+      "1,5",
+      "1,75"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Po zakonu totalnog očekivanja: E[glave] = E[E[glave | N]] = E[N/2] = E[N]/2 = 3,5/2 = 1,75, gdje je N broj na kocki. Vrijednost 3,5 je očekivani broj BACANJA novčića, a ne glava."
+    },
+    {
+     "tekst": "Dva servera rade nezavisno. Vrijeme do kvara svakog ima eksponencijalnu raspodjelu, sa srednjom vrijednošću 10 h za prvi i 15 h za drugi. Koliko je očekivano vrijeme do PRVOG kvara (bilo kojeg servera)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "12,5 h",
+      "10 h",
+      "6 h",
+      "25 h"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Minimum nezavisnih eksponencijalnih varijabli je eksponencijalan sa zbirom intenziteta: λ = 1/10 + 1/15 = 1/6 po satu, pa je očekivanje 6 h. 12,5 h je prosjek dva očekivanja, 10 h je manje od dva očekivanja (ali minimum je u prosjeku kraći od oba), a 25 h je njihov zbir."
+    }
+   ]
+  },
+  {
+   "naziv": "Obrada signala",
+   "pitanja": [
+    {
+     "tekst": "Audio je uzorkovan sa fs = 44,1 kHz, a zatim decimiran faktorom 3 (uz ispravan anti-aliasing filtar prije decimacije). Kolika je Nyquistova frekvencija nakon decimacije?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "14,7 kHz",
+      "11,025 kHz",
+      "7,35 kHz",
+      "22,05 kHz"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Nova frekvencija uzorkovanja je 44,1/3 = 14,7 kHz, a Nyquistova frekvencija je njena polovina: 7,35 kHz. 14,7 kHz je nova fs, a ne najviša frekvencija koja se može predstaviti; 22,05 kHz je Nyquistova frekvencija prije decimacije."
+    },
+    {
+     "tekst": "Uz fs = 8 kHz uzorkuje se ton od 13 kHz (bez anti-aliasing filtra). Na kojoj frekvenciji (u opsegu 0 – 4 kHz) se ton pojavljuje nakon uzorkovanja?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "1 kHz",
+      "13 kHz",
+      "5 kHz",
+      "3 kHz"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Prividna frekvencija je udaljenost do najbližeg višekratnika od fs: |13 − 2·8| = 3 kHz. Odgovor 5 kHz (13 − 8) je čest previd: 5 kHz je iznad Nyquistove frekvencije od 4 kHz, pa se i on dalje presavija u 8 − 5 = 3 kHz."
+    },
+    {
+     "tekst": "Dva nekorelisana izvora šuma, svaki zasebno, daju na istom mjestu nivo od 60 dB. Koliki je približno ukupan nivo kada rade istovremeno?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 63 dB",
+      "120 dB",
+      "≈ 66 dB",
+      "60 dB"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Za nekorelisane izvore sabiraju se snage: dvostruka snaga je 10·log₁₀(2) ≈ +3 dB, pa je ukupno ≈ 63 dB. +6 dB (66 dB) bi važilo samo za dva koherentna signala u fazi, kada se sabiraju amplitude. Decibeli se ne sabiraju direktno (120 dB)."
+    },
+    {
+     "tekst": "Koliko je linearna konvolucija [1, 2, 3] * [1, −1]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "[1, 3, 5, 3]",
+      "[1, 1, 1, 3]",
+      "[1, 1, 1, −3]",
+      "[−1, −1, −1, 3]"
+     ],
+     "tacan": 2,
+     "objasnjenje": "y[0] = 1·1 = 1, y[1] = 2·1 + 1·(−1) = 1, y[2] = 3·1 + 2·(−1) = 1, y[3] = 3·(−1) = −3. Dužina je 3 + 2 − 1 = 4. [−1, −1, −1, 3] se dobije ako se h obrne (to je korelacija), a [1, 3, 5, 3] je konvolucija sa [1, 1]."
+    },
+    {
+     "tekst": "Signal od 50 uzoraka konvoluira se s filtrom od 10 koeficijenata (puna linearna konvolucija). Koliko uzoraka ima izlaz?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "50",
+      "59",
+      "60",
+      "41"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Dužina pune linearne konvolucije je N + M − 1 = 50 + 10 − 1 = 59. 60 je greška za jedan, 41 (N − M + 1) je dužina samo 'valid' dijela, a 50 je dužina u 'same' načinu."
+    },
+    {
+     "tekst": "Koja tvrdnja o FIR filtrima je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Za istu strminu prelaznog opsega obično trebaju manji red nego IIR filtri",
+      "Uvijek su BIBO stabilni, bez obzira na vrijednosti koeficijenata",
+      "Svi polovi njihove prenosne funkcije nalaze se u z = 0",
+      "Uz simetrične koeficijente imaju tačno linearnu fazu"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Netačno je da FIR treba manji red: za istu strminu FIR obično treba znatno veći red (više koeficijenata) od IIR filtra, jer nema povratnu vezu. Ostale tvrdnje su tačne: bez povratne veze svi polovi su u z = 0, pa je FIR uvijek stabilan, a simetrični koeficijenti daju linearnu fazu."
+    },
+    {
+     "tekst": "Sistem je zadat sa y[n] = x[n] + 5. Šta važi za njega?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "nije ni linearan ni vremenski invarijantan",
+      "linearan je i vremenski invarijantan",
+      "nije linearan, a jeste vremenski invarijantan",
+      "linearan je, a nije vremenski invarijantan"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Za x = 0 daje y = 5 ≠ 0, pa ne važi superpozicija (sistem je afin, a ne linearan). Ne zavisi eksplicitno od n, pa pomak ulaza samo pomjeri izlaz: sistem je vremenski invarijantan."
+    },
+    {
+     "tekst": "Direktni DFT od N = 1024 tačaka traži oko N² kompleksnih množenja, a radix-2 FFT oko (N/2)·log₂N. Koliko je približno puta FFT brži po broju množenja?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 10 puta",
+      "≈ 1024 puta",
+      "≈ 102 puta",
+      "≈ 205 puta"
+     ],
+     "tacan": 3,
+     "objasnjenje": "N² / ((N/2)·log₂N) = 2N / log₂N = 2048 / 10 ≈ 205. Odgovor ≈ 102 se dobije ako se zaboravi faktor 1/2 u broju množenja FFT-a (N/log₂N), a 1024 i 10 su samo N, odnosno log₂N."
+    },
+    {
+     "tekst": "Kolika je frekvencijska rezolucija (razmak binova) DFT-a od N = 256 tačaka uz fs = 8000 Hz?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "32 Hz",
+      "31,25 Hz",
+      "62,5 Hz",
+      "15,625 Hz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Δf = fs/N = 8000/256 = 31,25 Hz. 15,625 Hz je fs/(2N), a 62,5 Hz je fs/(N/2), što se dobije miješanjem fs i Nyquistove frekvencije ili broja tačaka i broja korisnih binova."
+    },
+    {
+     "tekst": "Signal je x(t) = cos(2π·3000·t) · cos(2π·1000·t). Kolika je minimalna frekvencija uzorkovanja da ne nastane aliasing?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "više od 16 kHz",
+      "više od 8 kHz",
+      "više od 4 kHz",
+      "više od 6 kHz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Proizvod kosinusa daje zbir: ½[cos(2π·2000t) + cos(2π·4000t)], pa je najviša frekvencija 4 kHz i treba fs > 8 kHz. 'Više od 6 kHz' bi se dobilo gledanjem samo faktora od 3 kHz, a 'više od 4 kHz' uzimanjem samo razlike frekvencija."
+    },
+    {
+     "tekst": "Signal prolazi kroz tri stepena: amplituda se poveća 10 puta, zatim se snaga prepolovi, zatim se snaga poveća 100 puta. Koliko je približno ukupno pojačanje u dB?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 37 dB",
+      "≈ 34 dB",
+      "≈ 27 dB",
+      "≈ 57 dB"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Amplituda ×10: 20·log₁₀(10) = +20 dB; snaga ×0,5: ≈ −3 dB; snaga ×100: 10·log₁₀(100) = +20 dB. Ukupno ≈ 37 dB. 27 dB se dobije ako se amplituda računa kao snaga (+10), 57 dB ako se snaga ×100 računa kao amplituda (+40), a 34 dB ako se pola snage računa kao −6 dB."
+    },
+    {
+     "tekst": "Kakav je filtar y[n] = x[n] + x[n − 2]?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "pojasna brana s nulom na fs/4",
+      "visokopropusni s nulom na DC",
+      "niskopropusni (pokretni prosjek)",
+      "pojasnopropusni s maksimumom na fs/4"
+     ],
+     "tacan": 0,
+     "objasnjenje": "H(e^jω) = 1 + e^(−j2ω), pa je |H| = 2|cos ω|: pojačanje je 2 na DC (ω = 0) i na fs/2 (ω = π), a 0 na ω = π/2, tj. fs/4. Zato guši opseg oko fs/4. Liči na pokretni prosjek, ali preskakanje uzorka x[n − 1] mijenja odziv; pokretni prosjek x[n] + x[n − 1] ima nulu na fs/2."
+    },
+    {
+     "tekst": "Signal se pomjeri u vremenu, x[n − n₀]. Šta se mijenja u njegovom spektru?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "samo amplituda",
+      "samo faza",
+      "frekvencije komponenti",
+      "i amplituda i faza"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Pomak u vremenu množi spektar sa e^(−jωn₀), čiji je modul 1, pa |X| ostaje isti, a faza se mijenja linearno s frekvencijom. Frekvencije komponenti se ne mijenjaju."
+    },
+    {
+     "tekst": "Koji od navedenih sistema NIJE kauzalan?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "y[n] = x[2n]",
+      "y[n] = x[n] · cos(0,1π(n + 1))",
+      "y[n] = Σ x[k], za k od −∞ do n",
+      "y[n] = x[n − 2] + y[n − 1]"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Za n = 1 sistem y[n] = x[2n] traži x[2], tj. budući uzorak. Sistem s cos(0,1π(n + 1)) samo množi trenutni uzorak funkcijom vremena (vremenski je promjenljiv, ali kauzalan), a rekurzija i suma do n koriste samo trenutne i prošle vrijednosti."
+    },
+    {
+     "tekst": "Šta postiže dopunjavanje signala nulama (zero-padding) prije FFT-a?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "veću stvarnu frekvencijsku rezoluciju",
+      "manji šum u spektru",
+      "uklanjanje aliasinga",
+      "gušće uzorkovan prikaz spektra"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Zero-padding interpolira spektar (više tačaka na istoj krivoj), ali sposobnost razdvajanja dvije bliske frekvencije zavisi od trajanja stvarnog signala, a ne od broja dodanih nula."
+    },
+    {
+     "tekst": "Zašto se signal prije FFT-a množi prozorskom funkcijom (npr. Hann)?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "da se smanji curenje spektra",
+      "da se smanji greška kvantizacije",
+      "da se ukloni aliasing",
+      "da se poveća frekvencijska rezolucija"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Prozor glatko spušta krajeve okvira prema nuli, pa nema 'skoka' na granicama koji rasipa energiju po susjednim binovima. Cijena je širi glavni lob, tj. nešto lošija rezolucija, a ne bolja."
+    },
+    {
+     "tekst": "Kauzalni sistem je zadat sa y[n] = x[n] + y[n − 1] − 0,5·y[n − 2]. Šta važi?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "marginalno je stabilan, jer ima pol na jediničnom krugu",
+      "nestabilan je, jer ima realan pol u z = 1",
+      "nestabilan je, jer je zbir |1| + |0,5| veći od 1",
+      "stabilan je, polovi su kompleksni s modulom ≈ 0,707"
+     ],
+     "tacan": 3,
+     "objasnjenje": "H(z) = 1/(1 − z⁻¹ + 0,5z⁻²), pa su polovi korijeni od z² − z + 0,5 = 0: z = 0,5 ± 0,5j, |z| = √0,5 ≈ 0,707 < 1. Svi polovi su unutar jediničnog kruga, pa je kauzalni sistem stabilan (impulsni odziv opada uz oscilacije). Zbir modula koeficijenata nije kriterij stabilnosti."
+    },
+    {
+     "tekst": "Koliko zauzima 1 minut nekompresovanog stereo PCM zvuka (44,1 kHz, 16 bita po uzorku), bez zaglavlja? (1 MB = 10⁶ bajta)",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 10,58 MB",
+      "≈ 5,29 MB",
+      "≈ 21,17 MB",
+      "≈ 84,67 MB"
+     ],
+     "tacan": 0,
+     "objasnjenje": "44 100 uzoraka/s · 2 bajta · 2 kanala · 60 s = 10 584 000 bajta ≈ 10,58 MB (bitrate 1411,2 kb/s). 5,29 MB je mono, a 84,67 MB je isti broj izražen u megabitima umjesto u megabajtima."
+    },
+    {
+     "tekst": "Koja frekvencija uzorkovanja se tradicionalno koristi u telefoniji?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "44,1 kHz",
+      "16 kHz",
+      "11,025 kHz",
+      "8 kHz"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Telefonski govor je ograničen na oko 300–3400 Hz, pa je 8 kHz dovoljno. 16 kHz je tipično za 'wideband' govor i ASR, a 44,1 kHz za CD audio."
+    },
+    {
+     "tekst": "Uz fs = 1000 Hz uzorkuje se ton od 1600 Hz. Na kojoj frekvenciji se pojavljuje?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "1600 Hz",
+      "100 Hz",
+      "600 Hz",
+      "400 Hz"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Najbliži višekratnik od fs je 2000 Hz: |1600 − 2000| = 400 Hz. 600 Hz (1600 − 1000) je iznad Nyquistove frekvencije od 500 Hz, pa se i on presavija u 1000 − 600 = 400 Hz."
+    },
+    {
+     "tekst": "SNR iznosi 30 dB. Koliki je odnos snage signala i snage šuma?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "31,6",
+      "30",
+      "100",
+      "1000"
+     ],
+     "tacan": 3,
+     "objasnjenje": "10·log₁₀(odnos) = 30, pa je odnos 10³ = 1000. 31,6 je odnos efektivnih vrijednosti (amplituda): √1000."
+    },
+    {
+     "tekst": "x i h su nizovi dužine N. Šta izračunava ifft(fft(x) * fft(h)) (bez dopunjavanja nulama)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "kružnu (cikličnu) konvoluciju dužine N",
+      "linearnu konvoluciju dužine 2N − 1",
+      "prvih N uzoraka linearne konvolucije",
+      "kroskorelaciju nizova x i h"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Množenje N-tačkastih DFT-ova odgovara kružnoj konvoluciji dužine N: rep linearne konvolucije (uzorci N … 2N − 2) se 'omota' i sabere s početkom, pa rezultat nije ni prvih N uzoraka linearne konvolucije. Za linearnu treba dopuniti oba niza nulama do dužine ≥ 2N − 1."
+    },
+    {
+     "tekst": "Koliki je DFT (N = 4) niza x = [1, 0, −1, 0]?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "[2, 0, 2, 0]",
+      "[0, 2, 0, 2]",
+      "[0, −2j, 0, 2j]",
+      "[0, 4, 0, 4]"
+     ],
+     "tacan": 1,
+     "objasnjenje": "X[k] = Σ x[n]·e^(−j2πkn/4) = 1 − e^(−jπk) = 1 − (−1)^k, pa je X = [0, 2, 0, 2]. Niz je kosinus na fs/4, pa ima energiju u binovima 1 i 3 (= −1), a srednja vrijednost (X[0]) je 0. [0, −2j, 0, 2j] je DFT sinusa [0, 1, 0, −1]."
+    },
+    {
+     "tekst": "Šta je karakteristično za mel skalu?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "koristi se samo za muziku",
+      "gušća je na visokim frekvencijama",
+      "gušća je na niskim frekvencijama",
+      "linearna je u cijelom opsegu"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Prati ljudsku percepciju: lakše razlikujemo bliske niske frekvencije. Ispod oko 1 kHz je približno linearna, a iznad logaritamska, pa su mel filtri na niskim frekvencijama uži i gušći."
+    },
+    {
+     "tekst": "Za puni sinus važi SQNR ≈ 6,02·N + 1,76 dB (N = broj bita). Koliko je najmanje bita potrebno da SQNR bude najmanje 80 dB?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "16",
+      "12",
+      "13",
+      "14"
+     ],
+     "tacan": 2,
+     "objasnjenje": "(80 − 1,76)/6,02 ≈ 12,997, pa treba 13 bita: 6,02·13 + 1,76 ≈ 80,02 dB, dok 12 bita daje samo ≈ 74 dB. Odgovor 14 se dobije grubim pravilom 6 dB po bitu bez člana 1,76 (80/6 ≈ 13,3 → 14)."
+    },
+    {
+     "tekst": "Na snimku se čuje brujanje električne mreže na 50 Hz. Koji filtar je najprikladniji?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "niskopropusni s granicom 50 Hz",
+      "pojasnopropusni oko 50 Hz",
+      "notch (pojasna brana) na 50 Hz",
+      "visokopropusni s granicom 5 kHz"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Notch uklanja uzak opseg oko 50 Hz, a ostatak govora ostaje. Pojasnopropusni i niskopropusni bi zadržali baš brujanje, a visokopropusni na 5 kHz bi uklonio i veći dio govora."
+    },
+    {
+     "tekst": "Šta važi za sistem y[n] = n · x[n]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "zavisi od prošlih uzoraka ulaza",
+      "nije vremenski invarijantan",
+      "nije linearan po ulazu x[n]",
+      "koristi buduće uzorke ulaza"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Pojačanje zavisi od trenutka n, pa pomak ulaza ne daje samo pomaknut izlaz. Sistem je linearan (n je samo koeficijent), kauzalan i bez memorije jer koristi samo x[n]."
+    },
+    {
+     "tekst": "Signal sin(2π·9·t) uzorkuje se sa fs = 10 Hz (t = n/10). Kojem nizu su jednaki dobijeni uzorci?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "nizu svih nula",
+      "−sin(0,2π·n)",
+      "cos(0,2π·n)",
+      "sin(0,2π·n)"
+     ],
+     "tacan": 1,
+     "objasnjenje": "sin(2π·9n/10) = sin(2πn − 0,2πn) = −sin(0,2πn). Ton se presavija na 1 Hz, ali uz promijenjen predznak (fazu): komponenta na fs − f₀ je 'ogledalo', pa sinus mijenja predznak, a kosinus ne bi."
+    },
+    {
+     "tekst": "Amplituda signala se prepolovi. Koliko je to decibela?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "−50 dB",
+      "≈ −2 dB",
+      "≈ −6 dB",
+      "≈ −3 dB"
+     ],
+     "tacan": 2,
+     "objasnjenje": "20·log₁₀(0,5) ≈ −6 dB. Prepolovljena snaga bi bila ≈ −3 dB."
+    },
+    {
+     "tekst": "Koji od navedenih sistema JESTE linearan?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "y[n] = x[n]²",
+      "y[n] = |x[n]|",
+      "y[n] = x[n] + 1",
+      "y[n] = n² · x[n − 1]"
+     ],
+     "tacan": 3,
+     "objasnjenje": "n² · x[n − 1] poštuje superpoziciju: koeficijent zavisi od vremena, ali ne od ulaza (sistem je linearan, ali vremenski promjenljiv). Kvadrat i apsolutna vrijednost ne poštuju superpoziciju, a x[n] + 1 za nulti ulaz daje 1 ≠ 0."
+    },
+    {
+     "tekst": "LTI sistem ima odziv na jediničnu odskočnu funkciju s[n] = 1, 3, 4, 4, 4, … (za n = 0, 1, 2, …). Koliki je impulsni odziv h[n]?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2, 1, 0, 0, …",
+      "1, 2, 1, 0, 0, …",
+      "1, 4, 8, 12, …",
+      "1, 3, 4, 0, 0, …"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Jedinični impuls je razlika odskočne funkcije i njenog pomaka, δ[n] = u[n] − u[n − 1], pa je h[n] = s[n] − s[n − 1] = 1, 2, 1, 0, … 1, 4, 8, 12 je kumulativna suma (to bi bio pogrešan smjer), a 2, 1, 0 izostavlja h[0] = s[0] = 1."
+    },
+    {
+     "tekst": "Realan niz dužine N = 8 ima DFT koeficijent X[1] = 3 − 2j. Koliki je X[7]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "3 + 2j",
+      "−3 − 2j",
+      "−3 + 2j",
+      "3 − 2j"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Za realan niz važi X[N − k] = X*[k] (konjugovana simetrija), pa je X[7] = X*[1] = 3 + 2j. Zato je amplitudni spektar simetričan, a fazni antisimetričan."
+    },
+    {
+     "tekst": "Koji tip filtra može imati tačno linearnu fazu?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "svaki stabilan IIR filtar",
+      "IIR Chebyshev filtar tipa I",
+      "FIR sa simetričnim koeficijentima",
+      "IIR Butterworth filtar četvrtog reda"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Simetrični FIR koeficijenti daju konstantno kašnjenje za sve frekvencije, pa nema faznog izobličenja. Kauzalni IIR filtri (Butterworth, Chebyshev) nemaju tačno linearnu fazu."
+    },
+    {
+     "tekst": "Šta se postiže dužim prozorom u STFT-u?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "manje curenje spektra bez ikakvih posljedica",
+      "bolja i vremenska i frekvencijska rezolucija",
+      "bolja frekvencijska, a lošija vremenska rezolucija",
+      "bolja vremenska, a lošija frekvencijska rezolucija"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Δf = fs/N: više uzoraka daje finije binove, ali okvir traje duže, pa se brze promjene razmazuju u vremenu. Obje rezolucije se ne mogu istovremeno poboljšati."
+    },
+    {
+     "tekst": "Gdje se nalazi anti-aliasing filtar i kojeg je tipa?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "niskopropusni, prije uzorkovanja",
+      "niskopropusni, poslije uzorkovanja",
+      "visokopropusni, prije uzorkovanja",
+      "notch, poslije D/A konverzije"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Mora ukloniti frekvencije iznad fs/2 prije uzorkovanja, jer se aliasing poslije ne može ispraviti: presavijene komponente se miješaju s korisnim signalom."
+    },
+    {
+     "tekst": "Kauzalni sistem je zadat sa y[n] = 0,5·y[n − 1] + x[n]. Šta važi?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "stabilan je, a pojačanje na DC je 0,5",
+      "stabilan je, a pojačanje na DC je 2/3",
+      "stabilan je, a pojačanje na DC je 2",
+      "nestabilan je, jer povratna veza sabira prethodne izlaze"
+     ],
+     "tacan": 2,
+     "objasnjenje": "H(z) = 1/(1 − 0,5z⁻¹) ima pol u z = 0,5, unutar jediničnog kruga, pa je stabilan (h[n] = 0,5ⁿ). DC pojačanje je H(1) = 1/(1 − 0,5) = 2 = Σ0,5ⁿ. Vrijednost 2/3 = 1/(1 + 0,5) je pojačanje na fs/2."
+    },
+    {
+     "tekst": "Govor je koristan do 8 kHz. Anti-aliasing filtar nije idealan: propušta do 8 kHz, a potpuno guši tek iznad 10 kHz. Kolika je najmanja fs pri kojoj nijedna presavijena (aliasing) komponenta ne pada u korisni opseg ispod 8 kHz?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "16 kHz",
+      "18 kHz",
+      "12 kHz",
+      "20 kHz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Komponenta na f se presavija na fs − f. Najviša komponenta od 10 kHz ne smije pasti ispod 8 kHz: fs − 10 ≥ 8, tj. fs ≥ 18 kHz. Uz 16 kHz bi se 10 kHz presavilo na 6 kHz. 20 kHz radi, ali nije najmanja vrijednost, jer aliasing u prelazni opseg 8–10 kHz nije problem."
+    },
+    {
+     "tekst": "Uz fs = 48 kHz želi se razmak binova FFT-a od najviše 10 Hz, a N mora biti stepen dvojke. Koliki je najmanji N?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "16384",
+      "2048",
+      "8192",
+      "4096"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Treba fs/N ≤ 10 Hz, tj. N ≥ 4800, a prvi stepen dvojke iznad toga je 8192 (Δf ≈ 5,86 Hz). Uz 4096 je Δf ≈ 11,72 Hz, što je više od 10 Hz."
+    },
+    {
+     "tekst": "FFT od N = 512 tačaka, fs = 16 kHz, realan ton od 1 kHz. Na kojim binovima (indeksi od 0 do 511) su vrhovi spektra?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "31 i 481",
+      "64 i 448",
+      "32 i 480",
+      "32 i 479"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Bin k odgovara frekvenciji k·fs/N, pa je k = 1000·512/16000 = 32. Za realan signal postoji i zrcalni vrh na N − k = 512 − 32 = 480 (negativna frekvencija). 64 i 448 bi se dobili zamjenom fs sa Nyquistovom frekvencijom."
+    },
+    {
+     "tekst": "Koliko je linearna konvolucija [1, 2] * [1, 2, 3]?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "[2, 4, 6, 3]",
+      "[1, 2, 2, 6]",
+      "[1, 4, 6]",
+      "[1, 4, 7, 6]"
+     ],
+     "tacan": 3,
+     "objasnjenje": "y[0] = 1, y[1] = 2 + 2 = 4, y[2] = 3 + 4 = 7, y[3] = 6. Dužina je 2 + 3 − 1 = 4."
+    },
+    {
+     "tekst": "Po čemu se IIR filtar razlikuje od FIR filtra?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "ima povratnu vezu na prethodne izlaze",
+      "uvijek ima linearnu faznu karakteristiku",
+      "ima konačan impulsni odziv",
+      "nikad ne može postati nestabilan"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Zbog povratne veze impulsni odziv traje beskonačno, a polovi van jediničnog kruga mogu dovesti do nestabilnosti. Konačan odziv i mogućnost linearne faze su osobine FIR filtra."
+    },
+    {
+     "tekst": "Referentni tekst je \"upali svjetlo u dnevnoj sobi\", a ASR je prepoznao \"upali svjetla u dnevnoj sobi sada\". Koliki je WER?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "16,7%",
+      "40%",
+      "20%",
+      "33,3%"
+     ],
+     "tacan": 1,
+     "objasnjenje": "WER = (S + D + I)/N, gdje je N broj riječi u referenci. Ovdje je 1 zamjena (svjetlo → svjetla) i 1 umetanje (sada), N = 5, pa je WER = 2/5 = 40%. 33,3% se dobije dijeljenjem brojem riječi u hipotezi (6), a 20% zanemarivanjem umetanja."
+    },
+    {
+     "tekst": "Koji je zadnji korak pri računanju MFCC koeficijenata?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "DCT nad logaritmom mel energija",
+      "logaritam spektra snage okvira",
+      "FFT nad energijama mel filtara",
+      "množenje okvira Hamming prozorom"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Redoslijed je: okviri, prozor, FFT, spektar snage, mel banka filtara, logaritam i na kraju DCT, koji dekoreliše log-mel energije. Uzima se obično prvih 12–13 koeficijenata."
+    },
+    {
+     "tekst": "Signal uzorkovan sa fs = 48 kHz sadrži ton od 15 kHz. Decimira se faktorom 2 tako da se samo uzme svaki drugi uzorak, bez filtriranja. Na kojoj frekvenciji se ton pojavljuje?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "15 kHz",
+      "3 kHz",
+      "7,5 kHz",
+      "9 kHz"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Nova fs je 24 kHz, a Nyquistova 12 kHz. Ton od 15 kHz je iznad nje, pa se presavija: 24 − 15 = 9 kHz. Zato se prije decimacije uvijek primjenjuje niskopropusni filtar s granicom na novoj Nyquistovoj frekvenciji."
+    },
+    {
+     "tekst": "Autokorelacija zvučnog okvira govora (fs = 16 kHz) ima prvi izraženi vrh poslije nultog pomaka na pomaku od 128 uzoraka. Kolika je procijenjena osnovna frekvencija F0?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "250 Hz",
+      "125 Hz",
+      "62,5 Hz",
+      "128 Hz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Pomak vrha je period: T₀ = 128/16000 = 8 ms, pa je F0 = 1/T₀ = 16000/128 = 125 Hz. Periodičan signal ima vrhove autokorelacije na višekratnicima perioda, pa je prvi vrh period, a ne polovina ili dvostruki period."
+    },
+    {
+     "tekst": "Kolika je kružna (ciklična) konvolucija dužine N = 3 nizova [1, 2, 3] i [1, 1, 0]?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "[1, 3, 5, 3]",
+      "[3, 5, 4]",
+      "[1, 3, 5]",
+      "[4, 3, 5]"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Linearna konvolucija je [1, 3, 5, 3]. Kod kružne dužine 3 uzorak na indeksu 3 se omota na indeks 0: [1 + 3, 3, 5] = [4, 3, 5]. [1, 3, 5] je samo odsječena linearna konvolucija bez omotavanja."
+    },
+    {
+     "tekst": "Niz x = [1, −1, 2, 0] ima DFT X[k] (N = 4, bez normalizacije, kao u numpy.fft.fft). Koliko je Σ|X[k]|²?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "6",
+      "1,5",
+      "96",
+      "24"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Parsevalova teorema za nenormalizovani DFT: Σ|X[k]|² = N·Σ|x[n]|². Energija niza je 1 + 1 + 4 + 0 = 6, pa je zbir 4·6 = 24. Odgovor 6 bi važio za unitarni DFT (normalizacija 1/√N)."
+    },
+    {
+     "tekst": "10-bitni A/D konvertor ima opseg 0 – 5 V podijeljen na 2¹⁰ jednakih koraka, a kvantizuje zaokruživanjem. Kolika je najveća greška kvantizacije?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "≈ 1,41 mV",
+      "≈ 9,77 mV",
+      "≈ 2,44 mV",
+      "≈ 4,88 mV"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Korak je Δ = 5 V / 1024 ≈ 4,88 mV, a kod zaokruživanja najveća greška je Δ/2 ≈ 2,44 mV. 4,88 mV je cijeli korak (greška kod odsijecanja), a ≈ 1,41 mV je efektivna (RMS) vrijednost greške, Δ/√12."
+    },
+    {
+     "tekst": "FIR filtar sa 101 simetričnim koeficijentom radi uz fs = 10 kHz. Koliko je njegovo grupno kašnjenje?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "5,05 ms",
+      "10 ms",
+      "10,1 ms",
+      "5 ms"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Simetrični FIR dužine N ima konstantno kašnjenje od (N − 1)/2 = 50 uzoraka, a 50/10000 s = 5 ms. 5,05 ms bi se dobilo sa N/2 = 50,5 uzoraka, a 10,1 ms uzimanjem cijele dužine filtra."
+    },
+    {
+     "tekst": "Koliki je amplitudni odziv |H| filtra prve razlike y[n] = x[n] − x[n − 1] na frekvenciji fs/4?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1",
+      "√2 ≈ 1,414",
+      "0",
+      "2"
+     ],
+     "tacan": 1,
+     "objasnjenje": "H(e^jω) = 1 − e^(−jω). Na fs/4 je ω = π/2, pa je H = 1 − (−j) = 1 + j, |H| = √2. Pojačanje je 0 na DC, a 2 na fs/2, pa je √2 vrijednost između njih (filtar je visokopropusni)."
+    },
+    {
+     "tekst": "Šta ispisuje kod?\n\nimport numpy as np\nx = np.array([1, 2, 3, 4])\nX = np.fft.fft(x)\nprint(X[0].real, abs(X[2]))",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "10.0 4.0",
+      "2.5 2.0",
+      "10.0 2.0",
+      "10.0 0.0"
+     ],
+     "tacan": 2,
+     "objasnjenje": "X[0] je zbir uzoraka: 1 + 2 + 3 + 4 = 10 (numpy.fft.fft ne dijeli sa N, pa nije srednja vrijednost 2,5). X[2] = Σ x[n]·(−1)ⁿ = 1 − 2 + 3 − 4 = −2, pa je |X[2]| = 2."
+    },
+    {
+     "tekst": "Interpolacija faktorom L: između svaka dva uzorka umetne se L − 1 nula, pa se signal filtrira. Kakav filtar treba (frekvencija normalizovana na novu fs, π = nova Nyquistova)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "niskopropusni, granica π/L, pojačanje 1",
+      "niskopropusni, granica π/L, pojačanje L",
+      "visokopropusni, granica π/L, pojačanje L",
+      "niskopropusni, granica π/L, pojačanje 1/L"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Umetanje nula stvara L − 1 'slika' spektra iznad π/L, koje uklanja niskopropusni filtar s granicom π/L. Pošto umetnute nule smanjuju srednju vrijednost L puta, filtar mora imati pojačanje L da bi amplituda ostala ista."
+    },
+    {
+     "tekst": "Audio treba prebaciti sa 44,1 kHz na 48 kHz racionalnom konverzijom: interpolacija faktorom L, pa decimacija faktorom M. Koji su najmanji cijeli L i M?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "L = 160, M = 147",
+      "L = 480, M = 441",
+      "L = 12, M = 11",
+      "L = 147, M = 160"
+     ],
+     "tacan": 0,
+     "objasnjenje": "48000/44100 = 480/441, a nakon dijeljenja sa NZD = 3 dobija se 160/147. L = 480 i M = 441 daje isti odnos, ali nisu najmanji, a 147/160 bi smanjio fs. 12/11 je samo približno 48/44, a ne 48/44,1."
+    },
+    {
+     "tekst": "Kolika je prosječna snaga signala x(t) = 3·cos(ωt) + 4·sin(ωt)?",
+     "tezina": "SREDNJE",
+     "odgovori": [
+      "12,5",
+      "25",
+      "3,5",
+      "24,5"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kosinus i sinus iste frekvencije čine jednu sinusoidu amplitude √(3² + 4²) = 5, a snaga sinusoide je A²/2 = 12,5. 24,5 je (3 + 4)²/2, tj. sabiranje amplituda kao da su u fazi, a 25 je A² bez dijeljenja sa 2."
+    },
+    {
+     "tekst": "Pravougaoni impuls traje 2 ms. Na kojoj frekvenciji je prva nula njegovog amplitudnog spektra?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2000 Hz",
+      "500 Hz",
+      "250 Hz",
+      "1000 Hz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Spektar pravougaonog impulsa trajanja T je oblika sinc(fT), s nulama na f = k/T (k ≠ 0). Prva nula je na 1/T = 1/0,002 s = 500 Hz. 250 Hz bi se dobilo sa 1/(2T), a 1000 Hz sa 2/T (širina glavnog loba)."
+    },
+    {
+     "tekst": "Kakva je autokorelacija idealnog bijelog šuma?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "opada linearno s pomakom",
+      "periodična s periodom jednakim fs",
+      "konstantna za sve pomake",
+      "impuls na nultom pomaku, a nula na ostalim pomacima"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Bijeli šum ima ravnu spektralnu gustinu snage, a autokorelacija je inverzna Fourierova transformacija te gustine: konstanta u frekvenciji daje impuls u vremenu. Uzorci su međusobno nekorelisani."
+    },
+    {
+     "tekst": "Filtar pokretnog prosjeka od 4 uzorka, y[n] = (x[n] + x[n−1] + x[n−2] + x[n−3])/4, radi uz fs = 8 kHz. Koje frekvencije u opsegu 0 – 4 kHz potpuno guši?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1 kHz, 2 kHz i 3 kHz",
+      "samo 4 kHz",
+      "2 kHz i 4 kHz",
+      "samo 2 kHz"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Nule su tamo gdje je zbir 1 + e^(−jω) + e^(−j2ω) + e^(−j3ω) = 0, tj. e^(−j4ω) = 1 uz ω ≠ 0: ω = π/2, π, 3π/2. To su f = k·fs/4 = 2, 4 i 6 kHz, a u opsegu do 4 kHz su 2 kHz i 4 kHz. Pokretni prosjek od 2 uzorka bi gušio samo fs/2 = 4 kHz."
+    },
+    {
+     "tekst": "U obradi govora često se koristi pre-emphasis filtar y[n] = x[n] − 0,97·x[n − 1]. Šta on radi?",
+     "tezina": "LAKO",
+     "odgovori": [
+      "uklanja brujanje mreže na 50 Hz",
+      "povećava frekvenciju uzorkovanja",
+      "naglašava visoke frekvencije",
+      "naglašava niske frekvencije"
+     ],
+     "tacan": 2,
+     "objasnjenje": "Pojačanje je |1 − 0,97·e^(−jω)|: na DC iznosi 0,03, a na fs/2 1,97, pa je to blagi visokopropusni filtar. Kompenzuje prirodni pad spektra govora prema visokim frekvencijama."
+    },
+    {
+     "tekst": "Isti signal je snimljen 100 puta, a šum u svakom snimku je nezavisan, srednje vrijednosti nula i iste varijanse. Koliko se poboljša SNR (odnos snaga) usrednjavanjem svih 100 snimaka?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "+20 dB",
+      "+10 dB",
+      "+40 dB",
+      "+6 dB"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Signal ostaje isti, a varijansa (snaga) nezavisnog šuma se smanji 100 puta, pa SNR raste 100 puta: 10·log₁₀(100) = 20 dB. 40 dB bi se dobilo pogrešnim računanjem odnosa snaga kao amplituda (20·log₁₀ 100), a 10 dB uzimanjem samo √100."
+    },
+    {
+     "tekst": "FIR filtar ima koeficijente h = [1, −2, 1]. Koliko je amplitudno pojačanje na DC, a koliko na fs/2?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "0 na DC i 4 na fs/2",
+      "0 na DC i 2 na fs/2",
+      "4 na DC i 0 na fs/2",
+      "0 na DC i 0 na fs/2"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Na DC (z = 1) je H = 1 − 2 + 1 = 0, a na fs/2 (z = −1) je H = 1 + 2 + 1 = 4. To je druga razlika, H(z) = (1 − z⁻¹)², s dvostrukom nulom na DC: visokopropusni filtar."
+    },
+    {
+     "tekst": "fs = 8000 Hz, FFT od N = 256 tačaka s pravougaonim prozorom. Koji ton NEĆE izazvati curenje spektra (sva energija u jednom binu i njegovom zrcalnom binu)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "1100 Hz",
+      "1015,625 Hz",
+      "1010 Hz",
+      "1000 Hz"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Curenja nema kada okvir sadrži cijeli broj perioda, tj. kada je frekvencija tačno na binu: f = k·fs/N = k·31,25 Hz. 1000/31,25 = 32 je cijeli broj. 1015,625 Hz je tačno između binova (32,5), što je najgori slučaj, a 1010 Hz i 1100 Hz takođe nisu na binu."
+    },
+    {
+     "tekst": "Dva mikrofona snimaju isti izvor uz fs = 48 kHz. Kroskorelacija njihovih signala ima vrh na pomaku od 24 uzorka. Kolika je razlika udaljenosti izvora od mikrofona (brzina zvuka 343 m/s)?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "≈ 17,2 cm",
+      "≈ 8,6 cm",
+      "≈ 1,72 m",
+      "≈ 34,3 cm"
+     ],
+     "tacan": 0,
+     "objasnjenje": "Kašnjenje je 24/48000 = 0,5 ms, a razlika putanja je 343 m/s · 0,0005 s ≈ 0,1715 m ≈ 17,2 cm. 34,3 cm bi odgovaralo kašnjenju od 1 ms, a 8,6 cm pogrešnom dijeljenju sa 2 (kao kod odjeka, gdje zvuk ide tamo i nazad)."
+    },
+    {
+     "tekst": "Šta je granična frekvencija filtra iz koda, ako se on primjenjuje na signal uzorkovan sa fs = 16 kHz?\n\nfrom scipy import signal\nb, a = signal.butter(4, 0.25)  # bez argumenta fs",
+     "tezina": "TESKO",
+     "odgovori": [
+      "4 kHz",
+      "2 kHz",
+      "1 kHz",
+      "250 Hz"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Bez argumenta fs, scipy.signal.butter tumači Wn kao normalizovanu frekvenciju gdje je 1 Nyquistova frekvencija (fs/2). Zato je granica 0,25 · 8 kHz = 2 kHz. 4 kHz bi se dobilo pogrešnim množenjem sa fs umjesto sa fs/2."
+    },
+    {
+     "tekst": "FIR filtar se projektuje odsijecanjem idealnog impulsnog odziva (pravougaoni prozor). Koja tvrdnja o Gibbsovom fenomenu je NETAČNA?",
+     "tezina": "TESKO",
+     "odgovori": [
+      "Hamming prozor smanjuje talasanje po cijenu šireg prelaznog opsega",
+      "S dužim filtrom talasanje se sužava prema ivici opsega",
+      "Najveći prebačaj uz ivicu opsega iznosi oko 9% visine skoka",
+      "Povećanjem dužine filtra prebačaj uz ivicu opsega teži nuli"
+     ],
+     "tacan": 3,
+     "objasnjenje": "Kod odsijecanja pravougaonim prozorom najveći prebačaj ostaje oko 9% bez obzira na dužinu filtra; duži filtar samo sužava oscilacije prema diskontinuitetu. Smanjenje talasanja postiže se glatkim prozorima (Hamming, Hann, Blackman), uz širi prelazni opseg."
+    },
+    {
+     "tekst": "Šta ispisuje kod?\n\nx = [1, 1, 1, 1, 1]\nprev = 0\nfor v in x:\n    prev = 0.5 * prev + v\nprint(prev)",
+     "tezina": "TESKO",
+     "odgovori": [
+      "2.0",
+      "1.9375",
+      "1.96875",
+      "1.875"
+     ],
+     "tacan": 1,
+     "objasnjenje": "Ovo je IIR filtar y[n] = 0,5·y[n − 1] + x[n] na odskočni ulaz. Izlazi su redom 1, 1,5, 1,75, 1,875, 1,9375; ispisuje se peti. Vrijednost 2,0 je stacionarno stanje (DC pojačanje 1/(1 − 0,5)), koje se dostiže tek asimptotski; 1,875 je četvrti izlaz."
+    }
+   ]
+  }
+ ]
+}
